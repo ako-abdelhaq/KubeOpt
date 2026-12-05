@@ -9,9 +9,12 @@ main() {
 
   CLUSTER_NAME="${KIND_CLUSTER_NAME:-kubeopt-kwok-benchmark}"
   KARPENTER_TAG="${KARPENTER_TAG:-v1.14.1}"
-  KARPENTER_CACHE="${HOME}/.cache/karpenter-upstream"
+  KARPENTER_CACHE="${HOME}/.cache/karpenter-upstream-${KARPENTER_TAG}"
   CATALOG_FILE="${PROJECT_ROOT}/artifacts/catalog_eu_west_1.json"
   KWOK_JSON="${PROJECT_ROOT}/artifacts/kwok_instance_types.json"
+  local KIND_VERSION="${KIND_VERSION:-v0.27.0}"
+  local KUBECTL_VERSION="${KUBECTL_VERSION:-v1.32.2}"
+  local HELM_VERSION="${HELM_VERSION:-v3.17.2}"
   local CNI_MODE="prefix_delegation"
   local ACTION="setup"
 
@@ -23,6 +26,31 @@ main() {
       *) echo "Usage: $0 [--cni-mode prefix_delegation|standard_secondary_ip] [--reload-catalog <mode>] [--teardown]" >&2; exit 1 ;;
     esac
   done
+
+  local OS ARCH
+  case "$(uname -s)" in
+    Linux)  OS="linux" ;;
+    Darwin) OS="darwin" ;;
+    *) echo "ERROR: Unsupported OS '$(uname -s)'." >&2; exit 1 ;;
+  esac
+  case "$(uname -m)" in
+    x86_64|amd64)  ARCH="amd64" ;;
+    arm64|aarch64) ARCH="arm64" ;;
+    *) echo "ERROR: Unsupported architecture '$(uname -m)'." >&2; exit 1 ;;
+  esac
+
+  download_file() {
+    local url="$1" dest="$2"
+    if ! curl -4 -fsSL --connect-timeout 8 "${url}" -o "${dest}" 2>/dev/null; then
+      rm -f "${dest}"
+      if command -v curl.exe >/dev/null 2>&1 && command -v wslpath >/dev/null 2>&1; then
+        curl.exe -fsSL --connect-timeout 10 "${url}" -o "$(wslpath -w "${dest}")"
+      else
+        echo "ERROR: Failed to download ${url}." >&2
+        exit 1
+      fi
+    fi
+  }
 
   mkdir -p "${HOME}/.local/bin"
   export PATH="${HOME}/.local/bin:$(go env GOPATH 2>/dev/null || echo "${HOME}/go")/bin:${PATH}"
@@ -40,27 +68,37 @@ main() {
     echo "ERROR: Docker daemon is not running. Start Docker Desktop with WSL2 integration enabled." >&2
     exit 1
   fi
-  for bin in docker kubectl helm git go python3; do
+  for bin in docker git go make python3; do
     if ! command -v "${bin}" >/dev/null 2>&1; then
       echo "ERROR: Required tool '${bin}' is missing. Install '${bin}' and retry." >&2
       exit 1
     fi
   done
 
-  # 2. Auto-install kind (into ~/.local/bin, with WSL2 curl.exe fallback)
+  # 2. Auto-install kubectl, helm, kind into ~/.local/bin (OS/arch-aware)
+  if ! command -v kubectl >/dev/null 2>&1; then
+    echo "--- Installing kubectl ${KUBECTL_VERSION} (${OS}/${ARCH}) into ${HOME}/.local/bin/kubectl ---"
+    local tmp_kubectl="${PROJECT_ROOT}/.tmp_kubectl"
+    download_file "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/${OS}/${ARCH}/kubectl" "${tmp_kubectl}"
+    chmod +x "${tmp_kubectl}"
+    mv "${tmp_kubectl}" "${HOME}/.local/bin/kubectl"
+  fi
+
+  if ! command -v helm >/dev/null 2>&1; then
+    echo "--- Installing helm ${HELM_VERSION} (${OS}/${ARCH}) into ${HOME}/.local/bin/helm ---"
+    local tmp_helm_dir
+    tmp_helm_dir="$(mktemp -d)"
+    download_file "https://get.helm.sh/helm-${HELM_VERSION}-${OS}-${ARCH}.tar.gz" "${tmp_helm_dir}/helm.tar.gz"
+    tar -xzf "${tmp_helm_dir}/helm.tar.gz" -C "${tmp_helm_dir}"
+    chmod +x "${tmp_helm_dir}/${OS}-${ARCH}/helm"
+    mv "${tmp_helm_dir}/${OS}-${ARCH}/helm" "${HOME}/.local/bin/helm"
+    rm -rf "${tmp_helm_dir}"
+  fi
+
   if ! command -v kind >/dev/null 2>&1; then
-    echo "--- Installing kind v0.27.0 into ${HOME}/.local/bin/kind ---"
-    local kind_url="https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64"
+    echo "--- Installing kind ${KIND_VERSION} (${OS}/${ARCH}) into ${HOME}/.local/bin/kind ---"
     local tmp_kind="${PROJECT_ROOT}/.tmp_kind"
-    if ! curl -4 -fsSL --connect-timeout 8 "${kind_url}" -o "${tmp_kind}" 2>/dev/null; then
-      rm -f "${tmp_kind}"
-      if command -v curl.exe >/dev/null 2>&1 && command -v wslpath >/dev/null 2>&1; then
-        curl.exe -fsSL --connect-timeout 10 "${kind_url}" -o "$(wslpath -w "${tmp_kind}")"
-      else
-        echo "ERROR: Failed to download kind from ${kind_url}." >&2
-        exit 1
-      fi
-    fi
+    download_file "https://kind.sigs.k8s.io/dl/${KIND_VERSION}/kind-${OS}-${ARCH}" "${tmp_kind}"
     chmod +x "${tmp_kind}"
     mv "${tmp_kind}" "${HOME}/.local/bin/kind"
   fi
@@ -112,12 +150,6 @@ print(json.dumps({
     kubectl rollout status daemonset/kindnet -n kube-system --timeout=60s || true
     kubectl rollout status daemonset/kube-proxy -n kube-system --timeout=60s || true
   }
-
-# env parameters for Karpenter :
-#                {\"name\": \"BATCH_IDLE_DURATION\", \"value\": \"5s\"},   
-#                {\"name\": \"BATCH_MAX_DURATION\", \"value\": \"20s\"},
-#                {\"name\": \"KUBE_CLIENT_QPS\", \"value\": \"400\"},
-#                {\"name\": \"KUBE_CLIENT_BURST\", \"value\": \"600\"}
 
   patch_instance_types_cm() {
     local ns="$1"
@@ -192,9 +224,11 @@ print(json.dumps({
 
   # 3b. Auto-install yq (v4) and controller-gen required by Karpenter's `make verify`
   if ! command -v yq >/dev/null 2>&1; then
-    echo "--- Installing yq v4 into ${HOME}/.local/bin/yq ---"
-    curl -4 -fsSL "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64" -o "${HOME}/.local/bin/yq"
-    chmod +x "${HOME}/.local/bin/yq"
+    echo "--- Installing yq v4 (${OS}/${ARCH}) into ${HOME}/.local/bin/yq ---"
+    local tmp_yq="${PROJECT_ROOT}/.tmp_yq"
+    download_file "https://github.com/mikefarah/yq/releases/latest/download/yq_${OS}_${ARCH}" "${tmp_yq}"
+    chmod +x "${tmp_yq}"
+    mv "${tmp_yq}" "${HOME}/.local/bin/yq"
   fi
   if ! command -v controller-gen >/dev/null 2>&1; then
     echo "--- Installing controller-gen via go install ---"
