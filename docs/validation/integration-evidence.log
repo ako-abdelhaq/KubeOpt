@@ -1,0 +1,190 @@
+========================================================================
+ KubeOpt End-to-End Integration Verification (Workstream A <-> B)
+ Started at: 2026-11-25T23:20:02Z
+========================================================================
+
+--- [1/7] Checking Required Packages, Tests, Catalog & A3 Telemetry ---
+  [OK] /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/kubeopt
+  [OK] /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/tests/kubeopt
+  [OK] /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/tests/integration/feed_catalog_workload_test.py
+  [OK] /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/catalog_eu_west_1.json
+  [OK] /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/kubeopt_integrator.py
+  [OK] /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/policy_manager.py
+  [OK] docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv
+  [OK] docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv
+  [OK] docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv
+
+--- [2/7] Running Workstream A Unit Tests (Catalog & Policy Manager) ---
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: locust-2.47.0
+collecting ... collected 8 items
+
+tests/catalog/test_catalog.py::test_four_tier_capacity_and_prefix_delegation_math PASSED [ 12%]
+tests/catalog/test_catalog.py::test_pricing_sku_disambiguation_ignores_zero_and_non_linux PASSED [ 25%]
+tests/catalog/test_catalog.py::test_end_to_end_paginated_catalog_build_and_cache PASSED [ 37%]
+tests/policy/test_simple_policy.py::test_valid_fleet_passes_validation_and_cost_guardrails PASSED [ 50%]
+tests/policy/test_simple_policy.py::test_invalid_fleet_is_rejected_with_clear_reasons PASSED [ 62%]
+tests/policy/test_simple_policy.py::test_duplicate_static_pool_and_bad_az_rejected PASSED [ 75%]
+tests/policy/test_simple_policy.py::test_generated_karpenter_v1_static_and_overflow_invariants PASSED [ 87%]
+tests/policy/test_simple_policy.py::test_cli_generates_yaml_diffs_blocks_unapproved_apply_and_saves_prev PASSED [100%]
+
+============================== 8 passed in 33.53s ==============================
+
+--- [3/7] Running Workstream B Unit Tests (tests/kubeopt) ---
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 66%]
+........................................................................ [ 83%]
+......................................................................   [100%]
+430 passed in 201.47s (0:03:21)
+
+--- [4/7] Running Integration Bridge pytest Suite ---
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: locust-2.47.0
+collecting ... collected 5 items
+
+tests/integration/feed_catalog_workload_test.py::test_a4_allocatable_matches_kubeopt_without_double_subtraction PASSED [ 20%]
+tests/integration/feed_catalog_workload_test.py::test_read_replicas_from_a3_summary PASSED [ 40%]
+tests/integration/feed_catalog_workload_test.py::test_end_to_end_solvers_to_karpenter_nodepools[ffd] PASSED [ 60%]
+tests/integration/feed_catalog_workload_test.py::test_end_to_end_solvers_to_karpenter_nodepools[sa] PASSED [ 80%]
+tests/integration/feed_catalog_workload_test.py::test_end_to_end_solvers_to_karpenter_nodepools[two_phase] PASSED [100%]
+
+============================== 5 passed in 5.20s ===============================
+
+--- [5/7] Executing Integration Matrix (burst/steady/variable x ffd/sa/two_phase) ---
+
+>>> Running Profile='burst' (docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv) | Solver='ffd' \vert{} epsilon=0.25
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv: steady=5, burst=6
+=== Kubeopt Integration Test Complete ===
+  Solver:          ffd (violation=0.0, worst_balance=0.09202)
+  Selected Fleet:  [{'instance_type': 'c7a.medium', 'replicas': 2}] ($0.1101/hr)
+  A5 Validated:    2 static nodes (2 vCPUs, $0.1101/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/burst_ffd/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/burst_ffd/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='burst' (docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv) | Solver='sa' \vert{} epsilon=0.25
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv: steady=5, burst=6
+=== Kubeopt Integration Test Complete ===
+  Solver:          sa (violation=0.0, worst_balance=0.0)
+  Selected Fleet:  [{'instance_type': 'c6a.large', 'replicas': 1}] ($0.0821/hr)
+  A5 Validated:    1 static nodes (2 vCPUs, $0.0821/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/burst_sa/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/burst_sa/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='burst' (docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv) | Solver='two_phase' \vert{} epsilon=0.25
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-burst-20261102T003712Z/prometheus_summary.csv: steady=5, burst=6
+=== Kubeopt Integration Test Complete ===
+  Solver:          two_phase (violation=0.0, worst_balance=0.0)
+  Selected Fleet:  [{'instance_type': 'c6a.large', 'replicas': 1}] ($0.0821/hr)
+  A5 Validated:    1 static nodes (2 vCPUs, $0.0821/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/burst_two_phase/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/burst_two_phase/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='steady' (docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv) | Solver='ffd' \vert{} epsilon=0.0
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv: steady=5, burst=5
+=== Kubeopt Integration Test Complete ===
+  Solver:          ffd (violation=0.0, worst_balance=0.09202)
+  Selected Fleet:  [{'instance_type': 'c7a.medium', 'replicas': 2}] ($0.1101/hr)
+  A5 Validated:    2 static nodes (2 vCPUs, $0.1101/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/steady_ffd/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/steady_ffd/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='steady' (docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv) | Solver='sa' \vert{} epsilon=0.0
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv: steady=5, burst=5
+=== Kubeopt Integration Test Complete ===
+  Solver:          sa (violation=0.0, worst_balance=0.0)
+  Selected Fleet:  [{'instance_type': 'c6a.large', 'replicas': 1}] ($0.0821/hr)
+  A5 Validated:    1 static nodes (2 vCPUs, $0.0821/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/steady_sa/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/steady_sa/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='steady' (docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv) | Solver='two_phase' \vert{} epsilon=0.0
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-steady-20261102T005143Z/prometheus_summary.csv: steady=5, burst=5
+=== Kubeopt Integration Test Complete ===
+  Solver:          two_phase (violation=0.0, worst_balance=0.0)
+  Selected Fleet:  [{'instance_type': 'c6a.large', 'replicas': 1}] ($0.0821/hr)
+  A5 Validated:    1 static nodes (2 vCPUs, $0.0821/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/steady_two_phase/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/steady_two_phase/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='variable' (docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv) | Solver='ffd' \vert{} epsilon=0.15
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv: steady=6, burst=6
+=== Kubeopt Integration Test Complete ===
+  Solver:          ffd (violation=0.0, worst_balance=0.05512)
+  Selected Fleet:  [{'instance_type': 'c7a.medium', 'replicas': 2}] ($0.1101/hr)
+  A5 Validated:    2 static nodes (2 vCPUs, $0.1101/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/variable_ffd/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/variable_ffd/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='variable' (docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv) | Solver='sa' \vert{} epsilon=0.15
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv: steady=6, burst=6
+=== Kubeopt Integration Test Complete ===
+  Solver:          sa (violation=0.0, worst_balance=0.0)
+  Selected Fleet:  [{'instance_type': 'c6a.large', 'replicas': 1}] ($0.0821/hr)
+  A5 Validated:    1 static nodes (2 vCPUs, $0.0821/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/variable_sa/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/variable_sa/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+>>> Running Profile='variable' (docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv) | Solver='two_phase' \vert{} epsilon=0.15
+[INFO] Loaded A3 replica targets from docs/results/baseline-a3/a3-variable-20261102T005602Z/prometheus_summary.csv: steady=6, burst=6
+=== Kubeopt Integration Test Complete ===
+  Solver:          two_phase (violation=0.0, worst_balance=0.0)
+  Selected Fleet:  [{'instance_type': 'c6a.large', 'replicas': 1}] ($0.0821/hr)
+  A5 Validated:    1 static nodes (2 vCPUs, $0.0821/hr)
+  Fleet YAML:      /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/variable_two_phase/fleet_intent.yaml
+  Karpenter YAML:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/integration_runs/variable_two_phase/nodepools.yaml (2 NodePools: 1 Static + 1 Dynamic Overflow)
+
+--- [6/7] Auditing Generated Karpenter v1 Manifests & Policy Manager Handoff ---
+--- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/manifests/generated/integration/nodepools.yaml
++++ generated_nodepools.yaml
+@@ -4,7 +4,7 @@
+   name: static-c6a-large
+   labels:
+     kubeopt.io/managed-by: policy-manager
+-    kubeopt.io/intent-id: ws-b-two_phase-20261125T194851Z
++    kubeopt.io/intent-id: ws-b-two_phase-20261125T232434Z
+     kubeopt.io/capacity-mode: static
+ spec:
+   replicas: 1
+@@ -54,7 +54,7 @@
+   name: dynamic-overflow
+   labels:
+     kubeopt.io/managed-by: policy-manager
+-    kubeopt.io/intent-id: ws-b-two_phase-20261125T194851Z
++    kubeopt.io/intent-id: ws-b-two_phase-20261125T232434Z
+     kubeopt.io/capacity-mode: overflow
+ spec:
+   limits:
+
+[OK] Generated 2 NodePools for 'ws-b-two_phase-20261125T232434Z' -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/manifests/generated/integration/nodepools.yaml
+     Static Nodes: 1 (2 vCPUs) | Allocatable: 1805m CPU, 3050 MiB RAM | Est. Static Cost: $0.0821/hr
+BLOCKED: --apply requires --approve to prevent accidental infrastructure changes.
+[PASS] Approval gate blocked unapproved --apply on Workstream B fleet.
+
+=== Integration Matrix Summary (3 A3 Profiles x 3 Solvers) ===
+Profile    Solver      Static Fleet                 Nodes  Static $/hr  Pools (S+O)
+----------------------------------------------------------------------------------
+burst      ffd         2x c7a.medium                2      $0.1101      1S + 1O
+burst      sa          1x c6a.large                 1      $0.0821      1S + 1O
+burst      two_phase   1x c6a.large                 1      $0.0821      1S + 1O
+steady     ffd         2x c7a.medium                2      $0.1101      1S + 1O
+steady     sa          1x c6a.large                 1      $0.0821      1S + 1O
+steady     two_phase   1x c6a.large                 1      $0.0821      1S + 1O
+variable   ffd         2x c7a.medium                2      $0.1101      1S + 1O
+variable   sa          1x c6a.large                 1      $0.0821      1S + 1O
+variable   two_phase   1x c6a.large                 1      $0.0821      1S + 1O
+
+[PASS] All 9 matrix runs passed Karpenter v1 Static/Overflow & Free-Credit invariant checks.
+
+--- [7/7] Offline Mode Complete (scripts/test-integration.sh.00 AWS Spend) ---
+  Promoted burst/two_phase Karpenter manifests -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/manifests/generated/integration/nodepools.yaml
+  To validate against a live EKS cluster later, run: ./scripts/verify-integration.sh --live
+========================================================================
+scripts/test-integration.sh: line 230: unexpected EOF while looking for matching `"'

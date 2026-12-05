@@ -1,0 +1,66 @@
+=== [1/5] Checking Exported Profile Directories in results/baseline-a3/ ===
+total 0
+drwxrwxrwx 1 ako ako 4096 Nov  2 01:56 .
+drwxrwxrwx 1 ako ako 4096 Nov  1 21:43 ..
+drwxrwxrwx 1 ako ako 4096 Nov  2 00:18 a3-burst-20261101T231813Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 00:25 a3-burst-20261101T232406Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 00:38 a3-burst-20261101T233723Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 00:39 a3-burst-20261101T233949Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 00:40 a3-burst-20261101T234012Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 00:48 a3-burst-20261101T234157Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 01:05 a3-burst-20261101T235912Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 01:27 a3-burst-20261102T002113Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 01:43 a3-burst-20261102T003712Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 01:55 a3-steady-20261102T005143Z
+drwxrwxrwx 1 ako ako 4096 Nov  2 02:00 a3-variable-20261102T005602Z
+Auditing latest run directory: results/baseline-a3/a3-variable-20261102T005602Z
+=== [2/5] Verifying Required Export Artifacts Exist and Are Non-Empty ===
+  [PASS] metadata.json (251 bytes)
+  [PASS] prometheus_summary.csv (1033 bytes)
+  [PASS] prometheus_timeseries.json (30876 bytes)
+  [PASS] locust_stats.csv (1109 bytes)
+  [PASS] locust_stats_history.csv (201471 bytes)
+  [PASS] nodes.json (48526 bytes)
+  [PASS] nodepools.json (6727 bytes)
+=== [3/5] Auditing Exported Prometheus Telemetry Summary ===
+metric,samples,min,avg,max
+app_rps,16,0.3333,20.6708,26.6889
+app_latency_p50_ms,16,0.4167,19.6668,22.8815
+app_latency_p95_ms,16,6.25,154.8028,239.6429
+app_latency_p99_ms,16,9.25,318.9397,767.75
+app_http_5xx_rate_pct,16,0.0,0.0168,0.0902
+app_cpu_cores,16,0.0535,0.4119,0.5446
+app_memory_mib,16,202.8711,249.2581,263.8672
+app_desired_replicas,16,5.0,5.8125,6.0
+app_ready_replicas,16,5.0,5.0,5.0
+k8s_pending_pods,16,0.0,0.8125,1.0
+k8s_ready_nodes_total,16,3.0,3.0,3.0
+k8s_nodes_by_pool,32,1.0,1.5,2.0
+k8s_node_allocatable_cpu,48,1.93,1.93,1.93
+k8s_node_allocatable_memory_mib,48,3119.8242,5759.8229,7079.8242
+karpenter_nodeclaims_created,32,1.0,4.4062,8.0
+karpenter_nodeclaims_launched,0,0.0,0.0,0.0
+karpenter_nodeclaims_initialized,0,0.0,0.0,0.0
+karpenter_nodeclaims_disrupted,32,1.0,3.5,6.0
+karpenter_pod_startup_p95_s,0,0.0,0.0,0.0
+postgres_commits_per_sec,16,2.2444,23.7861,29.8667
+postgres_active_connections,16,7.0,8.3125,10.0
+nats_in_msgs_per_sec,16,0.0,5.3,6.9111
+nats_out_msgs_per_sec,16,0.0,5.3,6.9111
+=== [4/5] Verifying HPA & Karpenter Node State ===
+NAME              REFERENCE                    TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+ako-project-hpa   Deployment/ako-project-dep   cpu: 1%/50%   1         15        1          114m
+NAME                                 NODECLASS   NODES   READY   AGE
+nodepool.karpenter.sh/baseline-app   default     1       True    8h
+
+NAME                                        TYPE        CAPACITY    ZONE         NODE                                        READY   AGE
+nodeclaim.karpenter.sh/baseline-app-b78wg   c6a.large   on-demand   eu-west-1b   ip-10-42-44-41.eu-west-1.compute.internal   True    8h
+NAME                                         STATUS   ROLES    AGE   VERSION               NODEPOOL       WORKLOAD-TIER   INSTANCE-TYPE
+ip-10-42-29-164.eu-west-1.compute.internal   Ready    <none>   11h   v1.36.5-eks-6e7947a                  stateful        t3.large
+ip-10-42-29-29.eu-west-1.compute.internal    Ready    <none>   11h   v1.36.5-eks-6e7947a                  stateful        t3.large
+ip-10-42-44-41.eu-west-1.compute.internal    Ready    <none>   8h    v1.36.5-eks-6e7947a   baseline-app   application     c6a.large
+=== [5/5] Saving Live EKS Node Allocatable Reference for Offline Milestone A4 ===
+Node: ip-10-42-29-164.eu-west-1.compute.internal | Type: t3.large | Capacity: {'cpu': '2', 'ephemeral-storage': '20893676Ki', 'hugepages-1Gi': '0', 'hugepages-2Mi': '0', 'memory': '8007496Ki', 'pods': '110'} | Allocatable: {'cpu': '1930m', 'ephemeral-storage': '18181869946', 'hugepages-1Gi': '0', 'hugepages-2Mi': '0', 'memory': '7249736Ki', 'pods': '110'}
+Node: ip-10-42-29-29.eu-west-1.compute.internal | Type: t3.large | Capacity: {'cpu': '2', 'ephemeral-storage': '20893676Ki', 'hugepages-1Gi': '0', 'hugepages-2Mi': '0', 'memory': '8007500Ki', 'pods': '110'} | Allocatable: {'cpu': '1930m', 'ephemeral-storage': '18181869946', 'hugepages-1Gi': '0', 'hugepages-2Mi': '0', 'memory': '7249740Ki', 'pods': '110'}
+Node: ip-10-42-44-41.eu-west-1.compute.internal | Type: c6a.large | Capacity: {'cpu': '2', 'ephemeral-storage': '20893676Ki', 'hugepages-1Gi': '0', 'hugepages-2Mi': '0', 'memory': '3884876Ki', 'pods': '29'} | Allocatable: {'cpu': '1930m', 'ephemeral-storage': '18181869946', 'hugepages-1Gi': '0', 'hugepages-2Mi': '0', 'memory': '3194700Ki', 'pods': '29'}
+=== PASS: Milestone A3 Quality Gate (QG-3) Verified! ===

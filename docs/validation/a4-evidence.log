@@ -1,0 +1,120 @@
+=== Milestone A4 Verification Started at 2026-11-02T18:27:23Z ===
+--- [1/4] Running Offline pytest Unit Test Suite (Pagination, Pricing, Calculations & Schema) ---
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: locust-2.47.0
+collecting ... collected 3 items
+
+tests/catalog/test_catalog.py::test_four_tier_capacity_and_prefix_delegation_math PASSED [ 33%]
+tests/catalog/test_catalog.py::test_pricing_sku_disambiguation_ignores_zero_and_non_linux PASSED [ 66%]
+tests/catalog/test_catalog.py::test_end_to_end_paginated_catalog_build_and_cache PASSED [100%]
+
+============================== 3 passed in 9.83s ===============================
+
+--- [2/4] Generating Fresh AWS EC2 Instance Catalog for eu-west-1 ---
+[OK] Catalog (FRESH) written to artifacts/catalog_eu_west_1.json
+     Region: eu-west-1 | CNI Mode: prefix_delegation
+     Discovered: 141 | Eligible: 63 | Quarantined: 78
+
+--- Top 10 Eligible Candidate Instance Types (Sorted by On-Demand USD/hr) ---
+Instance       Cat                vCPU  HW MiB   Alloc CPU  Alloc MiB  MaxPods  USD/hr  
+----------------------------------------------------------------------------------------
+c7a.medium     compute_optimized  1     2048     940        1529       98       $0.0551 
+m7a.medium     general_purpose    1     4096     940        3501       98       $0.0646 
+c6a.large      compute_optimized  2     4096     1930       3270       110      $0.0821 
+r7a.medium     memory_optimized   1     8192     940        7446       98       $0.0851 
+c6i.large      compute_optimized  2     4096     1930       3270       110      $0.0912 
+c7i.large      compute_optimized  2     4096     1930       3270       110      $0.0958 
+c5.large       compute_optimized  2     4096     1930       3270       110      $0.0960 
+m6a.large      general_purpose    2     8192     1930       7215       110      $0.0963 
+m5.large       general_purpose    2     8192     1930       7215       110      $0.1070 
+m6i.large      general_purpose    2     8192     1930       7215       110      $0.1070 
+
+--- Cross-Checking Capacity Math Against Live EKS Nodes (live_node_reference.json) ---
+  Node ip-10-42-29-164.eu-west-1.compute.internal (t3.large): CPU [Live=1930m vs Pred=1930m, Err=0.0%] | Mem [Live=7080MiB vs Pred=7149MiB, Err=0.97%] | Pods [Live=110 vs Pred=110, Match=True]
+  Node ip-10-42-29-29.eu-west-1.compute.internal (t3.large): CPU [Live=1930m vs Pred=1930m, Err=0.0%] | Mem [Live=7080MiB vs Pred=7149MiB, Err=0.97%] | Pods [Live=110 vs Pred=110, Match=True]
+  Node ip-10-42-44-41.eu-west-1.compute.internal (c6a.large): CPU [Live=1930m vs Pred=1930m, Err=0.0%] | Mem [Live=3120MiB vs Pred=3270MiB, Err=4.81%] | Pods [Live=29 vs Pred=110, Match=False]
+
+--- [3/4] Verifying Fresh vs. Cached Provenance Behavior ---
+Fresh generation is_cached flag: False
+Cached reload is_cached flag:    True
+
+--- [4/4] Inspecting Sample Normalized Record (c6i.large) from artifacts/catalog_eu_west_1.json ---
+{
+  "instance_type": "c6i.large",
+  "instance_family": "c6i",
+  "category": "compute_optimized",
+  "current_generation": true,
+  "architecture": "x86_64",
+  "processor_manufacturer": "Intel",
+  "sustained_clock_speed_ghz": 3.5,
+  "hardware_capacity": {
+    "vcpu_count": 2,
+    "cpu_millicores": 2000,
+    "memory_mib": 4096,
+    "max_enis": 3,
+    "ipv4_per_eni": 10,
+    "network_performance": "Up to 12.5 Gigabit",
+    "ebs_optimized": true,
+    "ebs_baseline_mbps": 650.0,
+    "has_instance_store": false
+  },
+  "availability": {
+    "region": "eu-west-1",
+    "available_azs": [
+      "eu-west-1a",
+      "eu-west-1b",
+      "eu-west-1c"
+    ],
+    "az_count": 3,
+    "offered_in_all_required_azs": true
+  },
+  "kubernetes_capacity": {
+    "node_capacity": {
+      "cpu_millicores": 2000,
+      "memory_mib": 3944
+    },
+    "reservations": {
+      "kube_reserved_cpu_m": 70,
+      "kube_reserved_memory_mib": 574,
+      "hard_eviction_memory_mib": 100
+    },
+    "node_allocatable": {
+      "cpu_millicores": 1930,
+      "memory_mib": 3270
+    },
+    "daemonset_overhead": {
+      "cpu_millicores": 125,
+      "memory_mib": 220
+    },
+    "effective_workload_allocatable": {
+      "cpu_millicores": 1805,
+      "memory_mib": 3050
+    },
+    "pod_capacity": {
+      "max_pods_standard_secondary_ip": 29,
+      "max_pods_prefix_delegation": 110,
+      "active_cluster_mode": "prefix_delegation",
+      "effective_max_pods": 110,
+      "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+    }
+  },
+  "pricing": {
+    "on_demand_hourly_usd": 0.0912,
+    "currency": "USD",
+    "unit": "Hrs",
+    "tenancy": "Shared",
+    "operating_system": "Linux",
+    "sku": "MY34M56N9KVPBWDG",
+    "pricing_source": "aws_price_list_api_public_on_demand",
+    "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+  },
+  "provenance": {
+    "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+    "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+    "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+  }
+}
+=== PASS: Milestone A4 Verification Complete! Evidence saved to docs/validation/a4-evidence.log ===

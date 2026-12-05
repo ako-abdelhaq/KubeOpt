@@ -1,0 +1,123 @@
+[17:12:42] [INFO ] Logging full output to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T171241Z.log
+[17:12:42] [INFO ] === Stage 1: Unit & Regression Tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: fugue-0.9.9, locust-2.47.0
+collecting ... collected 9 items
+
+tests/kubeopt/test_scheduler_sim.py::test_brittle_tight_fleet_detected_by_kube_scheduler_sim PASSED [ 11%]
+tests/kubeopt/test_scheduler_sim.py::test_find_scheduler_safe_fleet_repairs_brittle_fleet_to_100pct_packable PASSED [ 22%]
+tests/kubeopt/test_scheduler_sim.py::test_resource_class_preferences_empty_for_single_class_and_set_for_distinct_classes PASSED [ 33%]
+tests/kubeopt/test_scheduler_sim.py::test_already_safe_single_node_fleet_pays_zero_penalty PASSED [ 44%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_arch_eligibility_and_resource_class_affinity_gate PASSED [ 55%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_surge_fallback_uncapped_and_static_maxsurge_pod_slots PASSED [ 66%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_manifest_parsing_besteffort_hpa_namespaces_daemonsets_and_selectors PASSED [ 77%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_kwok_apply_and_verify_detects_surge_spill PASSED [ 88%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_credential_policy_kwok_offline_vs_aws_mandatory PASSED [100%]
+
+============================== 9 passed in 10.68s ==============================
+[17:13:26] [OK   ] Unit tests passed.
+[17:13:26] [INFO ] === Stage 2: Live kind + KWOK + Stabilized Karpenter Benchmark (prefix_delegation standard_secondary_ip) ===
+[17:13:26] [INFO ] --- Running live benchmark for CNI mode: prefix_delegation ---
+=== Ensuring kind + KWOK + Karpenter cluster is ready (cni_mode=prefix_delegation) ===
+---     [.1/5] Exporting catalog (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+---     [.2/5] Ensuring local kind cluster 'kubeopt-kwok-benchmark' exists ---
+Switched to context "kind-kubeopt-kwok-benchmark".
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+---     [.3/5] Preparing upstream kubernetes-sigs/karpenter (v1.14.1) ---
+---     [.4/5] Reusing existing Karpenter (ns: kube-system) & KWOK in kind-kubeopt-kwok-benchmark ---
+--- Mounting prefix_delegation catalog & tuned batching/QPS into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types configured
+deployment.apps/karpenter patched
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-hqdqk condition met
+---     [.5/5] Applying KWOKNodeClass & Dynamic Benchmark NodePool ---
+kwoknodeclass.karpenter.kwok.sh/default unchanged
+nodepool.karpenter.sh/kwok-benchmark unchanged
+=== [READY] Real Karpenter (v1.14.1) + KWOK active on kind-kubeopt-kwok-benchmark ===
+
+==================== [W1_online_boutique] (62 pods | 7.77c / 6.13GiB | Agg LB=$0.3283/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.3283/hr (vs LB: +0.00%) | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+Traceback (most recent call last):
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 871, in main
+    arm2_live = _run_static_arm_live(
+        suite,
+    ...<5 lines>...
+        affinity_label_key=safe.report.affinity_label_key,
+    )
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 385, in _run_static_arm_live
+    _create_static_kwok_nodes(instance, node_types, catalog_by_type, prefix=f"ko-{arm_tag}-{mode}")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 186, in _create_static_kwok_nodes
+    live = _kubectl_json(["get", "node", node_name])
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 72, in _kubectl_json
+    out = subprocess.check_output(["kubectl", *args, "-o", "json"], text=True)
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1920, in _execute_child
+    self.pid = _fork_exec(
+               ~~~~~~~~~~^
+            args, executable_list,
+            ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+            process_group, gid, gids, uid, umask,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            preexec_fn)
+            ^^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 993, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 952, in main
+    _cleanup_static_bench_nodes()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 101, in _cleanup_static_bench_nodes
+    nodes = _kubectl_json(["get", "nodes", "-l", "kubeopt.io/static-bench=true"]).get("items", [])
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 72, in _kubectl_json
+    out = subprocess.check_output(["kubectl", *args, "-o", "json"], text=True)
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1208, in communicate
+    stdout = self.stdout.read()
+KeyboardInterrupt
+[17:14:48] [OK   ] Full benchmark pipeline PASSED in 127s.
