@@ -891,9 +891,9 @@ def run_safe_kubeopt_plan(
         min_node_vcpus=min_node_vcpus,
     )
 
-    cfg = kubeopt.SAConfig(iterations=iterations, seed=seed)
+    cfg = kubeopt.SAConfig(iterations=iterations, seed=seed, final_reference="min")
     tp = kubeopt.two_phase_annealing(
-        inst, cfg, eta=0.0, phase2_iterations=max(1500, iterations // 3), phase1_runs=2, phase2_runs=2
+        inst, cfg, eta=0.0, phase2_iterations=max(1500, iterations // 3), phase1_runs=4, phase2_runs=2
     )
     if tp.evaluation.violation > 0.0:
         raise RuntimeError(f"KubeOpt found no feasible static fleet (violation={tp.evaluation.violation:.4f})")

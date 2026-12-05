@@ -55,6 +55,7 @@ from .baselines import merge_runs, open_assignment
 from .errors import DataValidationError
 from .evaluation import Evaluation, evaluate
 from .models import FLOAT_TOL, Instance
+from .pareto import project_solution, prune_instance, remap_solution
 from .solution import OVERFLOW, Solution
 from .validator import validate_solution
 
@@ -82,6 +83,7 @@ class SAConfig:
     time_limit_s: Optional[float] = None
     log_every: int = 500
     resync_every: int = 2000               # recalcul exact des charges (dérive flottante)
+    pareto_prune: bool = True              # élimination exacte des types Pareto-dominés avant recherche
 
     def validate(self) -> None:
         if self.iterations < 0 or self.calibration_samples < 0 or self.log_every < 1 or self.resync_every < 1:
@@ -96,6 +98,8 @@ class SAConfig:
             raise DataValidationError("patience doit être >= 1")
         if self.time_limit_s is not None and self.time_limit_s <= 0:
             raise DataValidationError("time_limit_s doit être > 0")
+        if not isinstance(self.pareto_prune, bool):
+            raise DataValidationError("pareto_prune doit être un booléen")
         names = [n for n, _ in self.move_weights]
         if not names or any(n not in MOVES for n in names) or len(set(names)) != len(names):
             raise DataValidationError(f"move_weights doit référencer des mouvements de {MOVES}")
@@ -606,6 +610,20 @@ def _pick_move(rng: np.random.Generator, names: Sequence[str], probs: np.ndarray
     return names[int(rng.choice(len(names), p=probs))]
 
 
+def _prune_for_solver(
+    instance: Instance,
+    pareto_prune: bool,
+    sol: Optional[Solution] = None,
+) -> Tuple[Instance, Optional[Solution], np.ndarray]:
+    """Élague les types Pareto-dominés avant la recherche et projette `sol` si fournie."""
+    if not pareto_prune:
+        return instance, sol, np.arange(instance.k, dtype=np.int64)
+    protect = None if sol is None else np.unique(sol.node_types)
+    work_inst, kept_idx = prune_instance(instance, protect_types=protect)
+    work_sol = None if sol is None else project_solution(sol, kept_idx, instance.k)
+    return work_inst, work_sol, kept_idx
+
+
 def initial_solution(instance: Instance) -> Solution:
     """Solution de départ : FFD avec ouverture (B3b), flotte fusionnée par maximum type par type."""
     return merge_runs(instance, [open_assignment(instance, s, "ffd") for s in instance.scenarios])
@@ -617,14 +635,23 @@ def simulated_annealing(instance: Instance, config: SAConfig = SAConfig(),
     config.validate()
     start = time.perf_counter()
     rng = np.random.default_rng(config.seed)
-    init_sol = initial_solution(instance) if init is None else init
-    validate_solution(instance, init_sol).raise_if_invalid()
+    if init is not None:
+        validate_solution(instance, init).raise_if_invalid()
+
+    work_inst, work_init, kept_idx = _prune_for_solver(instance, config.pareto_prune, init)
+    if work_init is None:
+        work_init = initial_solution(work_inst)
+        init_sol = remap_solution(work_init, kept_idx, instance.k)
+        validate_solution(instance, init_sol).raise_if_invalid()
+    else:
+        init_sol = init
+
     initial_eval = evaluate(instance, init_sol)
     try:
-        c_ub = instance.cost_upper_bound()
+        c_ub = work_inst.cost_upper_bound()
     except DataValidationError:
-        c_ub = float(instance.prices.max())
-    st = _State(instance, init_sol.node_types, init_sol.assignments, c_ub)
+        c_ub = float(work_inst.prices.max())
+    st = _State(work_inst, work_init.node_types, work_init.assignments, c_ub)
 
     names = [n for n, _ in config.move_weights]
     probs = np.array([w for _, w in config.move_weights], dtype=float)
@@ -632,6 +659,7 @@ def simulated_annealing(instance: Instance, config: SAConfig = SAConfig(),
     stats: Dict[str, object] = {
         "attempted": {n: 0 for n in names}, "applied": {n: 0 for n in names}, "accepted": {n: 0 for n in names},
         "resyncs": 0, "calibration_fallback": False,
+        "pareto_k_before": instance.k, "pareto_k_after": work_inst.k,
     }
 
     # ---- calibration des températures ---------------------------------- #
@@ -710,7 +738,7 @@ def simulated_annealing(instance: Instance, config: SAConfig = SAConfig(),
     stats["iterations_done"] = it if config.iterations else 0
 
     st.restore(best_snap)
-    solution = st.compact()
+    solution = remap_solution(st.compact(), kept_idx, instance.k)
     evaluation = evaluate(instance, solution)                  # validateur indépendant : jamais de faux « faisable »
     elapsed = time.perf_counter() - start
     return SAResult(solution, evaluation, initial_eval, tuple(history), stats, config, stop, elapsed, temperatures)
@@ -763,13 +791,18 @@ def balance_annealing(instance: Instance, start: Solution, config: SAConfig = SA
     start_time = time.perf_counter()
     validate_solution(instance, start).raise_if_invalid()
     start_eval = evaluate(instance, start)
-    stats: Dict[str, object] = {"attempted": {}, "applied": {}, "accepted": {}, "resyncs": 0,
-                                "calibration_fallback": False, "ratchets": 0, "bal_start": start_eval.worst_balance}
+    stats: Dict[str, object] = {
+        "attempted": {}, "applied": {}, "accepted": {}, "resyncs": 0,
+        "calibration_fallback": False, "ratchets": 0, "bal_start": start_eval.worst_balance,
+        "pareto_k_before": instance.k, "pareto_k_after": instance.k,
+    }
     if start_eval.violation > 0 or start_eval.cost <= 0:
         return Phase2Result(start, start_eval, start_eval, (), stats, float(eta), start_eval.cost, "skipped",
                             time.perf_counter() - start_time, {})
     rng = np.random.default_rng([config.seed, 2])                       # flux distinct de la phase 1
-    st = _State(instance, start.node_types, start.assignments, 1.0)
+    work_inst, work_start, kept_idx = _prune_for_solver(instance, config.pareto_prune, start)
+    stats["pareto_k_after"] = work_inst.k
+    st = _State(work_inst, work_start.node_types, work_start.assignments, 1.0)
     c_star = start_eval.cost
     names = [n for n, _ in config.move_weights]
     probs = np.array([w for _, w in config.move_weights], dtype=float)
@@ -852,7 +885,7 @@ def balance_annealing(instance: Instance, start: Solution, config: SAConfig = SA
             break
     stats["iterations_done"] = it if n_iter else 0
     st.restore(best_snap)
-    solution = st.compact()
+    solution = remap_solution(st.compact(), kept_idx, instance.k)
     evaluation = evaluate(instance, solution)
     return Phase2Result(solution, evaluation, start_eval, tuple(history), stats, float(eta), c_star, stop,
                         time.perf_counter() - start_time, temperatures)

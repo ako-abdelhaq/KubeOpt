@@ -3,21 +3,6 @@
 Live kind + KWOK Static kube-scheduler Reality Check.
 
 Self-contained benchmark runner that:
-<<<<<<< HEAD
-  1. Automatically bootstraps/verifies the local kind + KWOK + real Karpenter cluster
-     via `scripts/setup-kind-karpenter-kwok.sh` (so no manual cluster setup is needed).
-  2. Runs 3 live arms per suite (W1-W6) using real stock `kube-scheduler`:
-       - Arm 1 (Raw KubeOpt): Exact KubeOpt SA fleet on static KWOK nodes, NO affinity.
-         Tested under BOTH batch apply and smallest-first staggered rollout to expose
-         real online `Pending` pod failures and validate `scheduler_sim.py` fidelity.
-       - Arm 2 (Scheduler-Safe KubeOpt): Fleet selected by `find_scheduler_safe_fleet`
-         (+ Deployment-level soft family affinity only when multi-family). Proves
-         100% Running (0 Pending) under both batch and staggered arrival.
-       - Arm 3 (Live Karpenter): Real upstream Karpenter (`NodePool/kwok-benchmark`)
-         on the exact same workload manifests for apples-to-apples USD cost comparison.
-  3. Writes isolated CSV + Markdown reports to `artifacts/prod/static_scheduler_reality_check_<cni_mode>.{csv,md}`
-     without touching Milestone 1 reports.
-=======
 1. Automatically bootstraps/verifies the local kind + KWOK + real Karpenter cluster
    via `scripts/setup-kind-karpenter-kwok.sh` (so no manual cluster setup is needed).
 2. Runs 3 live arms per suite (W1-W6) using real stock `kube-scheduler`:
@@ -32,7 +17,6 @@ Self-contained benchmark runner that:
 3. Writes isolated CSV + Markdown reports to
    `artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_<cni_mode>.{csv,md}`
    without touching Milestone 1 reports.
->>>>>>> fix/safe-kubeopt
 """
 from __future__ import annotations
 
@@ -71,10 +55,7 @@ from scheduler_sim import (  # noqa: E402
     evaluate_online_packability,
     find_scheduler_safe_fleet,
     instance_family,
-<<<<<<< HEAD
-=======
     resource_class_of_type,
->>>>>>> fix/safe-kubeopt
 )
 
 
@@ -146,15 +127,10 @@ def _create_static_kwok_nodes(
     created_names: List[str] = []
 
     for idx, j in enumerate(node_types):
-<<<<<<< HEAD
-        itype = instance.types[int(j)].name
-        fam = instance_family(itype)
-=======
         t = instance.types[int(j)]
         itype = t.name
         fam = instance_family(itype)
         k_arch = "arm64" if str(t.arch).strip().lower() in ("arm64", "aarch64") else "amd64"
->>>>>>> fix/safe-kubeopt
         exp = catalog_by_type[itype]["kubernetes_capacity"]["effective_workload_allocatable"]
         cpu_m = int(exp["cpu_millicores"])
         mem_mi = int(exp["memory_mib"])
@@ -177,14 +153,9 @@ def _create_static_kwok_nodes(
                     "kubeopt.io/workload-tier": "kubeopt-static",
                     "kubeopt.io/static-bench": "true",
                     "kubeopt.io/instance-family": fam,
-<<<<<<< HEAD
-                    "node.kubernetes.io/instance-type": itype,
-                    "kubernetes.io/arch": "amd64",
-=======
                     "kubeopt.io/resource-class": resource_class_of_type(instance, int(j)),
                     "node.kubernetes.io/instance-type": itype,
                     "kubernetes.io/arch": k_arch,
->>>>>>> fix/safe-kubeopt
                     "kubernetes.io/os": "linux",
                     "kubernetes.io/hostname": node_name,
                 },
@@ -267,14 +238,9 @@ def _build_static_deployments(
     suite: WorkloadSuiteSpec,
     family_preferences: Optional[Dict[str, str]] = None,
     scenario_name: str = "burst",
-<<<<<<< HEAD
-) -> Tuple[Dict[str, Any], List[Tuple[Tuple[int, int, str], Dict[str, Any]]]]:
-    """Build Deployments targeting `kubeopt-static` nodes with optional Deployment-level soft family affinity."""
-=======
     affinity_label_key: str = "kubeopt.io/resource-class",
 ) -> Tuple[Dict[str, Any], List[Tuple[Tuple[int, int, str], Dict[str, Any]]]]:
     """Build Deployments targeting `kubeopt-static` nodes with optional Deployment-level soft affinity."""
->>>>>>> fix/safe-kubeopt
     ns_doc = {"apiVersion": "v1", "kind": "Namespace", "metadata": {"name": namespace}}
     rep_map = suite.scenario_replicas[scenario_name]
     prefs = family_preferences or {}
@@ -309,13 +275,8 @@ def _build_static_deployments(
                 }
             ],
         }
-<<<<<<< HEAD
-        pref_fam = prefs.get(svc["name"]) or prefs.get(dep_name)
-        if pref_fam:
-=======
         pref_val = prefs.get(svc["name"]) or prefs.get(dep_name)
         if pref_val:
->>>>>>> fix/safe-kubeopt
             pod_spec["affinity"] = {
                 "nodeAffinity": {
                     "preferredDuringSchedulingIgnoredDuringExecution": [
@@ -324,15 +285,9 @@ def _build_static_deployments(
                             "preference": {
                                 "matchExpressions": [
                                     {
-<<<<<<< HEAD
-                                        "key": "kubeopt.io/instance-family",
-                                        "operator": "In",
-                                        "values": [pref_fam],
-=======
                                         "key": affinity_label_key,
                                         "operator": "In",
                                         "values": [pref_val],
->>>>>>> fix/safe-kubeopt
                                     }
                                 ]
                             },
@@ -376,16 +331,12 @@ def _wait_scheduling_settled(namespace: str, expected_pods: int, timeout_s: int 
                 running += 1
             else:
                 conds = p.get("status", {}).get("conditions", []) or []
-<<<<<<< HEAD
-                if any(c.get("type") == "PodScheduled" and c.get("status") == "False" and c.get("reason") == "Unschedulable" for c in conds):
-=======
                 if any(
                     c.get("type") == "PodScheduled"
                     and c.get("status") == "False"
                     and c.get("reason") == "Unschedulable"
                     for c in conds
                 ):
->>>>>>> fix/safe-kubeopt
                     unschedulable += 1
 
         if running == expected_pods:
@@ -402,13 +353,9 @@ def _wait_scheduling_settled(namespace: str, expected_pods: int, timeout_s: int 
         time.sleep(1)
 
     pods = _kubectl_json(["get", "pods", "-n", namespace]).get("items", [])
-<<<<<<< HEAD
-    running = sum(1 for p in pods if p.get("status", {}).get("phase") == "Running" and p.get("spec", {}).get("nodeName"))
-=======
     running = sum(
         1 for p in pods if p.get("status", {}).get("phase") == "Running" and p.get("spec", {}).get("nodeName")
     )
->>>>>>> fix/safe-kubeopt
     return running, max(0, expected_pods - running)
 
 
@@ -419,10 +366,7 @@ def _run_static_arm_live(
     catalog_by_type: Dict[str, Dict[str, Any]],
     family_preferences: Optional[Dict[str, str]],
     arm_tag: str,
-<<<<<<< HEAD
-=======
     affinity_label_key: str = "kubeopt.io/resource-class",
->>>>>>> fix/safe-kubeopt
 ) -> Dict[str, int]:
     """Run BOTH batch cold-start and smallest-first staggered rollout against real kube-scheduler."""
     expected_pods = int(instance.scenarios[0].n_pods)
@@ -433,16 +377,12 @@ def _run_static_arm_live(
         _cleanup_static_bench_nodes()
         try:
             _create_static_kwok_nodes(instance, node_types, catalog_by_type, prefix=f"ko-{arm_tag}-{mode}")
-<<<<<<< HEAD
-            ns_doc, deps = _build_static_deployments(ns, suite, family_preferences=family_preferences)
-=======
             ns_doc, deps = _build_static_deployments(
                 ns,
                 suite,
                 family_preferences=family_preferences,
                 affinity_label_key=affinity_label_key,
             )
->>>>>>> fix/safe-kubeopt
             _kubectl_apply_yaml([ns_doc])
 
             if mode == "batch":
@@ -461,16 +401,12 @@ def _run_static_arm_live(
             results[f"{mode}_running"] = running
             results[f"{mode}_pending"] = pending
         finally:
-<<<<<<< HEAD
-            subprocess.run(["kubectl", "delete", "namespace", ns, "--ignore-not-found=true", "--wait=true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
-=======
             subprocess.run(
                 ["kubectl", "delete", "namespace", ns, "--ignore-not-found=true", "--wait=true"],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 check=False,
             )
->>>>>>> fix/safe-kubeopt
             _cleanup_static_bench_nodes()
 
     return results
@@ -538,11 +474,8 @@ def main() -> None:
     if args.suites:
         allowed = set(args.suites)
         suites = [s for s in suites if s.suite_id in allowed]
-<<<<<<< HEAD
-=======
     if not suites:
         raise ValueError(f"No matching workload suites found for --suites {args.suites}")
->>>>>>> fix/safe-kubeopt
 
     _cleanup_static_bench_nodes()
     _wait_zero_kwok_nodes()
@@ -599,13 +532,6 @@ def main() -> None:
                 seed=args.seed,
             )
             arm2_live = _run_static_arm_live(
-<<<<<<< HEAD
-                suite, inst, safe.node_types, catalog_by_type, family_preferences=safe.family_preferences, arm_tag="safe"
-            )
-            print(
-                f"  Arm 2 (Safe KubeOpt) : ${safe.cost_usd_hr:.4f}/hr [{safe.strategy}] | {_fmt_types(inst, safe.node_types)}\n"
-                f"    Sim Pred : rand_succ={safe.report.success_rate*100:.0f}% | staggered_pending={safe.report.staggered_pending} | fam_aff={safe.report.used_family_affinity}\n"
-=======
                 suite,
                 inst,
                 safe.node_types,
@@ -618,7 +544,6 @@ def main() -> None:
                 f"  Arm 2 (Safe KubeOpt) : ${safe.cost_usd_hr:.4f}/hr [{safe.strategy}] | {_fmt_types(inst, safe.node_types)}\n"
                 f"    Sim Pred : rand_succ={safe.report.success_rate*100:.0f}% | staggered_pending={safe.report.staggered_pending} | "
                 f"aff={safe.report.used_family_affinity} ({safe.report.affinity_label_key})\n"
->>>>>>> fix/safe-kubeopt
                 f"    Live KWOK: batch_pending={arm2_live['batch_pending']} | staggered_pending={arm2_live['staggered_pending']}",
                 flush=True,
             )
@@ -639,15 +564,11 @@ def main() -> None:
                     karp_fleet = str(live["fleet"])
                     karp_nodes = int(live["n_nodes"])
                 finally:
-<<<<<<< HEAD
-                    subprocess.run(["kubectl", "delete", "namespace", ns_k, "--ignore-not-found=true", "--wait=false"], stdout=subprocess.DEVNULL, check=False)
-=======
                     subprocess.run(
                         ["kubectl", "delete", "namespace", ns_k, "--ignore-not-found=true", "--wait=false"],
                         stdout=subprocess.DEVNULL,
                         check=False,
                     )
->>>>>>> fix/safe-kubeopt
                     _wait_zero_kwok_nodes()
                 vs_karp = (1.0 - safe.cost_usd_hr / karp_cost) * 100.0 if karp_cost > 0 else 0.0
                 print(
@@ -683,13 +604,9 @@ def main() -> None:
     finally:
         _cleanup_static_bench_nodes()
         if args.teardown_after:
-<<<<<<< HEAD
-            subprocess.run(["bash", str(PROJECT_ROOT / "scripts" / "setup-kind-karpenter-kwok.sh"), "--teardown"], check=False)
-=======
             subprocess.run(
                 ["bash", str(PROJECT_ROOT / "scripts" / "setup-kind-karpenter-kwok.sh"), "--teardown"], check=False
             )
->>>>>>> fix/safe-kubeopt
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -716,11 +633,7 @@ def main() -> None:
             f"**{r['safe_vs_karpenter_pct']:+.2f}%** |"
         )
     md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
-<<<<<<< HEAD
-    print(f"\n[DONE] Saved Milestone 2.5 reports:\n  CSV: {csv_path}\n  MD : {md_path}")
-=======
     print(f"\n[DONE] Saved KubeOpt vs raw Karpenter under kube-scheduler reports:\n  CSV: {csv_path}\n  MD : {md_path}")
->>>>>>> fix/safe-kubeopt
 
 
 if __name__ == "__main__":
