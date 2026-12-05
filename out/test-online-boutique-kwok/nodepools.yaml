@@ -4,7 +4,7 @@ metadata:
   name: kubeopt-static-c6a-large
   labels:
     kubeopt.io/managed-by: kubeopt-safe
-    kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T145926Z
+    kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T220910Z
     kubeopt.io/capacity-mode: static
 spec:
   replicas: 1
@@ -14,7 +14,7 @@ spec:
     metadata:
       labels:
         kubeopt.io/pool: static
-        kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T145926Z
+        kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T220910Z
         kubeopt.io/capacity-mode: static
         kubeopt.io/resource-class: compute
         kubeopt.io/pool-name: kubeopt-static-c6a-large
@@ -52,7 +52,7 @@ metadata:
   name: kubeopt-surge-fallback
   labels:
     kubeopt.io/managed-by: kubeopt-safe
-    kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T145926Z
+    kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T220910Z
     kubeopt.io/capacity-mode: surge-fallback
 spec:
   disruption:
@@ -62,7 +62,7 @@ spec:
     metadata:
       labels:
         kubeopt.io/pool: surge
-        kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T145926Z
+        kubeopt.io/intent-id: kubeopt-safe-kwok-20261204T220910Z
         kubeopt.io/capacity-mode: surge-fallback
     spec:
       nodeClassRef:

@@ -113,6 +113,12 @@ print(json.dumps({
     kubectl rollout status daemonset/kube-proxy -n kube-system --timeout=60s || true
   }
 
+# env parameters for Karpenter :
+#                {\"name\": \"BATCH_IDLE_DURATION\", \"value\": \"5s\"},   
+#                {\"name\": \"BATCH_MAX_DURATION\", \"value\": \"20s\"},
+#                {\"name\": \"KUBE_CLIENT_QPS\", \"value\": \"400\"},
+#                {\"name\": \"KUBE_CLIENT_BURST\", \"value\": \"600\"}
+
   patch_instance_types_cm() {
     local ns="$1"
     local container_name raw_img fixed_img pull_policy="IfNotPresent"
@@ -126,7 +132,7 @@ print(json.dumps({
       pull_policy="Never"
     fi
 
-    echo "--- Mounting ${CNI_MODE} catalog into deployment/karpenter (ns: ${ns}, image: ${fixed_img}) ---"
+    echo "--- Mounting ${CNI_MODE} catalog & tuned batching/QPS into deployment/karpenter (ns: ${ns}, image: ${fixed_img}) ---"
 
     kubectl create configmap kwok-instance-types -n "${ns}" \
       --from-file=instance_types.json="${KWOK_JSON}" \
@@ -154,7 +160,11 @@ print(json.dumps({
                 \"requests\": {\"cpu\": \"200m\", \"memory\": \"256Mi\"}
               },
               \"env\": [
-                {\"name\": \"INSTANCE_TYPES_FILE_PATH\", \"value\": \"/etc/karpenter/instance_types.json\"}
+                {\"name\": \"INSTANCE_TYPES_FILE_PATH\", \"value\": \"/etc/karpenter/instance_types.json\"},
+                {\"name\": \"BATCH_IDLE_DURATION\", \"value\": \"1s\"},
+                {\"name\": \"BATCH_MAX_DURATION\", \"value\": \"10s\"},
+                {\"name\": \"KUBE_CLIENT_QPS\", \"value\": \"200\"},
+                {\"name\": \"KUBE_CLIENT_BURST\", \"value\": \"300\"}
               ],
               \"volumeMounts\": [{\"name\": \"kwok-instance-types\", \"mountPath\": \"/etc/karpenter\", \"readOnly\": true}]
             }]
@@ -224,8 +234,6 @@ print(json.dumps({
   fi
 
   # 7. Install KWOK + build & deploy real Karpenter provider into kind.local
-  # Skip rebuild if Karpenter + KWOK are already installed in this kind cluster
-  #  (prevents Helm Server-Side Apply conflicts with kubectl-patch on re-runs)
   local existing_ns
   existing_ns="$(detect_karpenter_ns)"
   if [ -n "${existing_ns}" ] \
@@ -265,6 +273,7 @@ print(json.dumps({
   patch_instance_types_cm "${karp_ns}"
 
   # 8. Apply KWOKNodeClass & Dynamic Benchmark NodePool
+  # We can use nodes: 100%
   echo "---     [.5/5] Applying KWOKNodeClass & Dynamic Benchmark NodePool ---"
   kubectl apply -f - <<'EOF'
 apiVersion: karpenter.kwok.sh/v1alpha1
@@ -279,9 +288,9 @@ metadata:
 spec:
   disruption:
     consolidationPolicy: WhenEmptyOrUnderutilized
-    consolidateAfter: 5s
+    consolidateAfter: 10s
     budgets:
-      - nodes: "100%"
+      - nodes: "10%"
   template:
     metadata:
       labels:

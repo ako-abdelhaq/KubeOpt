@@ -1,4 +1,4 @@
-intent_id: kubeopt-safe-kwok-20261204T145926Z
+intent_id: kubeopt-safe-kwok-20261204T220910Z
 provider: kwok
 region: eu-west-1
 cni_mode: prefix_delegation

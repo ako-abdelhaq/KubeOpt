@@ -1,0 +1,996 @@
+# Provenance: CNCF Production Cluster = argoproj/argo-cd@v3.6.4 (HA) + prometheus-operator/kube-prometheus (Prometheus/Alertmanager/Grafana) + opentelemetry-demo@2.0.2 + microservices-demo (uniform 10x stateless / 2x stateful)
+# Total: 45 workloads, 326 pods | 50.10c / 57.23GiB
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-argocd-applicationset-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: argocd-argocd-applicationset-controller
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-applicationset-controller
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-argocd-dex-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: argocd-argocd-dex-server
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-dex-server
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-argocd-notifications-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: argocd-argocd-notifications-controller
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-notifications-controller
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-argocd-redis-ha-haproxy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: argocd-argocd-redis-ha-haproxy
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-redis-ha-haproxy
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-argocd-repo-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: argocd-argocd-repo-server
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-repo-server
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-argocd-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: argocd-argocd-server
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-server
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: argocd-argocd-application-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: argocd-argocd-application-controller
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-application-controller
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+  serviceName: argocd-argocd-application-controller
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: argocd-argocd-redis-ha-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: argocd-argocd-redis-ha-server
+  template:
+    metadata:
+      labels:
+        app: argocd-argocd-redis-ha-server
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+  serviceName: argocd-argocd-redis-ha-server
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: obs-prometheus-k8s
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: obs-prometheus-k8s
+  template:
+    metadata:
+      labels:
+        app: obs-prometheus-k8s
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 400Mi
+  serviceName: obs-prometheus-k8s
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: obs-alertmanager-main
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: obs-alertmanager-main
+  template:
+    metadata:
+      labels:
+        app: obs-alertmanager-main
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+  serviceName: obs-alertmanager-main
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: obs-grafana
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: obs-grafana
+  template:
+    metadata:
+      labels:
+        app: obs-grafana
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-grafana
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-grafana
+  template:
+    metadata:
+      labels:
+        app: otel-grafana
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 150Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-jaeger
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: otel-jaeger
+  template:
+    metadata:
+      labels:
+        app: otel-jaeger
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 400Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-otel-collector
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-otel-collector
+  template:
+    metadata:
+      labels:
+        app: otel-otel-collector
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 200Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-prometheus
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: otel-prometheus
+  template:
+    metadata:
+      labels:
+        app: otel-prometheus
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 300Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-accounting
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-accounting
+  template:
+    metadata:
+      labels:
+        app: otel-accounting
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-ad
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-ad
+  template:
+    metadata:
+      labels:
+        app: otel-ad
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 300Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-cart
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-cart
+  template:
+    metadata:
+      labels:
+        app: otel-cart
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 160Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-checkout
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-checkout
+  template:
+    metadata:
+      labels:
+        app: otel-checkout
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-currency
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-currency
+  template:
+    metadata:
+      labels:
+        app: otel-currency
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-email
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-email
+  template:
+    metadata:
+      labels:
+        app: otel-email
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-flagd
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-flagd
+  template:
+    metadata:
+      labels:
+        app: otel-flagd
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 150Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-fraud-detection
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-fraud-detection
+  template:
+    metadata:
+      labels:
+        app: otel-fraud-detection
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 300Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-frontend
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-frontend
+  template:
+    metadata:
+      labels:
+        app: otel-frontend
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 250Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-frontend-proxy
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-frontend-proxy
+  template:
+    metadata:
+      labels:
+        app: otel-frontend-proxy
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-image-provider
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-image-provider
+  template:
+    metadata:
+      labels:
+        app: otel-image-provider
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-kafka
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: otel-kafka
+  template:
+    metadata:
+      labels:
+        app: otel-kafka
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 600Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-payment
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-payment
+  template:
+    metadata:
+      labels:
+        app: otel-payment
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-product-catalog
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-product-catalog
+  template:
+    metadata:
+      labels:
+        app: otel-product-catalog
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-quote
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-quote
+  template:
+    metadata:
+      labels:
+        app: otel-quote
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-recommendation
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-recommendation
+  template:
+    metadata:
+      labels:
+        app: otel-recommendation
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 500Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-shipping
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: otel-shipping
+  template:
+    metadata:
+      labels:
+        app: otel-shipping
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-valkey-cart
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: otel-valkey-cart
+  template:
+    metadata:
+      labels:
+        app: otel-valkey-cart
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: otel-opensearch
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: otel-opensearch
+  template:
+    metadata:
+      labels:
+        app: otel-opensearch
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 128Mi
+  serviceName: otel-opensearch
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-adservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-adservice
+  template:
+    metadata:
+      labels:
+        app: shop-adservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 200m
+            memory: 180Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-shippingservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-shippingservice
+  template:
+    metadata:
+      labels:
+        app: shop-shippingservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-checkoutservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-checkoutservice
+  template:
+    metadata:
+      labels:
+        app: shop-checkoutservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-currencyservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-currencyservice
+  template:
+    metadata:
+      labels:
+        app: shop-currencyservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-emailservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-emailservice
+  template:
+    metadata:
+      labels:
+        app: shop-emailservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-productcatalogservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-productcatalogservice
+  template:
+    metadata:
+      labels:
+        app: shop-productcatalogservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-frontend
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-frontend
+  template:
+    metadata:
+      labels:
+        app: shop-frontend
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-recommendationservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-recommendationservice
+  template:
+    metadata:
+      labels:
+        app: shop-recommendationservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 220Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-cartservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-cartservice
+  template:
+    metadata:
+      labels:
+        app: shop-cartservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 200m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-redis-cart
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shop-redis-cart
+  template:
+    metadata:
+      labels:
+        app: shop-redis-cart
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-paymentservice
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: shop-paymentservice
+  template:
+    metadata:
+      labels:
+        app: shop-paymentservice
+    spec:
+      containers:
+      - name: app
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
