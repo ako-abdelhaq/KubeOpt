@@ -23,7 +23,7 @@ warn() { printf '[%s] [WARN]  %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 fail() { printf '[%s] [ERROR] %s\n' "$(date +%H:%M:%S)" "$*" >&2; exit 1; }
 
 WITH_LOADTEST=0
-SKIP_DYNAMIC=0
+SKIP_DYNAMIC=1
 DOWNLOAD_WHEELS=0
 RECREATE=0
 PROJECT_DIR_ARG=""
