@@ -1,0 +1,65 @@
+name: Verify KubeOpt Benchmark (Clean Machines)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  benchmark-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache pip and Go modules
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/pip
+            ~/go/pkg/mod
+          key: ${{ runner.os }}-${{ runner.arch }}-kubeopt-${{ hashFiles('pyproject.toml', 'scripts/install_deps.sh') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-kubeopt-
+
+      - name: Install Python dependencies into .venv
+        run: ./scripts/install_deps.sh
+
+      - name: Setup Kind + Karpenter + KWOK cluster
+        run: |
+          source .venv/bin/activate
+          ./scripts/setup-kind-karpenter-kwok.sh
+
+      - name: Run full KubeOpt benchmark
+        run: |
+          source .venv/bin/activate
+          export PATH="${HOME}/.local/bin:${PATH}"
+          ./run_safe_kubeopt_benchmark.sh
+
+      - name: Upload benchmark logs & artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-logs-${{ matrix.os }}
+          path: artifacts/scheduler_karpenter_benchmark/
+          if-no-files-found: ignore
+
+      - name: Teardown Kind cluster
+        if: always()
+        run: ./scripts/setup-kind-karpenter-kwok.sh --teardown
+
+  unit-tests-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Python dependencies & run unit tests
+        run: |
+          ./scripts/install_deps.sh
+          source .venv/bin/activate
+          pytest -v tests/kubeopt/test_scheduler_sim.py tests/kubeopt/test_safe_kubeopt_tools.py
