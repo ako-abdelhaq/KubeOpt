@@ -39,7 +39,7 @@ jobs:
         run: |
           source .venv/bin/activate
           export PATH="${HOME}/.local/bin:${PATH}"
-          ./run_safe_kubeopt_benchmark.sh
+          ./scripts/run_safe_kubeopt_benchmark.sh
 
       - name: Upload benchmark logs & artifacts
         if: always()
