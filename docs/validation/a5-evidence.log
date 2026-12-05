@@ -1,0 +1,346 @@
+=== Milestone A5 Verification Started at 2026-11-25T18:15:51Z ===
+--- [1/5] Running Offline pytest Suite ---
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: locust-2.47.0
+collecting ... collected 5 items
+
+tests/policy/test_simple_policy.py::test_valid_fleet_passes_validation_and_cost_guardrails PASSED [ 20%]
+tests/policy/test_simple_policy.py::test_invalid_fleet_is_rejected_with_clear_reasons PASSED [ 40%]
+tests/policy/test_simple_policy.py::test_duplicate_static_pool_and_bad_az_rejected PASSED [ 60%]
+tests/policy/test_simple_policy.py::test_generated_karpenter_v1_static_and_overflow_invariants PASSED [ 80%]
+tests/policy/test_simple_policy.py::test_cli_generates_yaml_diffs_blocks_unapproved_apply_and_saves_prev PASSED [100%]
+
+============================== 5 passed in 4.04s ===============================
+
+--- [2/5] Verifying Rejection of Invalid Fleet Document ---
+INVALID FLEET DOCUMENT:
+  - Static instance_type 't3.large' is not in the eligible eu-west-1 catalog
+  - Overflow instance_type 'g5.xlarge' is not in the eligible eu-west-1 catalog
+  - Total static vCPUs (12) exceeds max_vcpus (6)
+  - Estimated static cost ($0.6420/hr) exceeds max_hourly_usd ($0.3500/hr)
+[PASS] invalid_fleet.yaml rejected as expected.
+
+--- [3/5] Generating Static + Dynamic Overflow NodePools from simple_fleet.yaml ---
+--- /dev/null
++++ generated_nodepools.yaml
+@@ -0,0 +1,153 @@
++apiVersion: karpenter.sh/v1
++kind: NodePool
++metadata:
++  name: static-c6i-large
++  labels:
++    kubeopt.io/managed-by: policy-manager
++    kubeopt.io/intent-id: fleet-20261121-static-v1
++    kubeopt.io/capacity-mode: static
++spec:
++  replicas: 1
++  limits:
++    nodes: 2
++  template:
++    metadata:
++      labels:
++        kubeopt.io/workload-tier: application
++        kubeopt.io/capacity-mode: static
++        kubeopt.io/pool-name: static-c6i-large
++    spec:
++      nodeClassRef:
++        group: karpenter.k8s.aws
++        kind: EC2NodeClass
++        name: default
++      taints:
++      - key: kubeopt.io/workload-tier
++        value: application
++        effect: NoSchedule
++      requirements:
++      - key: node.kubernetes.io/instance-type
++        operator: In
++        values:
++        - c6i.large
++      - key: karpenter.sh/capacity-type
++        operator: In
++        values:
++        - on-demand
++      - key: kubernetes.io/arch
++        operator: In
++        values:
++        - amd64
++      - key: kubernetes.io/os
++        operator: In
++        values:
++        - linux
++      - key: topology.kubernetes.io/zone
++        operator: In
++        values:
++        - eu-west-1a
++        - eu-west-1b
++---
++apiVersion: karpenter.sh/v1
++kind: NodePool
++metadata:
++  name: static-m6i-large
++  labels:
++    kubeopt.io/managed-by: policy-manager
++    kubeopt.io/intent-id: fleet-20261121-static-v1
++    kubeopt.io/capacity-mode: static
++spec:
++  replicas: 1
++  limits:
++    nodes: 2
++  template:
++    metadata:
++      labels:
++        kubeopt.io/workload-tier: application
++        kubeopt.io/capacity-mode: static
++        kubeopt.io/pool-name: static-m6i-large
++    spec:
++      nodeClassRef:
++        group: karpenter.k8s.aws
++        kind: EC2NodeClass
++        name: default
++      taints:
++      - key: kubeopt.io/workload-tier
++        value: application
++        effect: NoSchedule
++      requirements:
++      - key: node.kubernetes.io/instance-type
++        operator: In
++        values:
++        - m6i.large
++      - key: karpenter.sh/capacity-type
++        operator: In
++        values:
++        - on-demand
++      - key: kubernetes.io/arch
++        operator: In
++        values:
++        - amd64
++      - key: kubernetes.io/os
++        operator: In
++        values:
++        - linux
++      - key: topology.kubernetes.io/zone
++        operator: In
++        values:
++        - eu-west-1a
++        - eu-west-1b
++---
++apiVersion: karpenter.sh/v1
++kind: NodePool
++metadata:
++  name: dynamic-overflow
++  labels:
++    kubeopt.io/managed-by: policy-manager
++    kubeopt.io/intent-id: fleet-20261121-static-v1
++    kubeopt.io/capacity-mode: overflow
++spec:
++  limits:
++    cpu: '4'
++    memory: 16Gi
++  disruption:
++    consolidationPolicy: WhenEmptyOrUnderutilized
++    consolidateAfter: 60s
++  template:
++    metadata:
++      labels:
++        kubeopt.io/workload-tier: application
++        kubeopt.io/capacity-mode: overflow
++        kubeopt.io/pool-name: dynamic-overflow
++    spec:
++      nodeClassRef:
++        group: karpenter.k8s.aws
++        kind: EC2NodeClass
++        name: default
++      taints:
++      - key: kubeopt.io/workload-tier
++        value: application
++        effect: NoSchedule
++      requirements:
++      - key: node.kubernetes.io/instance-type
++        operator: In
++        values:
++        - c6i.large
++        - m6i.large
++      - key: karpenter.sh/capacity-type
++        operator: In
++        values:
++        - on-demand
++      - key: kubernetes.io/arch
++        operator: In
++        values:
++        - amd64
++      - key: kubernetes.io/os
++        operator: In
++        values:
++        - linux
++      - key: topology.kubernetes.io/zone
++        operator: In
++        values:
++        - eu-west-1a
++        - eu-west-1b
+
+[OK] Generated 3 NodePools for 'fleet-20261121-static-v1' -> manifests/generated/nodepools.yaml
+     Static Nodes: 2 (4 vCPUs) | Allocatable: 3610m CPU, 10045 MiB RAM | Est. Static Cost: $0.1982/hr
+
+--- [4/5] Verifying Approval Gate Blocks Unapproved --apply ---
+BLOCKED: --apply requires --approve to prevent accidental infrastructure changes.
+[PASS] Unapproved --apply blocked as expected.
+
+--- [5/5] Inspecting Generated Karpenter v1 Manifests (manifests/generated/nodepools.yaml) ---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: static-c6i-large
+  labels:
+    kubeopt.io/managed-by: policy-manager
+    kubeopt.io/intent-id: fleet-20261121-static-v1
+    kubeopt.io/capacity-mode: static
+spec:
+  replicas: 1
+  limits:
+    nodes: 2
+  template:
+    metadata:
+      labels:
+        kubeopt.io/workload-tier: application
+        kubeopt.io/capacity-mode: static
+        kubeopt.io/pool-name: static-c6i-large
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      taints:
+      - key: kubeopt.io/workload-tier
+        value: application
+        effect: NoSchedule
+      requirements:
+      - key: node.kubernetes.io/instance-type
+        operator: In
+        values:
+        - c6i.large
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - on-demand
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: topology.kubernetes.io/zone
+        operator: In
+        values:
+        - eu-west-1a
+        - eu-west-1b
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: static-m6i-large
+  labels:
+    kubeopt.io/managed-by: policy-manager
+    kubeopt.io/intent-id: fleet-20261121-static-v1
+    kubeopt.io/capacity-mode: static
+spec:
+  replicas: 1
+  limits:
+    nodes: 2
+  template:
+    metadata:
+      labels:
+        kubeopt.io/workload-tier: application
+        kubeopt.io/capacity-mode: static
+        kubeopt.io/pool-name: static-m6i-large
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      taints:
+      - key: kubeopt.io/workload-tier
+        value: application
+        effect: NoSchedule
+      requirements:
+      - key: node.kubernetes.io/instance-type
+        operator: In
+        values:
+        - m6i.large
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - on-demand
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: topology.kubernetes.io/zone
+        operator: In
+        values:
+        - eu-west-1a
+        - eu-west-1b
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: dynamic-overflow
+  labels:
+    kubeopt.io/managed-by: policy-manager
+    kubeopt.io/intent-id: fleet-20261121-static-v1
+    kubeopt.io/capacity-mode: overflow
+spec:
+  limits:
+    cpu: '4'
+    memory: 16Gi
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 60s
+  template:
+    metadata:
+      labels:
+        kubeopt.io/workload-tier: application
+        kubeopt.io/capacity-mode: overflow
+        kubeopt.io/pool-name: dynamic-overflow
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      taints:
+      - key: kubeopt.io/workload-tier
+        value: application
+        effect: NoSchedule
+      requirements:
+      - key: node.kubernetes.io/instance-type
+        operator: In
+        values:
+        - c6i.large
+        - m6i.large
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values:
+        - on-demand
+      - key: kubernetes.io/arch
+        operator: In
+        values:
+        - amd64
+      - key: kubernetes.io/os
+        operator: In
+        values:
+        - linux
+      - key: topology.kubernetes.io/zone
+        operator: In
+        values:
+        - eu-west-1a
+        - eu-west-1b
+
+=== PASS: Milestone A5 Verification Complete! Evidence saved to docs/validation/a5-evidence.log ===

@@ -28,9 +28,6 @@ terraform.rc
 .env.local
 .env.*
 
-# python env 
-.venv/
-
 # OS generated files
 .DS_Store
 .DS_Store?
@@ -45,6 +42,3 @@ Thumbs.db
 
 # modified reports and notes
 *report*.txt
-
-# Log files 
-*.log

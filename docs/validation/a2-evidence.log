@@ -1,0 +1,63 @@
+=== [1] Nodes & Placement Tiers ===
+NAME                                         STATUS   ROLES    AGE     VERSION               NODE-ROLE   WORKLOAD-TIER   NODEPOOL       INSTANCE-TYPE
+ip-10-42-29-164.eu-west-1.compute.internal   Ready    <none>   5h58m   v1.36.5-eks-6e7947a   system      stateful                       t3.large
+ip-10-42-29-29.eu-west-1.compute.internal    Ready    <none>   5h58m   v1.36.5-eks-6e7947a   system      stateful                       t3.large
+ip-10-42-44-41.eu-west-1.compute.internal    Ready    <none>   3h7m    v1.36.5-eks-6e7947a               application     baseline-app   c6a.large
+=== [2] Production Pods & Node Placement ===
+NAME                               READY   STATUS      RESTARTS   AGE    IP             NODE                                         NOMINATED NODE   READINESS GATES
+ako-postgres-0                     1/1     Running     0          3h7m   10.42.21.49    ip-10-42-29-164.eu-west-1.compute.internal   <none>           <none>
+ako-project-dep-65b84cf5dd-s94vk   2/2     Running     0          3h7m   10.42.44.134   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+broadcaster-dep-b9f988d8f-4ql6l    1/1     Running     0          3h7m   10.42.44.130   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+broadcaster-dep-b9f988d8f-8fvhv    1/1     Running     0          3h7m   10.42.44.129   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+broadcaster-dep-b9f988d8f-dtnh6    1/1     Running     0          3h7m   10.42.44.131   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+broadcaster-dep-b9f988d8f-dv6v8    1/1     Running     0          3h7m   10.42.44.128   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+broadcaster-dep-b9f988d8f-gj2b9    1/1     Running     0          3h7m   10.42.44.133   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+broadcaster-dep-b9f988d8f-pw9q9    1/1     Running     0          3h7m   10.42.44.132   ip-10-42-44-41.eu-west-1.compute.internal    <none>           <none>
+nats-dep-649877894c-plwf4          1/1     Running     0          3h7m   10.42.21.48    ip-10-42-29-164.eu-west-1.compute.internal   <none>           <none>
+todo-generator-29892540-dfr6l      0/1     Completed   0          159m   10.42.31.149   ip-10-42-29-29.eu-west-1.compute.internal    <none>           <none>
+todo-generator-29892600-zhxrr      0/1     Completed   0          99m    10.42.31.149   ip-10-42-29-29.eu-west-1.compute.internal    <none>           <none>
+todo-generator-29892660-ggmjp      0/1     Completed   0          39m    10.42.31.149   ip-10-42-29-29.eu-west-1.compute.internal    <none>           <none>
+=== [3] PersistentVolumes & PersistentVolumeClaims ===
+NAME                                                        CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                     STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/prod-image-cache-pv                        1Gi        RWO            Retain           Bound    production/prod-image-cache-pvc           manual         <unset>                          3h7m
+persistentvolume/pvc-57426cba-57e9-464e-aafb-ecb7a99da4e8   10Gi       RWO            Delete           Bound    production/postgres-data-ako-postgres-0   gp3-stateful   <unset>                          3h7m
+persistentvolume/pvc-a45db584-cdbe-4ed2-9211-5b060f6832be   1Gi        RWO            Delete           Bound    production/postgres-backup-pvc            gp3-stateful   <unset>                          3h7m
+
+NAME                                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-backup-pvc            Bound    pvc-a45db584-cdbe-4ed2-9211-5b060f6832be   1Gi        RWO            gp3-stateful   <unset>                 3h7m
+persistentvolumeclaim/postgres-data-ako-postgres-0   Bound    pvc-57426cba-57e9-464e-aafb-ecb7a99da4e8   10Gi       RWO            gp3-stateful   <unset>                 3h7m
+persistentvolumeclaim/prod-image-cache-pvc           Bound    prod-image-cache-pv                        1Gi        RWO            manual         <unset>                 3h7m
+=== [4] Gateway & HTTPRoute Status ===
+NAME               CLASS   ADDRESS                                                                   PROGRAMMED   AGE
+ako-todo-gateway   eg      abdb454bca0334c77a15d9f0e2d453e7-2009440792.eu-west-1.elb.amazonaws.com   True         10m
+NAME                 HOSTNAMES                                       AGE
+combined-app-route   ["localhost","*.eu-west-1.elb.amazonaws.com"]   11m
+=== [5] Database Row Count Before & After Pod Restart ===
+ count 
+-------
+     6
+(1 row)
+
+pod "ako-postgres-0" deleted from production namespace
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+ count 
+-------
+     6
+(1 row)
+
+=== [6] Broadcaster Logs ===
+[2026-11-01T16:31:48.296Z] [INFO] broadcaster-dep-b9f988d8f-8fvhv: Connected to NATS at my-nats:4222 (Queue Group: todo-broadcaster-workers)
+[2026-11-01T16:31:48.470Z] [INFO] broadcaster-dep-b9f988d8f-dtnh6: Connected to NATS at my-nats:4222 (Queue Group: todo-broadcaster-workers)
+[2026-11-01T16:31:48.291Z] [INFO] broadcaster-dep-b9f988d8f-dv6v8: Connected to NATS at my-nats:4222 (Queue Group: todo-broadcaster-workers)
+[2026-11-01T16:31:48.486Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Connected to NATS at my-nats:4222 (Queue Group: todo-broadcaster-workers)
+[2026-11-01T17:00:08.524Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Received NATS message: {"user":"bot","action":"created","todo":{"id":4,"content":"Read https://en.wikipedia.org/wiki/St._Charles,_Arkansas","done":false}}
+[2026-11-01T17:00:08.859Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Sent notification to Telegram.
+[2026-11-01T19:00:03.657Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Received NATS message: {"user":"bot","action":"created","todo":{"id":6,"content":"Read https://en.wikipedia.org/wiki/Christiana,_Tennessee","done":false}}
+[2026-11-01T19:00:03.791Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Sent notification to Telegram.
+[2026-11-01T19:35:50.114Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Received NATS message: {"user":"bot","action":"updated","todo":{"id":6,"content":"Read https://en.wikipedia.org/wiki/Christiana,_Tennessee","done":true}}
+[2026-11-01T19:35:50.218Z] [INFO] broadcaster-dep-b9f988d8f-gj2b9: Sent notification to Telegram.
+[2026-11-01T16:31:48.321Z] [INFO] broadcaster-dep-b9f988d8f-pw9q9: Connected to NATS at my-nats:4222 (Queue Group: todo-broadcaster-workers)
+[2026-11-01T18:00:03.280Z] [INFO] broadcaster-dep-b9f988d8f-pw9q9: Received NATS message: {"user":"bot","action":"created","todo":{"id":5,"content":"Read https://en.wikipedia.org/wiki/The_Only_Way_Is_Essex_series_14","done":false}}
+[2026-11-01T18:00:03.614Z] [INFO] broadcaster-dep-b9f988d8f-pw9q9: Sent notification to Telegram.
+[2026-11-01T16:31:48.363Z] [INFO] broadcaster-dep-b9f988d8f-4ql6l: Connected to NATS at my-nats:4222 (Queue Group: todo-broadcaster-workers)

@@ -1,0 +1,6 @@
+# Isolated dependencies for kubeopt_dynamic (forecasting & validation).
+# Core src/kubeopt/ does not require these packages.
+statsforecast>=2.0.0,<3.0.0
+pandas>=2.2.0,<4.0.0
+scipy>=1.14.0,<2.0.0
+statsmodels>=0.14.0,<1.0.0

@@ -1,0 +1,393 @@
+[18:59:51] [INFO ] Logging full output to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T185951Z.log
+[18:59:51] [INFO ] === Stage 1: Unit & Regression Tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: fugue-0.9.9, locust-2.47.0
+collecting ... collected 9 items
+
+tests/kubeopt/test_scheduler_sim.py::test_brittle_tight_fleet_detected_by_kube_scheduler_sim PASSED [ 11%]
+tests/kubeopt/test_scheduler_sim.py::test_find_scheduler_safe_fleet_repairs_brittle_fleet_to_100pct_packable PASSED [ 22%]
+tests/kubeopt/test_scheduler_sim.py::test_resource_class_preferences_empty_for_single_class_and_set_for_distinct_classes PASSED [ 33%]
+tests/kubeopt/test_scheduler_sim.py::test_already_safe_single_node_fleet_pays_zero_penalty PASSED [ 44%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_arch_eligibility_and_resource_class_affinity_gate PASSED [ 55%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_surge_fallback_uncapped_and_static_maxsurge_pod_slots PASSED [ 66%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_manifest_parsing_besteffort_hpa_namespaces_daemonsets_and_selectors PASSED [ 77%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_kwok_apply_and_verify_detects_surge_spill PASSED [ 88%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_credential_policy_kwok_offline_vs_aws_mandatory PASSED [100%]
+
+============================== 9 passed in 9.91s ===============================
+[19:00:09] [OK   ] Unit tests passed.
+[19:00:09] [INFO ] === Stage 2: Live kind + KWOK + Stabilized Karpenter Benchmark (prefix_delegation standard_secondary_ip) ===
+[19:00:09] [INFO ] --- Running live benchmark for CNI mode: prefix_delegation ---
+=== Ensuring kind + KWOK + Karpenter cluster is ready (cni_mode=prefix_delegation) ===
+---     [.1/5] Exporting catalog (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+---     [.2/5] Ensuring local kind cluster 'kubeopt-kwok-benchmark' exists ---
+Switched to context "kind-kubeopt-kwok-benchmark".
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+---     [.3/5] Preparing upstream kubernetes-sigs/karpenter (v1.14.1) ---
+---     [.4/5] Reusing existing Karpenter (ns: kube-system) & KWOK in kind-kubeopt-kwok-benchmark ---
+--- Mounting prefix_delegation catalog & tuned batching/QPS into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types unchanged
+deployment.apps/karpenter patched
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-hqdqk condition met
+---     [.5/5] Applying KWOKNodeClass & Dynamic Benchmark NodePool ---
+kwoknodeclass.karpenter.kwok.sh/default unchanged
+nodepool.karpenter.sh/kwok-benchmark configured
+=== [READY] Real Karpenter (v1.14.1) + KWOK active on kind-kubeopt-kwok-benchmark ===
+
+==================== [W1_online_boutique] (62 pods | 7.77c / 6.13GiB | Agg LB=$0.3283/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.3283/hr (vs LB: +0.00%) | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.3283/hr [raw+no_aff] | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$0.3283 -> final=$0.3283/hr (replaced=0 | 1x c6a.2xlarge)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-cj6lg']
+    [Karpenter trial 2/3] init=$0.3283 -> final=$0.3283/hr (replaced=0 | 1x c6a.2xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-xwcgn']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-xwcgn']
+    [Karpenter trial 3/3] init=$0.3283 -> final=$0.3283/hr (replaced=0 | 1x c6a.2xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-x2qvg']
+  Arm 3 (Karpenter x3) : median=$0.3283/hr [min=$0.3283, max=$0.3283, init=$0.3283, replaced=0.0] | Nodes=1 | 1x c6a.2xlarge (Safe KubeOpt vs Karpenter: +0.00%)
+
+==================== [W2_otel_astronomy] (86 pods | 12.40c / 15.96GiB | Agg LB=$0.5746/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.5746/hr (vs LB: +0.00%) | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.5746/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-cj92k']
+    [Karpenter trial 2/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-bk9k9']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-bk9k9']
+    [Karpenter trial 3/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-67cjk']
+  Arm 3 (Karpenter x3) : median=$0.6566/hr [min=$0.6566, max=$0.6566, init=$0.6566, replaced=0.0] | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +12.50%)
+
+==================== [W3_memory_data_tier] (32 pods | 23.00c / 141.00GiB | Agg LB=$1.3720/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $1.5228/hr (vs LB: +10.99%) | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.5228/hr [raw+no_aff] | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$1.5646 -> final=$1.5646/hr (replaced=0 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-dlk5b', 'kwok-benchmark-hq8tj', 'kwok-benchmark-tbr7h']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-dlk5b', 'kwok-benchmark-hq8tj', 'kwok-benchmark-tbr7h']
+    [Karpenter trial 2/3] init=$1.5646 -> final=$1.4855/hr (replaced=1 | 1x m6a.2xlarge, 1x r6a.4xlarge, 1x r7a.medium)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-h8rqs', 'kwok-benchmark-pgnjs', 'kwok-benchmark-vmgqp', 'kwok-benchmark-wx9z6']
+    [clean-slate wait 44s] ns_exists=False claims=['kwok-benchmark-h8rqs', 'kwok-benchmark-pgnjs', 'kwok-benchmark-vmgqp', 'kwok-benchmark-wx9z6']
+    [Karpenter trial 3/3] init=$1.5646 -> final=$1.5646/hr (replaced=0 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-7kgkg', 'kwok-benchmark-d2gjc', 'kwok-benchmark-zh7p8']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-7kgkg', 'kwok-benchmark-d2gjc', 'kwok-benchmark-zh7p8']
+  Arm 3 (Karpenter x3) : median=$1.5646/hr [min=$1.4855, max=$1.5646, init=$1.5646, replaced=0.0] | Nodes=3 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +2.67%)
+
+==================== [W4_high_density_pods] (200 pods | 9.86c / 15.62GiB | Agg LB=$0.4655/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.4655/hr (vs LB: +0.00%) | 3x c6a.large, 1x c6a.xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.4655/hr [raw+no_aff] | 3x c6a.large, 1x c6a.xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$0.5475 -> final=$0.5475/hr (replaced=0 | 1x c6a.2xlarge, 1x c6a.xlarge, 1x c7a.medium)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-99hnt', 'kwok-benchmark-9zdf4', 'kwok-benchmark-ssth8', 'kwok-benchmark-tvq97']
+    [clean-slate wait 44s] ns_exists=False claims=['kwok-benchmark-99hnt', 'kwok-benchmark-ssth8', 'kwok-benchmark-tvq97']
+    [Karpenter trial 2/3] init=$0.5746 -> final=$0.5475/hr (replaced=1 | 1x c6a.2xlarge, 1x c6a.xlarge, 1x c7a.medium)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-dp7s7', 'kwok-benchmark-klsjk', 'kwok-benchmark-x58bs']
+    [clean-slate wait 44s] ns_exists=False claims=['kwok-benchmark-dp7s7', 'kwok-benchmark-klsjk']
+    [Karpenter trial 3/3] init=$0.5746 -> final=$0.5746/hr (replaced=0 | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-cb2qt', 'kwok-benchmark-jn7wm', 'kwok-benchmark-x77bq']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-cb2qt', 'kwok-benchmark-jn7wm', 'kwok-benchmark-x77bq']
+  Arm 3 (Karpenter x3) : median=$0.5475/hr [min=$0.5475, max=$0.5746, init=$0.5746, replaced=0.0] | Nodes=3 | 1x c6a.2xlarge, 1x c6a.xlarge, 1x c7a.medium (Safe KubeOpt vs Karpenter: +14.99%)
+
+==================== [W5a_flash_sale_static_only] (194 pods | 23.68c / 18.50GiB | Agg LB=$1.0400/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $1.0400/hr (vs LB: +0.00%) | 3x c6a.2xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.0400/hr [raw+no_aff] | 3x c6a.2xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-5mjjg', 'kwok-benchmark-9jkd7']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-9jkd7']
+    [Karpenter trial 2/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-hhhg9', 'kwok-benchmark-hhkgk']
+    [clean-slate wait 42s] ns_exists=False claims=['kwok-benchmark-hhhg9']
+    [Karpenter trial 3/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-hj2gk', 'kwok-benchmark-sjd7s']
+    [clean-slate wait 47s] ns_exists=False claims=['kwok-benchmark-hj2gk']
+  Arm 3 (Karpenter x3) : median=$1.3133/hr [min=$1.3133, max=$1.3133, init=$1.3133, replaced=0.0] | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +20.81%)
+
+==================== [W6_bimodal_cpu_ram] (34 pods | 45.00c / 133.00GiB | Agg LB=$2.1278/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $2.1974/hr (vs LB: +3.27%) | 1x c6a.4xlarge, 2x m6a.4xlarge
+    Sim Pred : rand_succ=10% | staggered_pending=2
+    Live KWOK: batch_pending=1 | staggered_pending=2
+  Arm 2 (Safe KubeOpt) : $2.5038/hr [single_m6a_a95+no_aff] | 3x m6a.4xlarge, 1x m6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$2.8361 -> final=$2.8361/hr (replaced=0 | 2x c6a.4xlarge, 1x r6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 24s] ns_exists=False claims=['kwok-benchmark-7kxzx', 'kwok-benchmark-m95wl', 'kwok-benchmark-xb6nf', 'kwok-benchmark-xxm89', 'kwok-benchmark-zgtcz']
+    [clean-slate wait 47s] ns_exists=False claims=['kwok-benchmark-7kxzx', 'kwok-benchmark-m95wl', 'kwok-benchmark-xb6nf', 'kwok-benchmark-xxm89']
+    [Karpenter trial 2/3] init=$2.5823 -> final=$2.5823/hr (replaced=0 | 2x c6a.4xlarge, 1x r6a.4xlarge, 1x r6a.xlarge)
+    [clean-slate wait 25s] ns_exists=False claims=['kwok-benchmark-8n5pr', 'kwok-benchmark-dwfpw', 'kwok-benchmark-k6728', 'kwok-benchmark-rzsg2', 'kwok-benchmark-vz284']
+    [clean-slate wait 45s] ns_exists=False claims=['kwok-benchmark-8n5pr', 'kwok-benchmark-dwfpw', 'kwok-benchmark-rzsg2', 'kwok-benchmark-vz284']
+    [Karpenter trial 3/3] init=$3.3437 -> final=$2.7137/hr (replaced=1 | 2x c6a.4xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-972ct', 'kwok-benchmark-bp9nx', 'kwok-benchmark-crf6j', 'kwok-benchmark-d9pw5', 'kwok-benchmark-kfnnh']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-bp9nx', 'kwok-benchmark-crf6j', 'kwok-benchmark-d9pw5', 'kwok-benchmark-kfnnh']
+  Arm 3 (Karpenter x3) : median=$2.7137/hr [min=$2.5823, max=$2.8361, init=$2.8361, replaced=0.0] | Nodes=4 | 2x c6a.4xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +7.73%)
+
+==================== [W7_google_borg_2019] (600 pods | 82.00c / 163.75GiB | Agg LB=$3.5042/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $3.7253/hr (vs LB: +6.31%) | 1x c6a.2xlarge, 4x c6a.4xlarge, 1x m6a.4xlarge
+    Sim Pred : rand_succ=9% | staggered_pending=5
+    Live KWOK: batch_pending=47 | staggered_pending=5
+  Arm 2 (Safe KubeOpt) : $3.9398/hr [single_c6a+no_aff] | 6x c6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$4.5810 -> final=$4.0867/hr (replaced=3 | 1x c6a.2xlarge, 3x c6a.4xlarge, 1x c7a.medium, 2x m6a.4xlarge, 1x m6a.xlarge)
+    [clean-slate wait 21s] ns_exists=True claims=['kwok-benchmark-26dzv', 'kwok-benchmark-4mzc2', 'kwok-benchmark-c2wlt', 'kwok-benchmark-d8lns', 'kwok-benchmark-hvvr4', 'kwok-benchmark-jfzvp', 'kwok-benchmark-l6gqm', 'kwok-benchmark-nqfk5']
+    [clean-slate wait 45s] ns_exists=False claims=['kwok-benchmark-26dzv', 'kwok-benchmark-4mzc2', 'kwok-benchmark-c2wlt', 'kwok-benchmark-d8lns', 'kwok-benchmark-hvvr4', 'kwok-benchmark-jfzvp', 'kwok-benchmark-l6gqm', 'kwok-benchmark-nqfk5']
+    [clean-slate wait 68s] ns_exists=False claims=['kwok-benchmark-4mzc2', 'kwok-benchmark-c2wlt', 'kwok-benchmark-d8lns', 'kwok-benchmark-hvvr4', 'kwok-benchmark-jfzvp', 'kwok-benchmark-l6gqm', 'kwok-benchmark-nqfk5']
+    [Karpenter trial 2/3] init=$4.8211 -> final=$4.4626/hr (replaced=1 | 2x c6a.2xlarge, 4x c6a.4xlarge, 1x c6a.xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=True claims=['kwok-benchmark-4bql8', 'kwok-benchmark-77gjr', 'kwok-benchmark-bx749', 'kwok-benchmark-cvdsr', 'kwok-benchmark-fhnvr', 'kwok-benchmark-h4s2r', 'kwok-benchmark-mvpg8', 'kwok-benchmark-wmqwl']
+    [clean-slate wait 44s] ns_exists=False claims=['kwok-benchmark-4bql8', 'kwok-benchmark-77gjr', 'kwok-benchmark-bx749', 'kwok-benchmark-cvdsr', 'kwok-benchmark-fhnvr', 'kwok-benchmark-h4s2r', 'kwok-benchmark-mvpg8', 'kwok-benchmark-wmqwl']
+    [clean-slate wait 64s] ns_exists=False claims=['kwok-benchmark-4bql8', 'kwok-benchmark-77gjr', 'kwok-benchmark-bx749', 'kwok-benchmark-cvdsr', 'kwok-benchmark-fhnvr', 'kwok-benchmark-h4s2r', 'kwok-benchmark-mvpg8', 'kwok-benchmark-wmqwl']
+    [Karpenter trial 3/3] init=$5.0403 -> final=$4.6818/hr (replaced=1 | 1x c6a.2xlarge, 5x c6a.4xlarge, 1x c7a.medium, 1x r6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=True claims=['kwok-benchmark-55gzg', 'kwok-benchmark-5lh4w', 'kwok-benchmark-7fnld', 'kwok-benchmark-dnvdd', 'kwok-benchmark-h24m5', 'kwok-benchmark-n9tvw', 'kwok-benchmark-pvlgk', 'kwok-benchmark-w22fr']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-55gzg', 'kwok-benchmark-5lh4w', 'kwok-benchmark-7fnld', 'kwok-benchmark-dnvdd', 'kwok-benchmark-h24m5', 'kwok-benchmark-n9tvw', 'kwok-benchmark-pvlgk', 'kwok-benchmark-w22fr']
+    [clean-slate wait 64s] ns_exists=False claims=['kwok-benchmark-55gzg', 'kwok-benchmark-5lh4w', 'kwok-benchmark-dnvdd', 'kwok-benchmark-h24m5', 'kwok-benchmark-n9tvw', 'kwok-benchmark-pvlgk', 'kwok-benchmark-w22fr']
+  Arm 3 (Karpenter x3) : median=$4.4626/hr [min=$4.0867, max=$4.6818, init=$4.8211, replaced=1.0] | Nodes=8 | 2x c6a.2xlarge, 4x c6a.4xlarge, 1x c6a.xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +11.71%)
+
+==================== [W8_cncf_prod_cluster] (326 pods | 50.10c / 57.23GiB | Agg LB=$2.1341/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $2.1341/hr (vs LB: +0.00%) | 3x c6a.4xlarge, 2x c6a.large
+    Sim Pred : rand_succ=87% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $2.2162/hr [alpha_95+no_aff] | 3x c6a.4xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$2.1341 -> final=$2.1341/hr (replaced=0 | 3x c6a.4xlarge, 2x c6a.large)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-9jrxc', 'kwok-benchmark-grn42', 'kwok-benchmark-h67q4', 'kwok-benchmark-js7d4', 'kwok-benchmark-mgpc2']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-9jrxc', 'kwok-benchmark-grn42', 'kwok-benchmark-js7d4', 'kwok-benchmark-mgpc2']
+    [Karpenter trial 2/3] init=$2.1891 -> final=$2.1341/hr (replaced=1 | 3x c6a.4xlarge, 1x c6a.xlarge)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-4hhlj', 'kwok-benchmark-79kw5', 'kwok-benchmark-bn22s', 'kwok-benchmark-fhwgr']
+    [clean-slate wait 45s] ns_exists=False claims=['kwok-benchmark-4hhlj', 'kwok-benchmark-79kw5', 'kwok-benchmark-bn22s', 'kwok-benchmark-fhwgr']
+    [Karpenter trial 3/3] init=$2.1891 -> final=$2.1341/hr (replaced=1 | 3x c6a.4xlarge, 1x c6a.xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-8497s', 'kwok-benchmark-8hthx', 'kwok-benchmark-bgsck', 'kwok-benchmark-dnrzt']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-8497s', 'kwok-benchmark-8hthx', 'kwok-benchmark-bgsck', 'kwok-benchmark-dnrzt']
+  Arm 3 (Karpenter x3) : median=$2.1341/hr [min=$2.1341, max=$2.1341, init=$2.1891, replaced=1.0] | Nodes=4 | 3x c6a.4xlarge, 1x c6a.xlarge (Safe KubeOpt vs Karpenter: -3.85%)
+
+[DONE] Saved KubeOpt vs stabilized Karpenter under kube-scheduler reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.csv
+  MD : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.md
+[20:38:07] [OK   ] Completed CNI mode 'prefix_delegation'.
+[20:38:07] [INFO ] --- Running live benchmark for CNI mode: standard_secondary_ip ---
+[20:38:07] [INFO ] Reloading Karpenter KWOK catalog for 'standard_secondary_ip'...
+---     [.1/5] Exporting catalog (standard_secondary_ip) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (standard_secondary_ip) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+--- Mounting standard_secondary_ip catalog & tuned batching/QPS into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types configured
+deployment.apps/karpenter patched (no change)
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "karpenter" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "karpenter" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-hqdqk condition met
+[OK] Reloaded real Karpenter with 'standard_secondary_ip' catalog.
+
+==================== [W1_online_boutique] (62 pods | 7.77c / 6.13GiB | Agg LB=$0.3834/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.3834/hr (vs LB: +0.00%) | 1x c6a.2xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.3834/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-n8h6w']
+    [Karpenter trial 2/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-8rl48']
+    [Karpenter trial 3/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-65b5r']
+    [clean-slate wait 44s] ns_exists=False claims=['kwok-benchmark-65b5r']
+  Arm 3 (Karpenter x3) : median=$0.6566/hr [min=$0.6566, max=$0.6566, init=$0.6566, replaced=0.0] | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +41.61%)
+
+==================== [W2_otel_astronomy] (86 pods | 12.40c / 15.96GiB | Agg LB=$0.5746/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.5746/hr (vs LB: +0.00%) | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.5746/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-qjnrm']
+    [Karpenter trial 2/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-qwv7f']
+    [Karpenter trial 3/3] init=$0.6566 -> final=$0.6566/hr (replaced=0 | 1x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-bwrb4']
+  Arm 3 (Karpenter x3) : median=$0.6566/hr [min=$0.6566, max=$0.6566, init=$0.6566, replaced=0.0] | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +12.50%)
+
+==================== [W3_memory_data_tier] (32 pods | 23.00c / 141.00GiB | Agg LB=$1.3720/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $1.5228/hr (vs LB: +10.99%) | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.5228/hr [raw+no_aff] | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$1.5646 -> final=$1.5646/hr (replaced=0 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-d2fc5', 'kwok-benchmark-jdhfq', 'kwok-benchmark-zbtgp']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-d2fc5', 'kwok-benchmark-zbtgp']
+    [Karpenter trial 2/3] init=$1.5646 -> final=$1.5646/hr (replaced=0 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-7xg97', 'kwok-benchmark-np75j', 'kwok-benchmark-znxhh']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-np75j', 'kwok-benchmark-znxhh']
+    [Karpenter trial 3/3] init=$1.5646 -> final=$1.4855/hr (replaced=1 | 1x m6a.2xlarge, 1x r6a.4xlarge, 1x r7a.medium)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-4prgv', 'kwok-benchmark-8f4dm', 'kwok-benchmark-wl222', 'kwok-benchmark-zmjbv']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-4prgv', 'kwok-benchmark-8f4dm', 'kwok-benchmark-zmjbv']
+  Arm 3 (Karpenter x3) : median=$1.5646/hr [min=$1.4855, max=$1.5646, init=$1.5646, replaced=0.0] | Nodes=3 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +2.67%)
+
+==================== [W4_high_density_pods] (200 pods | 9.86c / 15.62GiB | Agg LB=$0.5746/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.5746/hr (vs LB: +0.00%) | 1x c6a.large, 3x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.5746/hr [raw+no_aff] | 1x c6a.large, 3x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-f47f7', 'kwok-benchmark-p84s4']
+    [clean-slate wait 42s] ns_exists=False claims=['kwok-benchmark-f47f7', 'kwok-benchmark-p84s4']
+    [Karpenter trial 2/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-dk9k5', 'kwok-benchmark-wt44f']
+    [clean-slate wait 42s] ns_exists=False claims=['kwok-benchmark-dk9k5']
+    [Karpenter trial 3/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-lw7cq', 'kwok-benchmark-mt5mb']
+    [clean-slate wait 40s] ns_exists=False claims=['kwok-benchmark-lw7cq']
+  Arm 3 (Karpenter x3) : median=$1.3133/hr [min=$1.3133, max=$1.3133, init=$1.3133, replaced=0.0] | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +56.25%)
+
+==================== [W5a_flash_sale_static_only] (194 pods | 23.68c / 18.50GiB | Agg LB=$1.0400/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $1.0670/hr (vs LB: +2.60%) | 1x c6a.4xlarge, 1x c6a.large, 2x c6a.xlarge
+    Sim Pred : rand_succ=0% | staggered_pending=0
+    Live KWOK: batch_pending=6 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.1491/hr [alpha_95+no_aff] | 1x c6a.2xlarge, 1x c6a.4xlarge, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-j6c22', 'kwok-benchmark-tpn4x']
+    [clean-slate wait 42s] ns_exists=False claims=['kwok-benchmark-tpn4x']
+    [Karpenter trial 2/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 20s] ns_exists=False claims=['kwok-benchmark-6fp5s', 'kwok-benchmark-hvvxj']
+    [clean-slate wait 40s] ns_exists=False claims=['kwok-benchmark-6fp5s', 'kwok-benchmark-hvvxj']
+    [Karpenter trial 3/3] init=$1.3133 -> final=$1.3133/hr (replaced=0 | 2x c6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-8r4q5', 'kwok-benchmark-s7st7']
+    [clean-slate wait 41s] ns_exists=False claims=['kwok-benchmark-8r4q5', 'kwok-benchmark-s7st7']
+  Arm 3 (Karpenter x3) : median=$1.3133/hr [min=$1.3133, max=$1.3133, init=$1.3133, replaced=0.0] | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +12.50%)
+
+==================== [W6_bimodal_cpu_ram] (34 pods | 45.00c / 133.00GiB | Agg LB=$2.1278/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $2.1974/hr (vs LB: +3.27%) | 1x c6a.4xlarge, 2x m6a.4xlarge
+    Sim Pred : rand_succ=10% | staggered_pending=2
+    Live KWOK: batch_pending=0 | staggered_pending=2
+  Arm 2 (Safe KubeOpt) : $2.5038/hr [single_m6a_a95+no_aff] | 3x m6a.4xlarge, 1x m6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$2.4554 -> final=$2.4554/hr (replaced=0 | 2x c6a.4xlarge, 1x r6a.4xlarge, 1x r6a.large)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-856f8', 'kwok-benchmark-c62hl', 'kwok-benchmark-qmjqz', 'kwok-benchmark-snx4b', 'kwok-benchmark-zxr6w']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-856f8', 'kwok-benchmark-c62hl', 'kwok-benchmark-qmjqz', 'kwok-benchmark-snx4b']
+    [Karpenter trial 2/3] init=$3.3437 -> final=$2.8361/hr (replaced=1 | 2x c6a.4xlarge, 1x r6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-mxt42', 'kwok-benchmark-qcffb', 'kwok-benchmark-qxvrw', 'kwok-benchmark-vjszr']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-mxt42', 'kwok-benchmark-qcffb', 'kwok-benchmark-qxvrw', 'kwok-benchmark-vjszr']
+    [Karpenter trial 3/3] init=$3.3437 -> final=$2.8361/hr (replaced=1 | 2x c6a.4xlarge, 1x r6a.2xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 24s] ns_exists=False claims=['kwok-benchmark-hswpj', 'kwok-benchmark-qzknc', 'kwok-benchmark-tx8pz', 'kwok-benchmark-xk29k']
+    [clean-slate wait 47s] ns_exists=False claims=['kwok-benchmark-hswpj', 'kwok-benchmark-qzknc', 'kwok-benchmark-xk29k']
+  Arm 3 (Karpenter x3) : median=$2.8361/hr [min=$2.4554, max=$2.8361, init=$3.3437, replaced=1.0] | Nodes=4 | 2x c6a.4xlarge, 1x r6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +11.72%)
+
+==================== [W7_google_borg_2019] (600 pods | 82.00c / 163.75GiB | Agg LB=$3.5042/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $3.8390/hr (vs LB: +9.55%) | 2x c6a.2xlarge, 2x c6a.4xlarge, 2x c6a.xlarge, 2x m6a.4xlarge
+    Sim Pred : rand_succ=68% | staggered_pending=2
+    Live KWOK: batch_pending=122 | staggered_pending=2
+  Arm 2 (Safe KubeOpt) : $3.9398/hr [single_c6a+no_aff] | 6x c6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$4.6901 -> final=$4.1958/hr (replaced=3 | 1x c6a.2xlarge, 3x c6a.4xlarge, 1x c6a.xlarge, 2x m6a.4xlarge, 1x m6a.xlarge)
+    [clean-slate wait 21s] ns_exists=True claims=['kwok-benchmark-58px5', 'kwok-benchmark-8m285', 'kwok-benchmark-8v8br', 'kwok-benchmark-96skp', 'kwok-benchmark-clkrw', 'kwok-benchmark-cpn8n', 'kwok-benchmark-dx5sh', 'kwok-benchmark-x5hgm', 'kwok-benchmark-xpm72']
+    [clean-slate wait 45s] ns_exists=False claims=['kwok-benchmark-58px5', 'kwok-benchmark-8m285', 'kwok-benchmark-8v8br', 'kwok-benchmark-96skp', 'kwok-benchmark-clkrw', 'kwok-benchmark-cpn8n', 'kwok-benchmark-dx5sh', 'kwok-benchmark-x5hgm', 'kwok-benchmark-xpm72']
+    [clean-slate wait 66s] ns_exists=False claims=['kwok-benchmark-58px5', 'kwok-benchmark-8m285', 'kwok-benchmark-8v8br', 'kwok-benchmark-96skp', 'kwok-benchmark-clkrw', 'kwok-benchmark-cpn8n', 'kwok-benchmark-dx5sh', 'kwok-benchmark-xpm72']
+    [Karpenter trial 2/3] init=$4.6332 -> final=$4.1389/hr (replaced=3 | 2x c6a.2xlarge, 3x c6a.4xlarge, 1x c6a.xlarge, 1x m6a.4xlarge, 3x m6a.xlarge)
+    [clean-slate wait 21s] ns_exists=True claims=['kwok-benchmark-2ch82', 'kwok-benchmark-dnjpg', 'kwok-benchmark-gmh8w', 'kwok-benchmark-gvwkh', 'kwok-benchmark-gxggh', 'kwok-benchmark-q67kg', 'kwok-benchmark-spqkk', 'kwok-benchmark-tswcs', 'kwok-benchmark-vp929', 'kwok-benchmark-wpdcr']
+    [clean-slate wait 42s] ns_exists=False claims=['kwok-benchmark-2ch82', 'kwok-benchmark-dnjpg', 'kwok-benchmark-gmh8w', 'kwok-benchmark-gvwkh', 'kwok-benchmark-gxggh', 'kwok-benchmark-q67kg', 'kwok-benchmark-spqkk', 'kwok-benchmark-tswcs', 'kwok-benchmark-vp929', 'kwok-benchmark-wpdcr']
+    [clean-slate wait 66s] ns_exists=False claims=['kwok-benchmark-2ch82', 'kwok-benchmark-dnjpg', 'kwok-benchmark-gmh8w', 'kwok-benchmark-gvwkh', 'kwok-benchmark-gxggh', 'kwok-benchmark-q67kg', 'kwok-benchmark-tswcs', 'kwok-benchmark-vp929', 'kwok-benchmark-wpdcr']
+    [Karpenter trial 3/3] init=$4.4122 -> final=$4.2984/hr (replaced=1 | 1x c6a.2xlarge, 4x c6a.4xlarge, 2x c6a.xlarge, 1x r6a.4xlarge)
+    [clean-slate wait 21s] ns_exists=True claims=['kwok-benchmark-4f22p', 'kwok-benchmark-gkr85', 'kwok-benchmark-gxpcr', 'kwok-benchmark-h9bj9', 'kwok-benchmark-j2gnt', 'kwok-benchmark-swmwq', 'kwok-benchmark-xrs4r', 'kwok-benchmark-zgcgg']
+    [clean-slate wait 45s] ns_exists=False claims=['kwok-benchmark-4f22p', 'kwok-benchmark-gkr85', 'kwok-benchmark-gxpcr', 'kwok-benchmark-h9bj9', 'kwok-benchmark-j2gnt', 'kwok-benchmark-swmwq', 'kwok-benchmark-zgcgg']
+    [clean-slate wait 66s] ns_exists=False claims=['kwok-benchmark-4f22p', 'kwok-benchmark-gkr85', 'kwok-benchmark-gxpcr', 'kwok-benchmark-h9bj9', 'kwok-benchmark-j2gnt', 'kwok-benchmark-swmwq', 'kwok-benchmark-zgcgg']
+  Arm 3 (Karpenter x3) : median=$4.1958/hr [min=$4.1389, max=$4.2984, init=$4.6332, replaced=3.0] | Nodes=8 | 1x c6a.2xlarge, 3x c6a.4xlarge, 1x c6a.xlarge, 2x m6a.4xlarge, 1x m6a.xlarge (Safe KubeOpt vs Karpenter: +6.10%)
+
+==================== [W8_cncf_prod_cluster] (326 pods | 50.10c / 57.23GiB | Agg LB=$2.1341/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $2.1341/hr (vs LB: +0.00%) | 3x c6a.4xlarge, 1x c6a.xlarge
+    Sim Pred : rand_succ=96% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $2.2162/hr [alpha_95+no_aff] | 3x c6a.4xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [Karpenter trial 1/3] init=$2.1891 -> final=$2.1891/hr (replaced=0 | 3x c6a.4xlarge, 1x c6a.xlarge, 1x c7a.medium)
+    [clean-slate wait 22s] ns_exists=False claims=['kwok-benchmark-fhklg', 'kwok-benchmark-l89cr', 'kwok-benchmark-t8mlx', 'kwok-benchmark-tvfnj']
+    [clean-slate wait 45s] ns_exists=False claims=['kwok-benchmark-fhklg', 'kwok-benchmark-l89cr', 'kwok-benchmark-t8mlx', 'kwok-benchmark-tvfnj']
+    [Karpenter trial 2/3] init=$2.1341 -> final=$2.1341/hr (replaced=0 | 3x c6a.4xlarge, 1x c6a.xlarge)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-4rlsr', 'kwok-benchmark-g8tqb', 'kwok-benchmark-nb5k7', 'kwok-benchmark-vds7g']
+    [clean-slate wait 44s] ns_exists=False claims=['kwok-benchmark-4rlsr', 'kwok-benchmark-g8tqb', 'kwok-benchmark-nb5k7', 'kwok-benchmark-vds7g']
+    [Karpenter trial 3/3] init=$2.1891 -> final=$2.1891/hr (replaced=0 | 3x c6a.4xlarge, 1x c6a.xlarge, 1x c7a.medium)
+    [clean-slate wait 21s] ns_exists=False claims=['kwok-benchmark-99mtj', 'kwok-benchmark-b6d9q', 'kwok-benchmark-qtnkq', 'kwok-benchmark-rczct', 'kwok-benchmark-z8ksg']
+    [clean-slate wait 43s] ns_exists=False claims=['kwok-benchmark-99mtj', 'kwok-benchmark-qtnkq', 'kwok-benchmark-rczct', 'kwok-benchmark-z8ksg']
+  Arm 3 (Karpenter x3) : median=$2.1891/hr [min=$2.1341, max=$2.1891, init=$2.1891, replaced=0.0] | Nodes=5 | 3x c6a.4xlarge, 1x c6a.xlarge, 1x c7a.medium (Safe KubeOpt vs Karpenter: -1.23%)
+
+[DONE] Saved KubeOpt vs stabilized Karpenter under kube-scheduler reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_standard_secondary_ip.csv
+  MD : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_standard_secondary_ip.md
+[22:09:04] [OK   ] Completed CNI mode 'standard_secondary_ip'.
+[22:09:04] [INFO ] === Stage 3: Automated Quality Gate & Portfolio Summary ===
+
+--- Summary [prefix_delegation] (8 suites, 1534 pods) ---
+  Arm 1 Raw KubeOpt  : $11.9880/hr | live pending B/S = 48/7
+  Arm 2 Safe KubeOpt : $12.5910/hr | live pending B/S = 0/0 (safety tax: +5.03%)
+  Arm 3 Karpenter    : median=$13.7207/hr [min=$13.1344, max=$14.0893, init=$14.2837, repl=2.0] | Safe KubeOpt vs Karpenter = +8.23% ($+1.1297/hr)
+  Markdown report    : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.md
+
+--- Summary [standard_secondary_ip] (8 suites, 1534 pods) ---
+  Arm 1 Raw KubeOpt  : $12.2929/hr | live pending B/S = 128/4
+  Arm 2 Safe KubeOpt : $12.8642/hr | live pending B/S = 0/0 (safety tax: +4.65%)
+  Arm 3 Karpenter    : median=$14.7254/hr [min=$14.1537, max=$14.8280, init=$15.6704, repl=4.0] | Safe KubeOpt vs Karpenter = +12.64% ($+1.8612/hr)
+  Markdown report    : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_standard_secondary_ip.md
+
+QUALITY GATE PASSED: 0/0 live Pending across all Arm 2 suites and CNI modes.
+[22:09:04] [INFO ] === Stage 4: End-to-End User Tool Check (kubeopt_safe_kwok.py) ===
+
+=== Safe KubeOpt (Local KWOK) Plan Ready ===
+  Fleet          : [('c6a.large', 1, 'compute')]
+  Cost           : $0.0821/hr (~$59.92/mo) [raw=$0.0821/hr]
+  Scheduler Gate : strategy=raw+no_aff | rand=100% | staggered_pending=0 | surge_pending=0
+  Catalog        : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/catalog_eu_west_1.json
+  Fleet Intent   : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/fleet_intent.yaml
+  NodePools      : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/nodepools.yaml (2 manifests, KWOKNodeClass=default)
+  Workloads      : unchanged (apply your original '/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/datasets/real_manifests/online-boutique.yaml' directly)
+[22:09:10] [OK   ] End-to-end kubeopt_safe_kwok.py check passed (artifacts in /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok).
+scripts/run_safe_kubeopt_benchmark.sh: line 350: n: command not found
+[22:09:10] [ERROR] Command failed at line 350: n "$@"
+[22:09:10] [ERROR] Pipeline FAILED (exit=127) after 11359s. See log: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T185951Z.log
