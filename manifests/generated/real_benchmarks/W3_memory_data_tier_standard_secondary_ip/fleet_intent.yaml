@@ -1,0 +1,22 @@
+intent_id: bench-W3_memory_data_tier-standard_secondary_ip-two_phase-20261126T193351Z
+region: eu-west-1
+allowed_azs:
+- eu-west-1a
+- eu-west-1b
+architecture: amd64
+capacity_type: on-demand
+node_class: default
+static_pools:
+- instance_type: r6a.xlarge
+  replicas: 1
+- instance_type: r6a.4xlarge
+  replicas: 1
+overflow_pool:
+  instance_types:
+  - r6a.xlarge
+  - r6a.4xlarge
+  - c6a.large
+  - c6i.large
+  max_cpu: '32'
+  max_memory: 128Gi
+  consolidate_after: 60s

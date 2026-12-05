@@ -1,0 +1,379 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "karpenter.sh/v1",
+            "kind": "NodeClaim",
+            "metadata": {
+                "annotations": {
+                    "compatibility.karpenter.k8s.aws/cluster-name-tagged": "true",
+                    "karpenter.k8s.aws/ec2nodeclass-hash": "12497000663073923078",
+                    "karpenter.k8s.aws/ec2nodeclass-hash-version": "v5",
+                    "karpenter.k8s.aws/instance-profile-name": "kubeopt-eks_6936219411509884943",
+                    "karpenter.k8s.aws/tagged": "true",
+                    "karpenter.sh/nodeclaim-min-values-relaxed": "false",
+                    "karpenter.sh/nodepool-hash": "17862935252506865877",
+                    "karpenter.sh/nodepool-hash-version": "v3"
+                },
+                "creationTimestamp": "2026-11-01T16:31:14Z",
+                "finalizers": [
+                    "karpenter.sh/termination"
+                ],
+                "generateName": "baseline-app-",
+                "generation": 1,
+                "labels": {
+                    "karpenter.k8s.aws/ec2nodeclass": "default",
+                    "karpenter.k8s.aws/instance-capability-flex": "false",
+                    "karpenter.k8s.aws/instance-category": "c",
+                    "karpenter.k8s.aws/instance-cpu": "2",
+                    "karpenter.k8s.aws/instance-cpu-manufacturer": "amd",
+                    "karpenter.k8s.aws/instance-cpu-sustained-clock-speed-mhz": "3600",
+                    "karpenter.k8s.aws/instance-ebs-bandwidth": "10000",
+                    "karpenter.k8s.aws/instance-encryption-in-transit-supported": "true",
+                    "karpenter.k8s.aws/instance-family": "c6a",
+                    "karpenter.k8s.aws/instance-generation": "6",
+                    "karpenter.k8s.aws/instance-hypervisor": "nitro",
+                    "karpenter.k8s.aws/instance-memory": "4096",
+                    "karpenter.k8s.aws/instance-network-bandwidth": "781",
+                    "karpenter.k8s.aws/instance-size": "large",
+                    "karpenter.k8s.aws/instance-tenancy": "default",
+                    "karpenter.sh/capacity-type": "on-demand",
+                    "karpenter.sh/nodepool": "baseline-app",
+                    "kubeopt.io/capacity-mode": "dynamic-baseline",
+                    "kubeopt.io/workload-tier": "application",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/os": "linux",
+                    "node.kubernetes.io/instance-type": "c6a.large",
+                    "topology.k8s.aws/zone-id": "euw1-az3",
+                    "topology.kubernetes.io/region": "eu-west-1",
+                    "topology.kubernetes.io/zone": "eu-west-1b"
+                },
+                "name": "baseline-app-b78wg",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "karpenter.sh/v1",
+                        "blockOwnerDeletion": true,
+                        "kind": "NodePool",
+                        "name": "baseline-app",
+                        "uid": "4e43d709-9c28-45bd-a54b-bba151c56ea2"
+                    }
+                ],
+                "resourceVersion": "191084",
+                "uid": "7340a746-4940-4328-826a-ab69a1dfb7af"
+            },
+            "spec": {
+                "expireAfter": "720h",
+                "nodeClassRef": {
+                    "group": "karpenter.k8s.aws",
+                    "kind": "EC2NodeClass",
+                    "name": "default"
+                },
+                "requirements": [
+                    {
+                        "key": "kubernetes.io/arch",
+                        "operator": "In",
+                        "values": [
+                            "amd64"
+                        ]
+                    },
+                    {
+                        "key": "kubeopt.io/workload-tier",
+                        "operator": "In",
+                        "values": [
+                            "application"
+                        ]
+                    },
+                    {
+                        "key": "karpenter.k8s.aws/ec2nodeclass",
+                        "operator": "In",
+                        "values": [
+                            "default"
+                        ]
+                    },
+                    {
+                        "key": "node.kubernetes.io/instance-type",
+                        "operator": "In",
+                        "values": [
+                            "c6a.large",
+                            "c6i.large",
+                            "m6a.large",
+                            "m6i.large",
+                            "r6i.large"
+                        ]
+                    },
+                    {
+                        "key": "kubeopt.io/capacity-mode",
+                        "operator": "In",
+                        "values": [
+                            "dynamic-baseline"
+                        ]
+                    },
+                    {
+                        "key": "karpenter.sh/capacity-type",
+                        "operator": "In",
+                        "values": [
+                            "on-demand"
+                        ]
+                    },
+                    {
+                        "key": "kubernetes.io/os",
+                        "operator": "In",
+                        "values": [
+                            "linux"
+                        ]
+                    },
+                    {
+                        "key": "karpenter.sh/nodepool",
+                        "operator": "In",
+                        "values": [
+                            "baseline-app"
+                        ]
+                    }
+                ],
+                "resources": {
+                    "requests": {
+                        "cpu": "780m",
+                        "memory": "872Mi",
+                        "pods": "10"
+                    }
+                },
+                "taints": [
+                    {
+                        "effect": "NoSchedule",
+                        "key": "kubeopt.io/workload-tier",
+                        "value": "application"
+                    }
+                ]
+            },
+            "status": {
+                "allocatable": {
+                    "cpu": "1930m",
+                    "ephemeral-storage": "17Gi",
+                    "memory": "3114Mi",
+                    "pods": "29",
+                    "vpc.amazonaws.com/pod-eni": "9"
+                },
+                "capacity": {
+                    "cpu": "2",
+                    "ephemeral-storage": "20Gi",
+                    "memory": "3788Mi",
+                    "pods": "29",
+                    "vpc.amazonaws.com/pod-eni": "9"
+                },
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-01T16:31:16Z",
+                        "message": "",
+                        "observedGeneration": 1,
+                        "reason": "Launched",
+                        "status": "True",
+                        "type": "Launched"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-01T16:31:33Z",
+                        "message": "",
+                        "observedGeneration": 1,
+                        "reason": "Registered",
+                        "status": "True",
+                        "type": "Registered"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-01T16:31:46Z",
+                        "message": "",
+                        "observedGeneration": 1,
+                        "reason": "Initialized",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-01T16:41:16Z",
+                        "message": "",
+                        "observedGeneration": 1,
+                        "reason": "ConsistentStateFound",
+                        "status": "True",
+                        "type": "ConsistentStateFound"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-02T00:53:58Z",
+                        "message": "",
+                        "observedGeneration": 1,
+                        "reason": "Consolidatable",
+                        "status": "True",
+                        "type": "Consolidatable"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-01T16:31:46Z",
+                        "message": "",
+                        "observedGeneration": 1,
+                        "reason": "Ready",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "imageID": "ami-0464e966ef0f599f2",
+                "lastPodEventTime": "2026-11-02T00:52:58Z",
+                "nodeName": "ip-10-42-44-41.eu-west-1.compute.internal",
+                "providerID": "aws:///eu-west-1b/i-06ceb9209b8213cd9"
+            }
+        },
+        {
+            "apiVersion": "karpenter.sh/v1",
+            "kind": "NodeClaim",
+            "metadata": {
+                "annotations": {
+                    "karpenter.sh/nodeclaim-min-values-relaxed": "false",
+                    "karpenter.sh/nodepool-hash": "17862935252506865877",
+                    "karpenter.sh/nodepool-hash-version": "v3"
+                },
+                "creationTimestamp": "2026-11-02T00:56:44Z",
+                "finalizers": [
+                    "karpenter.sh/termination"
+                ],
+                "generateName": "baseline-app-",
+                "generation": 1,
+                "labels": {
+                    "karpenter.k8s.aws/ec2nodeclass": "default",
+                    "karpenter.sh/nodepool": "baseline-app",
+                    "kubeopt.io/capacity-mode": "dynamic-baseline",
+                    "kubeopt.io/workload-tier": "application"
+                },
+                "name": "baseline-app-jpq4g",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "karpenter.sh/v1",
+                        "blockOwnerDeletion": true,
+                        "kind": "NodePool",
+                        "name": "baseline-app",
+                        "uid": "4e43d709-9c28-45bd-a54b-bba151c56ea2"
+                    }
+                ],
+                "resourceVersion": "191924",
+                "uid": "ab35366d-0e03-4076-95f3-6f1782c60ec6"
+            },
+            "spec": {
+                "expireAfter": "720h",
+                "nodeClassRef": {
+                    "group": "karpenter.k8s.aws",
+                    "kind": "EC2NodeClass",
+                    "name": "default"
+                },
+                "requirements": [
+                    {
+                        "key": "kubeopt.io/capacity-mode",
+                        "operator": "In",
+                        "values": [
+                            "dynamic-baseline"
+                        ]
+                    },
+                    {
+                        "key": "karpenter.sh/nodepool",
+                        "operator": "In",
+                        "values": [
+                            "baseline-app"
+                        ]
+                    },
+                    {
+                        "key": "kubernetes.io/os",
+                        "operator": "In",
+                        "values": [
+                            "linux"
+                        ]
+                    },
+                    {
+                        "key": "karpenter.sh/capacity-type",
+                        "operator": "In",
+                        "values": [
+                            "on-demand"
+                        ]
+                    },
+                    {
+                        "key": "kubeopt.io/workload-tier",
+                        "operator": "In",
+                        "values": [
+                            "application"
+                        ]
+                    },
+                    {
+                        "key": "kubernetes.io/arch",
+                        "operator": "In",
+                        "values": [
+                            "amd64"
+                        ]
+                    },
+                    {
+                        "key": "karpenter.k8s.aws/ec2nodeclass",
+                        "operator": "In",
+                        "values": [
+                            "default"
+                        ]
+                    },
+                    {
+                        "key": "node.kubernetes.io/instance-type",
+                        "operator": "In",
+                        "values": [
+                            "c6a.large",
+                            "c6i.large",
+                            "m6a.large",
+                            "m6i.large",
+                            "r6i.large"
+                        ]
+                    }
+                ],
+                "resources": {
+                    "requests": {
+                        "cpu": "405m",
+                        "memory": "264Mi",
+                        "pods": "6"
+                    }
+                },
+                "taints": [
+                    {
+                        "effect": "NoSchedule",
+                        "key": "kubeopt.io/workload-tier",
+                        "value": "application"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-02T00:56:44Z",
+                        "message": "object is awaiting reconciliation",
+                        "observedGeneration": 1,
+                        "reason": "AwaitingReconciliation",
+                        "status": "Unknown",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-02T00:56:44Z",
+                        "message": "Error creating fleet request: A fleet launch was requested but this would exceed your fleet request quota",
+                        "observedGeneration": 1,
+                        "reason": "FleetQuotaExceeded",
+                        "status": "Unknown",
+                        "type": "Launched"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-02T00:56:44Z",
+                        "message": "Node not registered with cluster",
+                        "observedGeneration": 1,
+                        "reason": "NodeNotFound",
+                        "status": "Unknown",
+                        "type": "Registered"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-02T00:56:44Z",
+                        "message": "Initialized=Unknown, Launched=Unknown, Registered=Unknown",
+                        "observedGeneration": 1,
+                        "reason": "ReconcilingDependents",
+                        "status": "Unknown",
+                        "type": "Ready"
+                    }
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

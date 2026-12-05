@@ -1,0 +1,8 @@
+{
+  "experiment_id": "a3-burst-20261102T002113Z",
+  "workload_profile": "burst",
+  "start_timestamp_utc": "2026-11-02T00:21:16+00:00",
+  "end_timestamp_utc": "2026-11-02T00:27:21+00:00",
+  "duration_seconds": 365.0,
+  "measurement_step": "15s"
+}

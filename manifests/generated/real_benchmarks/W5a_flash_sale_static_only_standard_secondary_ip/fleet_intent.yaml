@@ -1,0 +1,24 @@
+intent_id: bench-W5a_flash_sale_static_only-standard_secondary_ip-two_phase-20261126T193443Z
+region: eu-west-1
+allowed_azs:
+- eu-west-1a
+- eu-west-1b
+architecture: amd64
+capacity_type: on-demand
+node_class: default
+static_pools:
+- instance_type: c6a.xlarge
+  replicas: 1
+- instance_type: c6a.2xlarge
+  replicas: 1
+- instance_type: c6a.4xlarge
+  replicas: 1
+overflow_pool:
+  instance_types:
+  - c6a.xlarge
+  - c6a.2xlarge
+  - c6a.4xlarge
+  - c6a.large
+  max_cpu: '32'
+  max_memory: 128Gi
+  consolidate_after: 60s

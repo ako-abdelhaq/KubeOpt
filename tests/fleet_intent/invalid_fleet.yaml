@@ -1,0 +1,23 @@
+# excluded burstable instance t3.large, duplicate c6i.large, unavailable AZ
+intent_id: "fleet-invalid-test"
+region: "eu-west-1"
+allowed_azs:
+  - "eu-west-1a"
+  - "eu-west-1b"
+architecture: "amd64"
+capacity_type: "on-demand"
+node_class: "default"
+max_hourly_usd: 0.35
+max_vcpus: 6
+
+static_pools:
+  - instance_type: "t3.large"
+    replicas: 1
+  - instance_type: "m6i.xlarge"
+    replicas: 3
+
+overflow_pool:
+  instance_types:
+    - "g5.xlarge"
+  max_cpu: "4"
+  max_memory: "16Gi"

@@ -1,0 +1,28 @@
+intent_id: "fleet-20261121-static-v1"
+region: "eu-west-1"
+allowed_azs:
+  - "eu-west-1a"
+  - "eu-west-1b"
+architecture: "amd64"
+capacity_type: "on-demand"
+node_class: "default"
+
+# Workload baseline guardrails
+max_hourly_usd: 0.35
+max_vcpus: 6
+min_cpu_m: 500
+min_memory_mib: 512
+
+static_pools:
+  - instance_type: "c6i.large"
+    replicas: 1
+  - instance_type: "m6i.large"
+    replicas: 1
+
+overflow_pool:
+  instance_types:
+    - "c6i.large"
+    - "m6i.large"
+  max_cpu: "4"
+  max_memory: "16Gi"
+  consolidate_after: "60s"

@@ -1,0 +1,8 @@
+{
+  "experiment_id": "a3-steady-20261102T005143Z",
+  "workload_profile": "steady",
+  "start_timestamp_utc": "2026-11-02T00:51:46+00:00",
+  "end_timestamp_utc": "2026-11-02T00:55:36+00:00",
+  "duration_seconds": 230.0,
+  "measurement_step": "15s"
+}
