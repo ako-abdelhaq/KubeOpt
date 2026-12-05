@@ -1,0 +1,59 @@
+[01:58:51] [INFO ] Logging full output to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261201T015850Z.log
+[01:58:51] [INFO ] === Stage 1: Unit & Regression Tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: fugue-0.9.9, locust-2.47.0
+collecting ... collected 9 items
+
+tests/kubeopt/test_scheduler_sim.py::test_raw_tight_w3_fails_under_stock_kube_scheduler PASSED [ 11%]
+tests/kubeopt/test_scheduler_sim.py::test_family_preferences_empty_for_single_family_and_deployment_scoped_for_multi PASSED [ 22%]
+tests/kubeopt/test_scheduler_sim.py::test_find_scheduler_safe_fleet_upgrades_brittle_w3_to_100pct_packable PASSED [ 33%]
+tests/kubeopt/test_scheduler_sim.py::test_already_safe_single_node_fleet_pays_zero_penalty PASSED [ 44%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_flaw4_no_spurious_affinity_between_c6a_and_c6i_and_respects_x86_only PASSED [ 55%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_flaw3_uncapped_fallback_and_static_maxsurge_modes PASSED [ 66%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_tier_a_besteffort_hpa_namespaces_daemonsets_and_selectors PASSED [ 77%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_kwok_apply_and_verify_detects_surge_spill PASSED [ 88%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_credential_policy_kwok_offline_vs_aws_mandatory PASSED [100%]
+
+============================== 9 passed in 5.99s ===============================
+[01:59:04] [OK   ] Unit tests passed.
+[01:59:04] [INFO ] === Stage 2: Live kind + KWOK + Karpenter Benchmark (prefix_delegation) ===
+[01:59:04] [INFO ] --- Running live benchmark for CNI mode: prefix_delegation ---
+
+==================== [W6_bimodal_cpu_ram] (34 pods | 45.00c / 133.00GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $2.2704/hr | 1x c6i.4xlarge, 2x m6a.4xlarge
+    Sim Pred : rand_succ=9% | staggered_pending=2
+    Live KWOK: batch_pending=0 | staggered_pending=2
+  Arm 2 (Safe KubeOpt) : $2.5038/hr [single_m6a_a94+no_aff] | 3x m6a.4xlarge, 1x m6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $3.3437/hr | Nodes=4 | 2x c6a.4xlarge, 2x r6a.4xlarge (Safe KubeOpt vs Karpenter: +25.12%)
+
+[DONE] Saved Milestone 2.5 reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.csv
+  MD : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.md
+[02:01:19] [OK   ] Completed CNI mode 'prefix_delegation'.
+[02:01:19] [INFO ] === Stage 3: Automated Quality Gate & Portfolio Summary ===
+
+--- Summary [prefix_delegation] (1 suites, 34 pods) ---
+  Arm 1 Raw KubeOpt  : $2.2704/hr | live pending B/S = 0/2
+  Arm 2 Safe KubeOpt : $2.5038/hr | live pending B/S = 0/0 (safety tax: +10.28%)
+  Arm 3 Karpenter    : $3.3437/hr | Safe KubeOpt vs Karpenter = +25.12% ($+0.8399/hr)
+  Markdown report    : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.md
+
+QUALITY GATE PASSED: 0/0 live Pending across all Arm 2 suites and CNI modes.
+[02:01:20] [INFO ] === Stage 4: End-to-End User Tool Check (kubeopt_safe_kwok.py) ===
+
+=== Safe KubeOpt (Local KWOK) Plan Ready ===
+  Fleet          : [('c6a.large', 1, 'compute')]
+  Cost           : $0.0821/hr (~$59.92/mo) [raw=$0.0821/hr]
+  Scheduler Gate : strategy=raw+no_aff | rand=100% | staggered_pending=0 | surge_pending=0
+  Catalog        : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/catalog_eu_west_1.json
+  Fleet Intent   : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/fleet_intent.yaml
+  NodePools      : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/nodepools.yaml (2 manifests, KWOKNodeClass=default)
+  Workloads      : unchanged (apply your original '/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/datasets/real_manifests/online-boutique.yaml' directly)
+[02:01:34] [OK   ] End-to-end kubeopt_safe_kwok.py check passed (artifacts in /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok).
+[02:01:34] [OK   ] Full benchmark pipeline PASSED in 164s.
