@@ -1,0 +1,187 @@
+[02:01:34] [INFO ] Logging full output to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261201T020134Z.log
+[02:01:34] [INFO ] === Stage 1: Unit & Regression Tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: fugue-0.9.9, locust-2.47.0
+collecting ... collected 9 items
+
+tests/kubeopt/test_scheduler_sim.py::test_raw_tight_w3_fails_under_stock_kube_scheduler PASSED [ 11%]
+tests/kubeopt/test_scheduler_sim.py::test_family_preferences_empty_for_single_family_and_deployment_scoped_for_multi PASSED [ 22%]
+tests/kubeopt/test_scheduler_sim.py::test_find_scheduler_safe_fleet_upgrades_brittle_w3_to_100pct_packable PASSED [ 33%]
+tests/kubeopt/test_scheduler_sim.py::test_already_safe_single_node_fleet_pays_zero_penalty PASSED [ 44%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_flaw4_no_spurious_affinity_between_c6a_and_c6i_and_respects_x86_only PASSED [ 55%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_flaw3_uncapped_fallback_and_static_maxsurge_modes PASSED [ 66%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_tier_a_besteffort_hpa_namespaces_daemonsets_and_selectors PASSED [ 77%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_kwok_apply_and_verify_detects_surge_spill PASSED [ 88%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_credential_policy_kwok_offline_vs_aws_mandatory PASSED [100%]
+
+============================== 9 passed in 21.37s ==============================
+[02:02:34] [OK   ] Unit tests passed.
+[02:02:34] [INFO ] === Stage 2: Live kind + KWOK + Karpenter Benchmark (prefix_delegation standard_secondary_ip) ===
+[02:02:34] [INFO ] --- Running live benchmark for CNI mode: prefix_delegation ---
+
+==================== [W1_online_boutique] (62 pods | 7.77c / 6.13GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $0.3283/hr | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.3283/hr [raw+no_aff] | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $0.6566/hr | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +50.00%)
+
+==================== [W2_otel_astronomy] (86 pods | 12.40c / 15.96GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $0.5746/hr | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.5746/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c6a.large, 1x c6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $0.6566/hr | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +12.50%)
+
+==================== [W3_memory_data_tier] (32 pods | 23.00c / 141.00GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $1.5228/hr | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.5228/hr [raw+no_aff] | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $1.5646/hr | Nodes=3 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +2.67%)
+
+==================== [W4_high_density_pods] (200 pods | 9.86c / 15.62GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $0.4837/hr | 1x c6a.large, 1x c6a.xlarge, 1x c6i.xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.4837/hr [raw+no_aff] | 1x c6a.large, 1x c6a.xlarge, 1x c6i.xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $1.3133/hr | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +63.17%)
+
+==================== [W5a_flash_sale_static_only] (194 pods | 23.68c / 18.50GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $1.0762/hr | 1x c6a.2xlarge, 1x c6a.4xlarge, 1x c6i.large
+    Sim Pred : rand_succ=0% | staggered_pending=0
+    Live KWOK: batch_pending=4 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.0670/hr [single_c6a+no_aff] | 3x c6a.2xlarge, 1x c6a.large
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $1.3133/hr | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +18.75%)
+
+==================== [W6_bimodal_cpu_ram] (34 pods | 45.00c / 133.00GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $2.2704/hr | 1x c6i.4xlarge, 2x m6a.4xlarge
+    Sim Pred : rand_succ=9% | staggered_pending=2
+    Live KWOK: batch_pending=0 | staggered_pending=2
+  Arm 2 (Safe KubeOpt) : $2.5038/hr [single_m6a_a94+no_aff] | 3x m6a.4xlarge, 1x m6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $3.3437/hr | Nodes=4 | 2x c6a.4xlarge, 2x r6a.4xlarge (Safe KubeOpt vs Karpenter: +25.12%)
+
+[DONE] Saved Milestone 2.5 reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.csv
+  MD : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.md
+[02:30:08] [OK   ] Completed CNI mode 'prefix_delegation'.
+[02:30:08] [INFO ] --- Running live benchmark for CNI mode: standard_secondary_ip ---
+[02:30:08] [INFO ] Reloading Karpenter KWOK catalog for 'standard_secondary_ip'...
+---     [.1/5] Exporting catalog (standard_secondary_ip) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (standard_secondary_ip) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+--- Mounting standard_secondary_ip catalog into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types unchanged
+deployment.apps/karpenter patched (no change)
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-hqdqk condition met
+[OK] Reloaded real Karpenter with 'standard_secondary_ip' catalog.
+
+==================== [W1_online_boutique] (62 pods | 7.77c / 6.13GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $0.3834/hr | 1x c6a.2xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.3834/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c7a.medium
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $0.6566/hr | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +41.61%)
+
+==================== [W2_otel_astronomy] (86 pods | 12.40c / 15.96GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $0.5837/hr | 1x c6a.2xlarge, 1x c6a.xlarge, 1x c6i.large
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.5837/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c6a.xlarge, 1x c6i.large
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $0.6566/hr | Nodes=1 | 1x c6a.4xlarge (Safe KubeOpt vs Karpenter: +11.11%)
+
+==================== [W3_memory_data_tier] (32 pods | 23.00c / 141.00GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $1.5228/hr | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.5228/hr [raw+no_aff] | 1x r6a.2xlarge, 1x r6a.4xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $1.5646/hr | Nodes=3 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +2.67%)
+
+==================== [W4_high_density_pods] (200 pods | 9.86c / 15.62GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $0.5928/hr | 1x c6a.large, 2x c6a.xlarge, 1x c6i.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.5928/hr [raw+no_aff] | 1x c6a.large, 2x c6a.xlarge, 1x c6i.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $1.3133/hr | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +54.86%)
+
+==================== [W5a_flash_sale_static_only] (194 pods | 23.68c / 18.50GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $1.1491/hr | 1x c6a.2xlarge, 1x c6a.4xlarge, 2x c6a.large
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $1.1491/hr [raw+no_aff] | 1x c6a.2xlarge, 1x c6a.4xlarge, 2x c6a.large
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $1.3133/hr | Nodes=2 | 2x c6a.4xlarge (Safe KubeOpt vs Karpenter: +12.50%)
+
+==================== [W6_bimodal_cpu_ram] (34 pods | 45.00c / 133.00GiB) ====================
+  Arm 1 (Raw KubeOpt)  : $2.2704/hr | 1x c6i.4xlarge, 2x m6a.4xlarge
+    Sim Pred : rand_succ=9% | staggered_pending=2
+    Live KWOK: batch_pending=1 | staggered_pending=2
+  Arm 2 (Safe KubeOpt) : $2.5038/hr [single_m6a_a94+no_aff] | 3x m6a.4xlarge, 1x m6a.xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 3 (Karpenter)    : $2.8361/hr | Nodes=4 | 2x c6a.4xlarge, 1x r6a.2xlarge, 1x r6a.4xlarge (Safe KubeOpt vs Karpenter: +11.72%)
+
+[DONE] Saved KubeOpt vs raw Karpenter under kube-scheduler reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_standard_secondary_ip.csv
+  MD : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_standard_secondary_ip.md
+[02:54:22] [OK   ] Completed CNI mode 'standard_secondary_ip'.
+[02:54:22] [INFO ] === Stage 3: Automated Quality Gate & Portfolio Summary ===
+
+--- Summary [prefix_delegation] (6 suites, 608 pods) ---
+  Arm 1 Raw KubeOpt  : $6.2559/hr | live pending B/S = 4/2
+  Arm 2 Safe KubeOpt : $6.4802/hr | live pending B/S = 0/0 (safety tax: +3.59%)
+  Arm 3 Karpenter    : $8.8481/hr | Safe KubeOpt vs Karpenter = +26.76% ($+2.3679/hr)
+  Markdown report    : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_prefix_delegation.md
+
+--- Summary [standard_secondary_ip] (6 suites, 608 pods) ---
+  Arm 1 Raw KubeOpt  : $6.5022/hr | live pending B/S = 1/2
+  Arm 2 Safe KubeOpt : $6.7356/hr | live pending B/S = 0/0 (safety tax: +3.59%)
+  Arm 3 Karpenter    : $8.3405/hr | Safe KubeOpt vs Karpenter = +19.24% ($+1.6049/hr)
+  Markdown report    : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/static_scheduler_reality_check_standard_secondary_ip.md
+
+QUALITY GATE PASSED: 0/0 live Pending across all Arm 2 suites and CNI modes.
+[02:54:23] [INFO ] === Stage 4: End-to-End User Tool Check (kubeopt_safe_kwok.py) ===
+
+=== Safe KubeOpt (Local KWOK) Plan Ready ===
+  Fleet          : [('c6a.large', 1, 'compute')]
+  Cost           : $0.0821/hr (~$59.92/mo) [raw=$0.0821/hr]
+  Scheduler Gate : strategy=raw+no_aff | rand=100% | staggered_pending=0 | surge_pending=0
+  Catalog        : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/catalog_eu_west_1.json
+  Fleet Intent   : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/fleet_intent.yaml
+  NodePools      : /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok/nodepools.yaml (2 manifests, KWOKNodeClass=default)
+  Workloads      : unchanged (apply your original '/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/datasets/real_manifests/online-boutique.yaml' directly)
+[02:54:41] [OK   ] End-to-end kubeopt_safe_kwok.py check passed (artifacts in /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/out/test-online-boutique-kwok).
+[02:54:41] [OK   ] Full benchmark pipeline PASSED in 3187s.
