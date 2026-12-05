@@ -1,0 +1,150 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kubeopt-main-dashboard
+  namespace: observability
+  labels:
+    grafana_dashboard: "1"
+data:
+  kubeopt-overview.json: |
+    {
+      "title": "KubeOpt — Application, Kubernetes & Karpenter Telemetry",
+      "uid": "kubeopt-a3-main",
+      "timezone": "utc",
+      "schemaVersion": 39,
+      "refresh": "10s",
+      "time": { "from": "now-30m", "to": "now" },
+      "panels": [
+        {
+          "title": "Application Request Rate (RPS via Envoy Gateway)",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "expr": "sum(rate(envoy_http_downstream_rq_total{namespace=\"envoy-gateway-system\"}[1m]))",
+              "legendFormat": "Total RPS"
+            }
+          ]
+        },
+        {
+          "title": "HTTP Response Latency (p50, p95, p99 in ms)",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 0 },
+          "targets": [
+            {
+              "expr": "histogram_quantile(0.50, sum(rate(envoy_http_downstream_rq_time_bucket{namespace=\"envoy-gateway-system\"}[1m])) by (le))",
+              "legendFormat": "p50 (ms)"
+            },
+            {
+              "expr": "histogram_quantile(0.95, sum(rate(envoy_http_downstream_rq_time_bucket{namespace=\"envoy-gateway-system\"}[1m])) by (le))",
+              "legendFormat": "p95 (ms)"
+            },
+            {
+              "expr": "histogram_quantile(0.99, sum(rate(envoy_http_downstream_rq_time_bucket{namespace=\"envoy-gateway-system\"}[1m])) by (le))",
+              "legendFormat": "p99 (ms)"
+            }
+          ]
+        },
+        {
+          "title": "HTTP 5xx Error Rate (%)",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 0 },
+          "targets": [
+            {
+              "expr": "100 * (sum(rate(envoy_http_downstream_rq_xx{namespace=\"envoy-gateway-system\", envoy_response_code_class=\"5\"}[1m])) / clamp_min(sum(rate(envoy_http_downstream_rq_total{namespace=\"envoy-gateway-system\"}[1m])), 0.001))",
+              "legendFormat": "HTTP 5xx %"
+            }
+          ]
+        },
+        {
+          "title": "Todo App Replicas (Desired vs Ready vs Pending Pods)",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 7 },
+          "targets": [
+            {
+              "expr": "sum(kube_deployment_spec_replicas{namespace=\"production\", deployment=\"ako-project-dep\"})",
+              "legendFormat": "Desired Replicas (HPA)"
+            },
+            {
+              "expr": "sum(kube_deployment_status_replicas_available{namespace=\"production\", deployment=\"ako-project-dep\"})",
+              "legendFormat": "Ready Replicas"
+            },
+            {
+              "expr": "sum(kube_pod_status_phase{namespace=\"production\", phase=\"Pending\"})",
+              "legendFormat": "Pending Pods"
+            }
+          ]
+        },
+        {
+          "title": "Application Pod CPU Usage vs Requests (Cores)",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 7 },
+          "targets": [
+            {
+              "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"production\", pod=~\"ako-project-dep-.*\", container!=\"\"}[1m]))",
+              "legendFormat": "Actual CPU Used"
+            },
+            {
+              "expr": "sum(kube_pod_container_resource_requests{namespace=\"production\", pod=~\"ako-project-dep-.*\", resource=\"cpu\"})",
+              "legendFormat": "Total CPU Requested"
+            }
+          ]
+        },
+        {
+          "title": "Application Pod Memory Usage (MiB)",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 7 },
+          "targets": [
+            {
+              "expr": "sum(container_memory_working_set_bytes{namespace=\"production\", pod=~\"ako-project-dep-.*\", container!=\"\"}) / 1048576",
+              "legendFormat": "Actual Memory (MiB)"
+            }
+          ]
+        },
+        {
+          "title": "Active Nodes by Capacity Mode & Instance Type",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 14 },
+          "targets": [
+            {
+              "expr": "count(kube_node_labels) by (label_kubeopt_io_capacity_mode, label_node_kubernetes_io_instance_type, label_karpenter_sh_nodepool)",
+              "legendFormat": "{{label_karpenter_sh_nodepool}} ({{label_kubeopt_io_capacity_mode}} / {{label_node_kubernetes_io_instance_type}})"
+            }
+          ]
+        },
+        {
+          "title": "Karpenter NodeClaim Lifecycle Events",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 14 },
+          "targets": [
+            {
+              "expr": "sum(karpenter_nodeclaims_created_total) by (nodepool)",
+              "legendFormat": "Created ({{nodepool}})"
+            },
+            {
+              "expr": "sum(karpenter_nodeclaims_initialized_total) by (nodepool)",
+              "legendFormat": "Initialized ({{nodepool}})"
+            },
+            {
+              "expr": "sum(karpenter_nodeclaims_disrupted_total) by (nodepool)",
+              "legendFormat": "Disrupted/Consolidated ({{nodepool}})"
+            }
+          ]
+        },
+        {
+          "title": "PostgreSQL Commits/s & NATS Messages In",
+          "type": "timeseries",
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 14 },
+          "targets": [
+            {
+              "expr": "rate(pg_stat_database_xact_commit{datname=\"todos_db\"}[1m])",
+              "legendFormat": "Postgres Commits/s"
+            },
+            {
+              "expr": "rate(gnatsd_varz_in_msgs[1m])",
+              "legendFormat": "NATS In Msgs/s"
+            }
+          ]
+        }
+      ]
+    }

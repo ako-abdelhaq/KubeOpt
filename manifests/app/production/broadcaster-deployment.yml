@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: production
+  name: broadcaster-dep
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: broadcaster
+  template:
+    metadata:
+      labels:
+        app: broadcaster
+    spec:
+      nodeSelector:
+        kubeopt.io/workload-tier: "application"
+      tolerations:
+        - key: "kubeopt.io/workload-tier"
+          operator: "Equal"
+          value: "application"
+          effect: "NoSchedule"
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubeopt.io/capacity-mode
+                    operator: In
+                    values: ["static"]
+      containers:
+        - name: broadcaster
+          image: ako99/broadcaster:5ec216ce81d6a16a60832f630aedfd36006f15a7
+          imagePullPolicy: Always
+          env:
+            - name: NATS_URL
+              value: "nats://my-nats:4222"
+            - name: QUEUE_GROUP
+              value: "todo-broadcaster-workers"
+            - name: LOG_ONLY
+              value: "false"
+          envFrom:
+            - secretRef:
+                name: broadcaster-secret
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

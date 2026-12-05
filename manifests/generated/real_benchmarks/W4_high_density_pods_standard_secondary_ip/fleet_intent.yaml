@@ -1,0 +1,22 @@
+intent_id: bench-W4_high_density_pods-standard_secondary_ip-two_phase-20261126T193421Z
+region: eu-west-1
+allowed_azs:
+- eu-west-1a
+- eu-west-1b
+architecture: amd64
+capacity_type: on-demand
+node_class: default
+static_pools:
+- instance_type: c5.large
+  replicas: 1
+- instance_type: c6a.xlarge
+  replicas: 3
+overflow_pool:
+  instance_types:
+  - c5.large
+  - c6a.xlarge
+  - c6a.large
+  - c6i.large
+  max_cpu: '32'
+  max_memory: 128Gi
+  consolidate_after: 60s

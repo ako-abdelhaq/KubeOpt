@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smoke-inflate
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smoke-inflate
+  template:
+    metadata:
+      labels:
+        app: smoke-inflate
+    spec:
+      terminationGracePeriodSeconds: 0
+      nodeSelector:
+        kubeopt.io/workload-tier: "application"
+      tolerations:
+        - key: "kubeopt.io/workload-tier"
+          operator: "Equal"
+          value: "application"
+          effect: "NoSchedule"
+      containers:
+        - name: inflate
+          image: public.ecr.aws/eks-distro/kubernetes/pause:3.9
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"

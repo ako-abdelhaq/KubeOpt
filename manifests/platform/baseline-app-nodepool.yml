@@ -1,0 +1,38 @@
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: baseline-app
+spec:
+  template:
+    metadata:
+      labels:
+        kubeopt.io/workload-tier: "application"
+        kubeopt.io/capacity-mode: "dynamic-baseline"
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      taints:
+        - key: kubeopt.io/workload-tier
+          value: "application"
+          effect: NoSchedule
+      requirements:
+        - key: kubernetes.io/arch
+          operator: In
+          values: ["amd64"]
+        - key: kubernetes.io/os
+          operator: In
+          values: ["linux"]
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: ["on-demand"]
+        - key: node.kubernetes.io/instance-type
+          operator: In
+          values: ["c6i.large", "m6i.large", "r6i.large", "c6a.large", "m6a.large"]
+  limits:
+    cpu: "12"
+    memory: "48Gi"
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 60s

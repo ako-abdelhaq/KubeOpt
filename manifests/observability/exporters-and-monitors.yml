@@ -1,0 +1,185 @@
+# 1. PodMonitor for Karpenter v1.14.3 Controller (:8080/metrics in kube-system)
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: karpenter-controller-monitor
+  namespace: observability
+spec:
+  namespaceSelector:
+    matchNames:
+      - kube-system
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: karpenter
+  podMetricsEndpoints:
+    - port: http-metrics
+      path: /metrics
+      interval: 15s
+---
+# 2. PodMonitor for Envoy Gateway Proxy Pods (:19001/stats/prometheus in envoy-gateway-system)
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: envoy-gateway-proxy-monitor
+  namespace: observability
+spec:
+  namespaceSelector:
+    matchNames:
+      - envoy-gateway-system
+  selector:
+    matchLabels:
+      gateway.envoyproxy.io/owning-gateway-name: ako-todo-gateway
+  podMetricsEndpoints:
+    - targetPort: 19001
+      path: /stats/prometheus
+      interval: 15s
+---
+# 3. PostgreSQL Prometheus Exporter (Runs in production on system-stateful-mng)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-exporter
+  namespace: production
+  labels:
+    app: postgres-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-exporter
+  template:
+    metadata:
+      labels:
+        app: postgres-exporter
+    spec:
+      nodeSelector:
+        kubeopt.io/node-role: "system"
+      containers:
+        - name: postgres-exporter
+          image: prometheuscommunity/postgres-exporter:v0.15.0
+          ports:
+            - containerPort: 9187
+              name: metrics
+          envFrom:
+            - secretRef:
+                name: ako-postgres-secret
+          env:
+            - name: DATA_SOURCE_URI
+              value: "ako-postgres-svc.production.svc.cluster.local:5432/todos_db?sslmode=disable"
+            - name: DATA_SOURCE_USER
+              valueFrom:
+                secretKeyRef:
+                  name: ako-postgres-secret
+                  key: POSTGRES_USER
+            - name: DATA_SOURCE_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: ako-postgres-secret
+                  key: POSTGRES_PASSWORD
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-exporter-svc
+  namespace: production
+  labels:
+    app: postgres-exporter
+spec:
+  selector:
+    app: postgres-exporter
+  ports:
+    - name: metrics
+      port: 9187
+      targetPort: 9187
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: postgres-exporter-monitor
+  namespace: observability
+spec:
+  namespaceSelector:
+    matchNames:
+      - production
+  selector:
+    matchLabels:
+      app: postgres-exporter
+  endpoints:
+    - port: metrics
+      interval: 15s
+---
+# 4. NATS Prometheus Exporter (Scrapes my-nats:8222)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nats-exporter
+  namespace: production
+  labels:
+    app: nats-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nats-exporter
+  template:
+    metadata:
+      labels:
+        app: nats-exporter
+    spec:
+      nodeSelector:
+        kubeopt.io/node-role: "system"
+      containers:
+        - name: nats-exporter
+          image: natsio/prometheus-nats-exporter:0.15.0
+          args:
+            - "-varz"
+            - "-connz"
+            - "http://my-nats.production.svc.cluster.local:8222"
+          ports:
+            - containerPort: 7777
+              name: metrics
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nats-exporter-svc
+  namespace: production
+  labels:
+    app: nats-exporter
+spec:
+  selector:
+    app: nats-exporter
+  ports:
+    - name: metrics
+      port: 7777
+      targetPort: 7777
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nats-exporter-monitor
+  namespace: observability
+spec:
+  namespaceSelector:
+    matchNames:
+      - production
+  selector:
+    matchLabels:
+      app: nats-exporter
+  endpoints:
+    - port: metrics
+      interval: 15s

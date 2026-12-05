@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KubeOpt AWS EC2 Instance Catalog Schema v1.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "generated_at_utc",
+    "aws_region",
+    "is_cached",
+    "cache_source_timestamp_utc",
+    "cluster_assumptions",
+    "candidate_filter_criteria",
+    "summary",
+    "instances",
+    "quarantined_instances"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "catalog_id": { "type": "string", "minLength": 8 },
+    "generated_at_utc": { "type": "string" },
+    "aws_region": { "type": "string", "minLength": 5 },
+    "is_cached": { "type": "boolean" },
+    "cache_source_timestamp_utc": { "type": "string" },
+    "cluster_assumptions": {
+      "type": "object",
+      "required": ["eks_version", "ami_family", "cni_mode", "required_azs"],
+      "properties": {
+        "eks_version": { "type": "string" },
+        "ami_family": { "type": "string" },
+        "cni_mode": { "type": "string", "enum": ["prefix_delegation", "standard_secondary_ip"] },
+        "required_azs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "candidate_filter_criteria": {
+      "type": "object",
+      "required": ["allowed_families", "architecture", "operating_system", "capacity_type", "exclude_burstable", "exclude_bare_metal"],
+      "properties": {
+        "allowed_families": { "type": "array", "items": { "type": "string" } },
+        "architecture": { "type": "string", "const": "x86_64" },
+        "operating_system": { "type": "string", "const": "Linux" },
+        "capacity_type": { "type": "string", "const": "On-Demand" },
+        "exclude_burstable": { "type": "boolean", "const": true },
+        "exclude_bare_metal": { "type": "boolean", "const": true },
+        "max_vcpus": { "type": ["integer", "null"] }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total_discovered_in_families", "eligible_count", "quarantined_count"],
+      "properties": {
+        "total_discovered_in_families": { "type": "integer", "minimum": 0 },
+        "eligible_count": { "type": "integer", "minimum": 0 },
+        "quarantined_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "instance_type",
+          "instance_family",
+          "category",
+          "current_generation",
+          "architecture",
+          "availability",
+          "hardware_capacity",
+          "kubernetes_capacity",
+          "pricing",
+          "provenance"
+        ],
+        "properties": {
+          "instance_type": { "type": "string" },
+          "instance_family": { "type": "string" },
+          "category": { "type": "string", "enum": ["general_purpose", "compute_optimized", "memory_optimized"] },
+          "current_generation": { "type": "boolean" },
+          "architecture": { "type": "string", "const": "x86_64" },
+          "processor_manufacturer": { "type": "string" },
+          "sustained_clock_speed_ghz": { "type": ["number", "null"] },
+          "availability": {
+            "type": "object",
+            "required": ["region", "available_azs", "az_count", "offered_in_all_required_azs"],
+            "properties": {
+              "region": { "type": "string" },
+              "available_azs": { "type": "array", "items": { "type": "string" } },
+              "az_count": { "type": "integer", "minimum": 1 },
+              "offered_in_all_required_azs": { "type": "boolean" }
+            }
+          },
+          "hardware_capacity": {
+            "type": "object",
+            "required": ["vcpu_count", "cpu_millicores", "memory_mib", "max_enis", "ipv4_per_eni", "network_performance", "ebs_optimized", "has_instance_store"],
+            "properties": {
+              "vcpu_count": { "type": "integer", "minimum": 1 },
+              "cpu_millicores": { "type": "integer", "minimum": 1000 },
+              "memory_mib": { "type": "integer", "minimum": 512 },
+              "max_enis": { "type": "integer", "minimum": 1 },
+              "ipv4_per_eni": { "type": "integer", "minimum": 1 },
+              "network_performance": { "type": "string" },
+              "ebs_optimized": { "type": "boolean" },
+              "ebs_baseline_mbps": { "type": ["number", "null"] },
+              "has_instance_store": { "type": "boolean" }
+            }
+          },
+          "kubernetes_capacity": {
+            "type": "object",
+            "required": ["node_capacity", "reservations", "node_allocatable", "daemonset_overhead", "effective_workload_allocatable", "pod_capacity"],
+            "properties": {
+              "node_capacity": {
+                "type": "object",
+                "required": ["cpu_millicores", "memory_mib"],
+                "properties": {
+                  "cpu_millicores": { "type": "integer" },
+                  "memory_mib": { "type": "integer" }
+                }
+              },
+              "reservations": {
+                "type": "object",
+                "required": ["kube_reserved_cpu_m", "kube_reserved_memory_mib", "hard_eviction_memory_mib"],
+                "properties": {
+                  "kube_reserved_cpu_m": { "type": "integer" },
+                  "kube_reserved_memory_mib": { "type": "integer" },
+                  "hard_eviction_memory_mib": { "type": "integer" }
+                }
+              },
+              "node_allocatable": {
+                "type": "object",
+                "required": ["cpu_millicores", "memory_mib"],
+                "properties": {
+                  "cpu_millicores": { "type": "integer", "minimum": 100 },
+                  "memory_mib": { "type": "integer", "minimum": 256 }
+                }
+              },
+              "daemonset_overhead": {
+                "type": "object",
+                "required": ["cpu_millicores", "memory_mib"],
+                "properties": {
+                  "cpu_millicores": { "type": "integer" },
+                  "memory_mib": { "type": "integer" }
+                }
+              },
+              "effective_workload_allocatable": {
+                "type": "object",
+                "required": ["cpu_millicores", "memory_mib"],
+                "properties": {
+                  "cpu_millicores": { "type": "integer", "minimum": 100 },
+                  "memory_mib": { "type": "integer", "minimum": 128 }
+                }
+              },
+              "pod_capacity": {
+                "type": "object",
+                "required": ["max_pods_standard_secondary_ip", "max_pods_prefix_delegation", "active_cluster_mode", "effective_max_pods", "calculation_provenance"],
+                "properties": {
+                  "max_pods_standard_secondary_ip": { "type": "integer", "minimum": 2, "maximum": 110 },
+                  "max_pods_prefix_delegation": { "type": "integer", "minimum": 2, "maximum": 110 },
+                  "active_cluster_mode": { "type": "string" },
+                  "effective_max_pods": { "type": "integer", "minimum": 2, "maximum": 110 },
+                  "calculation_provenance": { "type": "string" }
+                }
+              }
+            }
+          },
+          "pricing": {
+            "type": "object",
+            "required": ["on_demand_hourly_usd", "currency", "unit", "tenancy", "operating_system", "sku", "pricing_source", "billing_disclaimer"],
+            "properties": {
+              "on_demand_hourly_usd": { "type": "number", "exclusiveMinimum": 0 },
+              "currency": { "type": "string", "const": "USD" },
+              "unit": { "type": "string", "const": "Hrs" },
+              "tenancy": { "type": "string", "const": "Shared" },
+              "operating_system": { "type": "string", "const": "Linux" },
+              "sku": { "type": "string" },
+              "pricing_source": { "type": "string" },
+              "billing_disclaimer": { "type": "string" }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["ec2_describe_types_utc", "ec2_offerings_utc", "pricing_api_utc"],
+            "properties": {
+              "ec2_describe_types_utc": { "type": "string" },
+              "ec2_offerings_utc": { "type": "string" },
+              "pricing_api_utc": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "quarantined_instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["instance_type", "reason"],
+        "properties": {
+          "instance_type": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

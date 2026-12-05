@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-auth-proxy
+spec:
+  replicas: 24
+  selector:
+    matchLabels: { app: edge-auth-proxy }
+  template:
+    metadata:
+      labels: { app: edge-auth-proxy }
+    spec:
+      containers:
+        - name: auth-proxy
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: "40m", memory: "64Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webhook-relay
+spec:
+  replicas: 22
+  selector:
+    matchLabels: { app: webhook-relay }
+  template:
+    metadata:
+      labels: { app: webhook-relay }
+    spec:
+      containers:
+        - name: relay
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: "40m", memory: "64Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-consumer
+spec:
+  replicas: 22
+  selector:
+    matchLabels: { app: event-consumer }
+  template:
+    metadata:
+      labels: { app: event-consumer }
+    spec:
+      containers:
+        - name: consumer
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: "60m", memory: "96Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feature-flag-eval
+spec:
+  replicas: 18
+  selector:
+    matchLabels: { app: feature-flag-eval }
+  template:
+    metadata:
+      labels: { app: feature-flag-eval }
+    spec:
+      containers:
+        - name: flag-eval
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: "40m", memory: "64Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-router
+spec:
+  replicas: 14
+  selector:
+    matchLabels: { app: api-router }
+  template:
+    metadata:
+      labels: { app: api-router }
+    spec:
+      containers:
+        - name: router
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: { cpu: "75m", memory: "128Mi" }

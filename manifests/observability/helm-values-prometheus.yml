@@ -1,0 +1,92 @@
+fullnameOverride: "kubeopt-prom"
+
+# Disable Alertmanager to save ~200Mi RAM on the 2-node System MNG
+alertmanager:
+  enabled: false
+
+# 1. Grafana (Pinned to System MNG)
+grafana:
+  enabled: true
+  adminPassword: "kubeopt-admin-password"
+  nodeSelector:
+    kubeopt.io/node-role: "system"
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+
+# 2. kube-state-metrics (Pinned to System MNG; exposes node/pod labels to Prometheus)
+kube-state-metrics:
+  nodeSelector:
+    kubeopt.io/node-role: "system"
+  metricLabelsAllowlist:
+    - nodes=[karpenter.sh/nodepool,karpenter.sh/capacity-type,node.kubernetes.io/instance-type,topology.kubernetes.io/zone,kubeopt.io/workload-tier,kubeopt.io/capacity-mode,kubeopt.io/node-role]
+    - pods=[app,kubeopt.io/tier]
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
+
+# 3. prometheus-node-exporter (Runs on ALL nodes, including tainted Karpenter app nodes)
+prometheus-node-exporter:
+  tolerations:
+    - operator: "Exists"
+  resources:
+    requests:
+      cpu: "25m"
+      memory: "32Mi"
+    limits:
+      cpu: "100m"
+      memory: "64Mi"
+
+# 4. Prometheus Operator (Pinned to System MNG)
+prometheusOperator:
+  nodeSelector:
+    kubeopt.io/node-role: "system"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
+
+# 5. Prometheus Server (Pinned to System MNG with 15s scrape interval)
+prometheus:
+  prometheusSpec:
+    scrapeInterval: "15s"
+    evaluationInterval: "15s"
+    retention: "7d"
+    nodeSelector:
+      kubeopt.io/node-role: "system"
+    # Discover all ServiceMonitors and PodMonitors across all namespaces
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "1Gi"
+      limits:
+        cpu: "1000m"
+        memory: "2Gi"
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3-stateful
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
