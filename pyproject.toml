@@ -5,12 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kubeopt"
 version = "0.1.0"
-description = "KubeOpt - Workstream B : optimisation de la flotte EC2 (B2-a : modèles de données)"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "jsonschema>=4.18",
+    "boto3>=1.28",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+loadtest = ["locust>=2.20"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
