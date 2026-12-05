@@ -1,0 +1,59 @@
+[17:34:56] [INFO ] Logging full output to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T173456Z.log
+[17:34:56] [WARN ] Skipping Stage 1 unit tests (--skip-unit-tests).
+[17:34:56] [INFO ] === Stage 2: Live kind + KWOK + Stabilized Karpenter Benchmark (prefix_delegation) ===
+[17:34:56] [INFO ] --- Running live benchmark for CNI mode: prefix_delegation ---
+[17:34:56] [INFO ] Reloading Karpenter KWOK catalog for 'prefix_delegation'...
+---     [.1/5] Exporting catalog (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+--- Mounting prefix_delegation catalog & tuned batching/QPS into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types unchanged
+deployment.apps/karpenter patched (no change)
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-hqdqk condition met
+[OK] Reloaded real Karpenter with 'prefix_delegation' catalog.
+
+==================== [W1_online_boutique] (62 pods | 7.77c / 6.13GiB | Agg LB=$0.3283/hr) ====================
+  Arm 1 (Raw KubeOpt)  : $0.3283/hr (vs LB: +0.00%) | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0
+    Live KWOK: batch_pending=0 | staggered_pending=0
+  Arm 2 (Safe KubeOpt) : $0.3283/hr [raw+no_aff] | 1x c6a.2xlarge
+    Sim Pred : rand_succ=100% | staggered_pending=0 | aff=False (kubeopt.io/resource-class)
+    Live KWOK: batch_pending=0 | staggered_pending=0
+    [clean-slate wait 21s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 42s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 64s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 87s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 110s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 132s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 155s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 178s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 201s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+    [clean-slate wait 224s] ns_exists=False claims=[] kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916']
+Traceback (most recent call last):
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 1044, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 948, in main
+    kres = _run_karpenter_trials(
+        suite=suite,
+    ...<3 lines>...
+        n_trials=args.karpenter_trials,
+    )
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 634, in _run_karpenter_trials
+    _clean_slate_karpenter(ns_k, timeout_s=int(timeout_s))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 502, in _clean_slate_karpenter
+    raise TimeoutError(
+    ...<2 lines>...
+    )
+TimeoutError: Clean-slate Karpenter reset timed out after 240s for 'karp-w1-online-boutique' (claims=[], kwok_nodes=['kwok-kwok-benchmark-5wlnz-bardberyl-29-ydezjerih1-2766474916'])
+[17:40:30] [ERROR] Command failed at line 216: python3 "${PROJECT_ROOT}/src/tools/benchmark_static_scheduler_kwok.py" "${bench_args[@]}"
+[17:40:30] [ERROR] Pipeline FAILED (exit=1) after 334s. See log: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T173456Z.log

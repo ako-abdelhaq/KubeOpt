@@ -1,0 +1,55 @@
+[18:56:03] [INFO ] Logging full output to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T185602Z.log
+[18:56:03] [INFO ] === Stage 1: Unit & Regression Tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/.venv/bin/python3
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt
+plugins: fugue-0.9.9, locust-2.47.0
+collecting ... collected 9 items
+
+tests/kubeopt/test_scheduler_sim.py::test_brittle_tight_fleet_detected_by_kube_scheduler_sim PASSED [ 11%]
+tests/kubeopt/test_scheduler_sim.py::test_find_scheduler_safe_fleet_repairs_brittle_fleet_to_100pct_packable PASSED [ 22%]
+tests/kubeopt/test_scheduler_sim.py::test_resource_class_preferences_empty_for_single_class_and_set_for_distinct_classes PASSED [ 33%]
+tests/kubeopt/test_scheduler_sim.py::test_already_safe_single_node_fleet_pays_zero_penalty PASSED [ 44%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_arch_eligibility_and_resource_class_affinity_gate PASSED [ 55%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_surge_fallback_uncapped_and_static_maxsurge_pod_slots PASSED [ 66%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_manifest_parsing_besteffort_hpa_namespaces_daemonsets_and_selectors PASSED [ 77%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_kwok_apply_and_verify_detects_surge_spill PASSED [ 88%]
+tests/kubeopt/test_safe_kubeopt_tools.py::test_credential_policy_kwok_offline_vs_aws_mandatory PASSED [100%]
+
+============================== 9 passed in 9.81s ===============================
+[18:56:20] [OK   ] Unit tests passed.
+[18:56:20] [INFO ] === Stage 2: Live kind + KWOK + Stabilized Karpenter Benchmark (prefix_delegation standard_secondary_ip) ===
+[18:56:20] [INFO ] --- Running live benchmark for CNI mode: prefix_delegation ---
+=== Ensuring kind + KWOK + Karpenter cluster is ready (cni_mode=prefix_delegation) ===
+---     [.1/5] Exporting catalog (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+---     [.2/5] Ensuring local kind cluster 'kubeopt-kwok-benchmark' exists ---
+Switched to context "kind-kubeopt-kwok-benchmark".
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+---     [.3/5] Preparing upstream kubernetes-sigs/karpenter (v1.14.1) ---
+---     [.4/5] Reusing existing Karpenter (ns: kube-system) & KWOK in kind-kubeopt-kwok-benchmark ---
+--- Mounting prefix_delegation catalog & tuned batching/QPS into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types unchanged
+Error from server (BadRequest): invalid character ']' looking for beginning of value
+Traceback (most recent call last):
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 1077, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 873, in main
+    _ensure_kind_cluster(args.cni_mode, skip_setup=args.skip_setup)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/src/tools/benchmark_static_scheduler_kwok.py", line 89, in _ensure_kind_cluster
+    subprocess.run(["bash", str(setup_script), "--cni-mode", cni_mode], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/mnt/c/Users/laptop/Desktop/DevOps/kubeopt/scripts/setup-kind-karpenter-kwok.sh', '--cni-mode', 'prefix_delegation']' returned non-zero exit status 1.
+[18:56:28] [ERROR] Command failed at line 216: python3 "${PROJECT_ROOT}/src/tools/benchmark_static_scheduler_kwok.py" "${bench_args[@]}"
+[18:56:28] [ERROR] Pipeline FAILED (exit=1) after 26s. See log: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/scheduler_karpenter_benchmark/benchmark_run_20261204T185602Z.log

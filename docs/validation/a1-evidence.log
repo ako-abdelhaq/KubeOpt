@@ -1,0 +1,197 @@
+=== Milestone A1 Verification Started at 2026-11-01T13:52:08Z ===
+--- [1/6] Configuring kubeconfig ---
+Updated context arn:aws:eks:eu-west-1:934646501701:cluster/kubeopt-eks in /home/ako/.kube/config
+--- [2/6] Verifying EKS Add-ons & System MNG Nodes ---
+{
+    "addons": [
+        "aws-ebs-csi-driver",
+        "coredns",
+        "eks-pod-identity-agent",
+        "kube-proxy",
+        "vpc-cni"
+    ]
+}
+NAME                                         STATUS   ROLES    AGE   VERSION               NODE-ROLE   WORKLOAD-TIER   INSTANCE-TYPE
+ip-10-42-29-164.eu-west-1.compute.internal   Ready    <none>   11m   v1.36.5-eks-6e7947a   system      stateful        t3.large
+ip-10-42-29-29.eu-west-1.compute.internal    Ready    <none>   11m   v1.36.5-eks-6e7947a   system      stateful        t3.large
+--- [3/6] Verifying VPC CNI Prefix Delegation (Expected maxPods = 110) ---
+NAME                                         MAX_PODS   ZONE
+ip-10-42-29-164.eu-west-1.compute.internal   110        eu-west-1a
+ip-10-42-29-29.eu-west-1.compute.internal    110        eu-west-1a
+--- [4/6] Verifying Karpenter v1.14.3 Controller Pods on System MNG ---
+NAME                         READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+karpenter-6fc9c58696-7kf6j   1/1     Running   0          10m   10.42.31.148   ip-10-42-29-29.eu-west-1.compute.internal    <none>           <none>
+karpenter-6fc9c58696-9zvm7   1/1     Running   0          10m   10.42.21.52    ip-10-42-29-164.eu-west-1.compute.internal   <none>           <none>
+--- [5/6] Applying Layer 2 EC2NodeClass & Smoke-Test NodePool ---
+ec2nodeclass.karpenter.k8s.aws/default created
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  annotations:
+    karpenter.k8s.aws/ec2nodeclass-hash: "12497000663073923078"
+    karpenter.k8s.aws/ec2nodeclass-hash-version: v5
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"karpenter.k8s.aws/v1","kind":"EC2NodeClass","metadata":{"annotations":{},"name":"default"},"spec":{"amiSelectorTerms":[{"alias":"al2023@latest"}],"blockDeviceMappings":[{"deviceName":"/dev/xvda","ebs":{"deleteOnTermination":true,"encrypted":true,"volumeSize":"20Gi","volumeType":"gp3"}}],"role":"kubeopt-eks-karpenter-node-role","securityGroupSelectorTerms":[{"tags":{"karpenter.sh/discovery":"kubeopt-eks"}}],"subnetSelectorTerms":[{"tags":{"karpenter.sh/discovery":"kubeopt-eks"}}],"tags":{"ManagedBy":"Karpenter","Project":"KubeOpt"}}}
+  creationTimestamp: "2026-11-01T13:52:21Z"
+  finalizers:
+  - karpenter.k8s.aws/termination
+  generation: 1
+  name: default
+  resourceVersion: "4549"
+  uid: ba996b21-75d7-4083-879d-ed258348ad36
+spec:
+  amiSelectorTerms:
+  - alias: al2023@latest
+  blockDeviceMappings:
+  - deviceName: /dev/xvda
+    ebs:
+      deleteOnTermination: true
+      encrypted: true
+      volumeSize: 20Gi
+      volumeType: gp3
+  metadataOptions:
+    httpEndpoint: enabled
+    httpProtocolIPv6: disabled
+    httpPutResponseHopLimit: 1
+    httpTokens: required
+  role: kubeopt-eks-karpenter-node-role
+  securityGroupSelectorTerms:
+  - tags:
+      karpenter.sh/discovery: kubeopt-eks
+  subnetSelectorTerms:
+  - tags:
+      karpenter.sh/discovery: kubeopt-eks
+  tags:
+    ManagedBy: Karpenter
+    Project: KubeOpt
+status:
+  amis:
+  - id: ami-02e8f8abdaaee9529
+    name: amazon-eks-node-al2023-arm64-standard-1.36-v20261031
+    requirements:
+    - key: kubernetes.io/arch
+      operator: In
+      values:
+      - arm64
+    - key: karpenter.k8s.aws/instance-gpu-count
+      operator: DoesNotExist
+    - key: karpenter.k8s.aws/instance-accelerator-count
+      operator: DoesNotExist
+  - id: ami-060384d3f0191d85c
+    name: amazon-eks-node-al2023-x86_64-nvidia-1.36-v20261031
+    requirements:
+    - key: kubernetes.io/arch
+      operator: In
+      values:
+      - amd64
+    - key: karpenter.k8s.aws/instance-gpu-count
+      operator: Exists
+  - id: ami-0a28b77cb117890d0
+    name: amazon-eks-node-al2023-x86_64-neuron-1.36-v20261031
+    requirements:
+    - key: kubernetes.io/arch
+      operator: In
+      values:
+      - amd64
+    - key: karpenter.k8s.aws/instance-accelerator-count
+      operator: Exists
+  - id: ami-0cf94f1a08d4bf619
+    name: amazon-eks-node-al2023-arm64-nvidia-1.36-v20261031
+    requirements:
+    - key: kubernetes.io/arch
+      operator: In
+      values:
+      - arm64
+    - key: karpenter.k8s.aws/instance-gpu-count
+      operator: Exists
+  - id: ami-0464e966ef0f599f2
+    name: amazon-eks-node-al2023-x86_64-standard-1.36-v20261031
+    requirements:
+    - key: kubernetes.io/arch
+      operator: In
+      values:
+      - amd64
+    - key: karpenter.k8s.aws/instance-gpu-count
+      operator: DoesNotExist
+    - key: karpenter.k8s.aws/instance-accelerator-count
+      operator: DoesNotExist
+  conditions:
+  - lastTransitionTime: "2026-11-01T13:52:21Z"
+    message: object is awaiting reconciliation
+    observedGeneration: 1
+    reason: AwaitingReconciliation
+    status: Unknown
+    type: ValidationSucceeded
+  - lastTransitionTime: "2026-11-01T13:52:23Z"
+    message: ""
+    observedGeneration: 1
+    reason: AMIsReady
+    status: "True"
+    type: AMIsReady
+  - lastTransitionTime: "2026-11-01T13:52:23Z"
+    message: ""
+    observedGeneration: 1
+    reason: CapacityReservationsReady
+    status: "True"
+    type: CapacityReservationsReady
+  - lastTransitionTime: "2026-11-01T13:52:23Z"
+    message: ""
+    observedGeneration: 1
+    reason: PlacementGroupReady
+    status: "True"
+    type: PlacementGroupReady
+  - lastTransitionTime: "2026-11-01T13:52:23Z"
+    message: ""
+    observedGeneration: 1
+    reason: SubnetsReady
+    status: "True"
+    type: SubnetsReady
+  - lastTransitionTime: "2026-11-01T13:52:23Z"
+    message: ""
+    observedGeneration: 1
+    reason: SecurityGroupsReady
+    status: "True"
+    type: SecurityGroupsReady
+  - lastTransitionTime: "2026-11-01T13:52:23Z"
+    message: ""
+    observedGeneration: 1
+    reason: InstanceProfileReady
+    status: "True"
+    type: InstanceProfileReady
+  - lastTransitionTime: "2026-11-01T13:52:21Z"
+    message: ValidationSucceeded=Unknown
+    observedGeneration: 1
+    reason: ReconcilingDependents
+    status: Unknown
+    type: Ready
+  instanceProfile: kubeopt-eks_6936219411509884943
+  securityGroups:
+  - id: sg-0cb2a797bec16b0a5
+    name: eks-cluster-sg-kubeopt-eks-1419490982
+  subnets:
+  - id: subnet-068fc63b8ab937c61
+    zone: eu-west-1b
+    zoneID: euw1-az3
+  - id: subnet-0256753184845d528
+    zone: eu-west-1a
+    zoneID: euw1-az2
+nodepool.karpenter.sh/smoke-test-pool created
+deployment.apps/smoke-inflate created
+Waiting for smoke-inflate pod to be scheduled and Ready on a Karpenter node (up to 120s)...
+deployment.apps/smoke-inflate condition met
+--- Captured Karpenter NodeClaim & Node State ---
+NAME                                           TYPE        CAPACITY    ZONE         NODE                                         READY   AGE   NODEPOOL          CAPACITY-MODE   INSTANCE-TYPE
+nodeclaim.karpenter.sh/smoke-test-pool-9nwvv   c6i.large   on-demand   eu-west-1a   ip-10-42-24-129.eu-west-1.compute.internal   True    32s   smoke-test-pool   smoke-test      c6i.large
+
+NAME                                              STATUS   ROLES    AGE   VERSION               NODEPOOL          CAPACITY-MODE   INSTANCE-TYPE
+node/ip-10-42-24-129.eu-west-1.compute.internal   Ready    <none>   14s   v1.36.5-eks-6e7947a   smoke-test-pool   smoke-test      c6i.large
+node/ip-10-42-29-164.eu-west-1.compute.internal   Ready    <none>   12m   v1.36.5-eks-6e7947a                                     t3.large
+node/ip-10-42-29-29.eu-west-1.compute.internal    Ready    <none>   12m   v1.36.5-eks-6e7947a                                     t3.large
+NAME                             READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+smoke-inflate-8558bbd467-9fdkc   1/1     Running   0          35s   10.42.17.144   ip-10-42-24-129.eu-west-1.compute.internal   <none>           <none>
+--- [6/6] Verifying Scale-In Consolidation ---
+deployment.apps "smoke-inflate" deleted from default namespace
+Waiting 45s for Karpenter to consolidate and terminate the empty smoke-test node...
+NAME                    TYPE        CAPACITY    ZONE         NODE                                         READY   AGE
+smoke-test-pool-9nwvv   c6i.large   on-demand   eu-west-1a   ip-10-42-24-129.eu-west-1.compute.internal   True    85s
+=== Milestone A1 Verification Complete! Evidence saved to docs/validation/a1-evidence.log ===

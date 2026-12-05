@@ -1,0 +1,196 @@
+========================================================================
+ Live Real-Karpenter (kind + KWOK) vs. KubeOpt Benchmark Runner
+ Started at: 2026-11-28T22:16:16Z
+========================================================================
+--- [1/5] Using existing W1-W5 Kubernetes YAML Manifests ---
+
+--- [2/5] Setting up kind + KWOK + Real Karpenter (prefix_delegation) ---
+---     [.1/5] Exporting catalog (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (prefix_delegation) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+---     [.2/5] Ensuring local kind cluster 'kubeopt-kwok' exists ---
+Switched to context "kind-kubeopt-kwok".
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched
+daemonset.apps/kube-proxy patched
+Waiting for daemon set "kindnet" rollout to finish: 0 of 1 updated pods are available...
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+---     [.3/5] Preparing upstream kubernetes-sigs/karpenter (v1.14.1) ---
+---     [.4/5] Reusing existing Karpenter (ns: kube-system) & KWOK in kind-kubeopt-kwok ---
+--- Mounting prefix_delegation catalog into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types configured
+deployment.apps/karpenter patched (no change)
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-fslp6 condition met
+---     [.5/5] Applying KWOKNodeClass & Dynamic Benchmark NodePool ---
+kwoknodeclass.karpenter.kwok.sh/default unchanged
+nodepool.karpenter.sh/kwok-benchmark unchanged
+=== [READY] Real Karpenter (v1.14.1) + KWOK active on kind-kubeopt-kwok ===
+
+--- [2b/5] Auditing Zero-Drift Parity (prefix_delegation) ---
+========================================================================
+ Zero-Drift Parity Audit (cni_mode=prefix_delegation)
+========================================================================
+[Gate 1] Static Catalog vs. KWOK JSON (prefix_delegation, 63 EC2 types):
+  PASS: All 63 EC2 types match catalog prices, effective CPU/RAM, pod limits, and live ConfigMap.
+[Gate 2] Live Cluster DaemonSet Isolation Audit (2 DaemonSets):
+  - kube-system/kindnet: req=100m CPU / 50.0Mi RAM | EXCLUDED (safe)
+  - kube-system/kube-proxy: req=0m CPU / 0.0Mi RAM | EXCLUDED (safe)
+  PASS: Zero non-zero host DaemonSets can schedule onto KWOK nodes.
+[Gate 3] Live KWOK Node Parity Probe (instance=c6a.2xlarge, cni=prefix_delegation):
+  Live KWOK Node         : kwok-kwok-benchmark-45f4h-tailslime-1-moswegadbu-3558705606
+  Node.status.capacity   : 10 mCPU | 16.00 MiB | 1 pods
+  Node.status.allocatable: 7785 mCPU | 14565.00 MiB | 110 pods
+  Live DS pods on node   : 0 pods -> 0 mCPU | 0.00 MiB | []
+  Live Effective Usable  : 7785 mCPU | 14565.00 MiB | 110 pods
+  KubeOpt Catalog Eff.   : 7785 mCPU | 14565.00 MiB | 110 pods
+  PARITY DELTA (Live-Cat): +0 mCPU | +0.00 MiB | +0 pods
+  PASS: Exact zero-drift parity confirmed on live KWOK node.
+=== [PASS] ZERO-DRIFT PARITY CONFIRMED (KubeOpt == Live KWOK Karpenter) ===
+
+--- [3/5] Running Live Benchmark W1-W6 (prefix_delegation) ---
+=== Live Real-Karpenter (kind + KWOK) vs. KubeOpt Benchmark | cni_mode=prefix_delegation ===
+
+>>> [W1_online_boutique] Deploying 62 pods (7.77 vCPU, 6.13 GiB) to live kind+KWOK...
+  Parity Check   : c6a.2xlarge: live=7785m/14565Mi vs cat=7785m/14565Mi
+  Real Karpenter : $0.3283/hr | Nodes=1 | Bal=0.0000 | 1x c6a.2xlarge (settled in 26.8s)
+  KubeOpt 2-Phase: $0.3283/hr | Nodes=1 | Bal=0.0000 | 1x c6a.2xlarge (+0.00% vs Real Karpenter)
+
+>>> [W2_otel_astronomy] Deploying 86 pods (12.40 vCPU, 15.96 GiB) to live kind+KWOK...
+  Parity Check   : c6a.4xlarge: live=15765m/29771Mi vs cat=15765m/29771Mi
+  Real Karpenter : $0.6566/hr | Nodes=1 | Bal=0.0000 | 1x c6a.4xlarge (settled in 26.9s)
+  KubeOpt 2-Phase: $0.5746/hr | Nodes=3 | Bal=0.0288 | 1x c6a.large, 1x c6a.xlarge, 1x c6a.2xlarge (+12.50% vs Real Karpenter)
+
+>>> [W3_memory_data_tier] Deploying 32 pods (23.00 vCPU, 141.00 GiB) to live kind+KWOK...
+  Parity Check   : m6a.2xlarge: live=7785m/30343Mi vs cat=7785m/30343Mi
+  Real Karpenter : $1.5646/hr | Nodes=3 | Bal=0.0872 | 1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge (settled in 21.5s)
+  KubeOpt 2-Phase: $1.5228/hr | Nodes=2 | Bal=0.0060 | 1x r6a.2xlarge, 1x r6a.4xlarge (+2.67% vs Real Karpenter)
+
+>>> [W4_high_density_pods] Deploying 200 pods (9.86 vCPU, 15.62 GiB) to live kind+KWOK...
+  Parity Check   : c6a.2xlarge: live=7785m/14565Mi vs cat=7785m/14565Mi
+  Real Karpenter : $0.5475/hr | Nodes=3 | Bal=0.1544 | 1x c6a.2xlarge, 1x c6a.xlarge, 1x c7a.medium (settled in 33.5s)
+  KubeOpt 2-Phase: $0.4837/hr | Nodes=4 | Bal=0.0155 | 1x c7a.medium, 1x c6a.large, 1x c6a.xlarge, 1x c6i.xlarge (+11.66% vs Real Karpenter)
+
+>>> [W5a_flash_sale_static_only] Deploying 194 pods (23.68 vCPU, 18.50 GiB) to live kind+KWOK...
+  Parity Check   : c6a.4xlarge: live=15765m/29771Mi vs cat=15765m/29771Mi
+  Real Karpenter : $1.3133/hr | Nodes=2 | Bal=0.0129 | 2x c6a.4xlarge (settled in 33.4s)
+  KubeOpt 2-Phase: $1.0762/hr | Nodes=3 | Bal=0.0044 | 1x c6i.large, 1x c6a.2xlarge, 1x c6a.4xlarge (+18.06% vs Real Karpenter)
+
+>>> [W6_bimodal_cpu_ram] Deploying 34 pods (45.00 vCPU, 133.00 GiB) to live kind+KWOK...
+  Parity Check   : r6a.4xlarge: live=15765m/124437Mi vs cat=15765m/124437Mi
+  Real Karpenter : $3.3437/hr | Nodes=4 | Bal=0.1672 | 2x c6a.4xlarge, 2x r6a.4xlarge (settled in 21.4s)
+  KubeOpt 2-Phase: $2.2704/hr | Nodes=3 | Bal=0.0055 | 1x c6i.4xlarge, 2x m6a.4xlarge (+32.10% vs Real Karpenter)
+
+[DONE] Saved live benchmark reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/karpenter_benchmark/live_karpenter_kwok_report_prefix_delegation.csv
+  MD:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/karpenter_benchmark/live_karpenter_kwok_report_prefix_delegation.md
+
+--- [4/5] Reloading Real Karpenter with standard_secondary_ip & Benchmarking *W ---
+---     [.1/5] Exporting catalog (standard_secondary_ip) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json ---
+[OK] Exported 63 EC2 types (standard_secondary_ip) -> /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/kwok_instance_types.json
+--- Isolating kind host DaemonSets (kindnet, kube-proxy) from fake KWOK nodes ---
+daemonset.apps/kindnet patched (no change)
+daemonset.apps/kube-proxy patched (no change)
+daemon set "kindnet" successfully rolled out
+daemon set "kube-proxy" successfully rolled out
+--- Mounting standard_secondary_ip catalog into deployment/karpenter (ns: kube-system, image: kind.local/kwok:3ca26d4082379e535ee0faa9a1be054c4bedb1d10723fff61f8445c98da2cc41) ---
+configmap/kwok-instance-types configured
+deployment.apps/karpenter patched (no change)
+deployment.apps/karpenter restarted
+Waiting for deployment "karpenter" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "karpenter" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "karpenter" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "karpenter" rollout to finish: 0 of 1 updated replicas are available...
+deployment "karpenter" successfully rolled out
+--- Waiting for kwok-controller to become Ready ---
+pod/kwok-controller-a-5f5dd65684-fslp6 condition met
+[OK] Reloaded real Karpenter with 'standard_secondary_ip' catalog.
+========================================================================
+ Zero-Drift Parity Audit (cni_mode=standard_secondary_ip)
+========================================================================
+[Gate 1] Static Catalog vs. KWOK JSON (standard_secondary_ip, 63 EC2 types):
+  PASS: All 63 EC2 types match catalog prices, effective CPU/RAM, pod limits, and live ConfigMap.
+[Gate 2] Live Cluster DaemonSet Isolation Audit (2 DaemonSets):
+  - kube-system/kindnet: req=100m CPU / 50.0Mi RAM | EXCLUDED (safe)
+  - kube-system/kube-proxy: req=0m CPU / 0.0Mi RAM | EXCLUDED (safe)
+  PASS: Zero non-zero host DaemonSets can schedule onto KWOK nodes.
+[Gate 3] Live KWOK Node Parity Probe (instance=c6a.2xlarge, cni=standard_secondary_ip):
+  Live KWOK Node         : kwok-kwok-benchmark-ljlpx-hunterpale-1-hfka726xo8-840132405
+  Node.status.capacity   : 10 mCPU | 16.00 MiB | 1 pods
+  Node.status.allocatable: 7785 mCPU | 14565.00 MiB | 58 pods
+  Live DS pods on node   : 0 pods -> 0 mCPU | 0.00 MiB | []
+  Live Effective Usable  : 7785 mCPU | 14565.00 MiB | 58 pods
+  KubeOpt Catalog Eff.   : 7785 mCPU | 14565.00 MiB | 58 pods
+  PARITY DELTA (Live-Cat): +0 mCPU | +0.00 MiB | +0 pods
+  PASS: Exact zero-drift parity confirmed on live KWOK node.
+=== [PASS] ZERO-DRIFT PARITY CONFIRMED (KubeOpt == Live KWOK Karpenter) ===
+=== Live Real-Karpenter (kind + KWOK) vs. KubeOpt Benchmark | cni_mode=standard_secondary_ip ===
+
+>>> [W1_online_boutique] Deploying 62 pods (7.77 vCPU, 6.13 GiB) to live kind+KWOK...
+  Parity Check   : c6a.4xlarge: live=15765m/29771Mi vs cat=15765m/29771Mi
+  Real Karpenter : $0.6566/hr | Nodes=1 | Bal=0.0000 | 1x c6a.4xlarge (settled in 24.0s)
+  KubeOpt 2-Phase: $0.3834/hr | Nodes=2 | Bal=0.0144 | 1x c7a.medium, 1x c6a.2xlarge (+41.61% vs Real Karpenter)
+
+>>> [W2_otel_astronomy] Deploying 86 pods (12.40 vCPU, 15.96 GiB) to live kind+KWOK...
+  Parity Check   : c6a.4xlarge: live=15765m/29771Mi vs cat=15765m/29771Mi
+  Real Karpenter : $0.6566/hr | Nodes=1 | Bal=0.0000 | 1x c6a.4xlarge (settled in 27.0s)
+  KubeOpt 2-Phase: $0.5837/hr | Nodes=3 | Bal=0.0115 | 1x c6i.large, 1x c6a.xlarge, 1x c6a.2xlarge (+11.11% vs Real Karpenter)
+
+>>> [W3_memory_data_tier] Deploying 32 pods (23.00 vCPU, 141.00 GiB) to live kind+KWOK...
+  Parity Check   : r6a.4xlarge: live=15765m/124437Mi vs cat=15765m/124437Mi
+  Real Karpenter : $1.4004/hr | Nodes=2 | Bal=0.0140 | 1x m6a.2xlarge, 1x r6a.4xlarge (settled in 21.4s)
+  KubeOpt 2-Phase: $1.5228/hr | Nodes=2 | Bal=0.0060 | 1x r6a.2xlarge, 1x r6a.4xlarge (-8.74% vs Real Karpenter)
+
+>>> [W4_high_density_pods] Deploying 200 pods (9.86 vCPU, 15.62 GiB) to live kind+KWOK...
+  Parity Check   : c6a.4xlarge: live=15765m/29771Mi vs cat=15765m/29771Mi
+  Real Karpenter : $1.3133/hr | Nodes=2 | Bal=0.0000 | 2x c6a.4xlarge (settled in 33.5s)
+  KubeOpt 2-Phase: $0.5928/hr | Nodes=4 | Bal=0.0054 | 1x c6a.large, 2x c6a.xlarge, 1x c6i.xlarge (+54.86% vs Real Karpenter)
+
+>>> [W5a_flash_sale_static_only] Deploying 194 pods (23.68 vCPU, 18.50 GiB) to live kind+KWOK...
+  Parity Check   : c6a.4xlarge: live=15765m/29771Mi vs cat=15765m/29771Mi
+  Real Karpenter : $1.3133/hr | Nodes=2 | Bal=0.0000 | 2x c6a.4xlarge (settled in 33.5s)
+  KubeOpt 2-Phase: $1.1491/hr | Nodes=4 | Bal=0.0093 | 2x c6a.large, 1x c6a.2xlarge, 1x c6a.4xlarge (+12.50% vs Real Karpenter)
+
+>>> [W6_bimodal_cpu_ram] Deploying 34 pods (45.00 vCPU, 133.00 GiB) to live kind+KWOK...
+  Parity Check   : r6a.4xlarge: live=15765m/124437Mi vs cat=15765m/124437Mi
+  Real Karpenter : $3.3437/hr | Nodes=4 | Bal=0.1820 | 2x c6a.4xlarge, 2x r6a.4xlarge (settled in 21.3s)
+  KubeOpt 2-Phase: $2.2704/hr | Nodes=3 | Bal=0.0055 | 1x c6i.4xlarge, 2x m6a.4xlarge (+32.10% vs Real Karpenter)
+
+[DONE] Saved live benchmark reports:
+  CSV: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/karpenter_benchmark/live_karpenter_kwok_report_standard_secondary_ip.csv
+  MD:  /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/artifacts/karpenter_benchmark/live_karpenter_kwok_report_standard_secondary_ip.md
+
+--- [5/5] Final Live Real-Karpenter vs. KubeOpt Reports ---
+
+# Live Upstream Karpenter (kind + KWOK) vs. KubeOpt Benchmark (prefix_delegation)
+
+| Suite | Pods | Demand (vCPU / GiB) | Naive FFD ($/hr) | Real Karpenter ($/hr, Bal, Fleet) | KubeOpt 2-Phase ($/hr, Bal, Fleet) | KubeOpt vs. Real Karpenter |
+| :--- | :---: | :---: | :---: | :--- | :--- | :---: |
+| `W1_online_boutique` | 62 | 7.77 / 6.13 | $0.5506 | **$0.3283** (Bal=0.0000) `1x c6a.2xlarge` | **$0.3283** (Bal=0.0000) `1x c6a.2xlarge` | **+0.00%** |
+| `W2_otel_astronomy` | 86 | 12.4 / 15.96 | $0.8239 | **$0.6566** (Bal=0.0000) `1x c6a.4xlarge` | **$0.5746** (Bal=0.0288) `1x c6a.large, 1x c6a.xlarge, 1x c6a.2xlarge` | **+12.50%** |
+| `W3_memory_data_tier` | 32 | 23.0 / 141.0 | $1.8744 | **$1.5646** (Bal=0.0872) `1x c6a.xlarge, 1x m6a.2xlarge, 1x r6a.4xlarge` | **$1.5228** (Bal=0.0060) `1x r6a.2xlarge, 1x r6a.4xlarge` | **+2.67%** |
+| `W4_high_density_pods` | 200 | 9.86 / 15.62 | $0.7158 | **$0.5475** (Bal=0.1544) `1x c6a.2xlarge, 1x c6a.xlarge, 1x c7a.medium` | **$0.4837** (Bal=0.0155) `1x c7a.medium, 1x c6a.large, 1x c6a.xlarge, 1x c6i.xlarge` | **+11.66%** |
+| `W5a_flash_sale_static_only` | 194 | 23.68 / 18.5 | $1.6518 | **$1.3133** (Bal=0.0129) `2x c6a.4xlarge` | **$1.0762** (Bal=0.0044) `1x c6i.large, 1x c6a.2xlarge, 1x c6a.4xlarge` | **+18.06%** |
+| `W6_bimodal_cpu_ram` | 34 | 45.0 / 133.0 | $3.0840 | **$3.3437** (Bal=0.1672) `2x c6a.4xlarge, 2x r6a.4xlarge` | **$2.2704** (Bal=0.0055) `1x c6i.4xlarge, 2x m6a.4xlarge` | **+32.10%** |
+
+# Live Upstream Karpenter (kind + KWOK) vs. KubeOpt Benchmark (standard_secondary_ip)
+
+| Suite | Pods | Demand (vCPU / GiB) | Naive FFD ($/hr) | Real Karpenter ($/hr, Bal, Fleet) | KubeOpt 2-Phase ($/hr, Bal, Fleet) | KubeOpt vs. Real Karpenter |
+| :--- | :---: | :---: | :---: | :--- | :--- | :---: |
+| `W1_online_boutique` | 62 | 7.77 / 6.13 | $0.5506 | **$0.6566** (Bal=0.0000) `1x c6a.4xlarge` | **$0.3834** (Bal=0.0144) `1x c7a.medium, 1x c6a.2xlarge` | **+41.61%** |
+| `W2_otel_astronomy` | 86 | 12.4 / 15.96 | $0.8239 | **$0.6566** (Bal=0.0000) `1x c6a.4xlarge` | **$0.5837** (Bal=0.0115) `1x c6i.large, 1x c6a.xlarge, 1x c6a.2xlarge` | **+11.11%** |
+| `W3_memory_data_tier` | 32 | 23.0 / 141.0 | $1.8744 | **$1.4004** (Bal=0.0140) `1x m6a.2xlarge, 1x r6a.4xlarge` | **$1.5228** (Bal=0.0060) `1x r6a.2xlarge, 1x r6a.4xlarge` | **-8.74%** |
+| `W4_high_density_pods` | 200 | 9.86 / 15.62 | $1.3765 | **$1.3133** (Bal=0.0000) `2x c6a.4xlarge` | **$0.5928** (Bal=0.0054) `1x c6a.large, 2x c6a.xlarge, 1x c6i.xlarge` | **+54.86%** |
+| `W5a_flash_sale_static_only` | 194 | 23.68 / 18.5 | $1.6518 | **$1.3133** (Bal=0.0000) `2x c6a.4xlarge` | **$1.1491** (Bal=0.0093) `2x c6a.large, 1x c6a.2xlarge, 1x c6a.4xlarge` | **+12.50%** |
+| `W6_bimodal_cpu_ram` | 34 | 45.0 / 133.0 | $3.0840 | **$3.3437** (Bal=0.1820) `2x c6a.4xlarge, 2x r6a.4xlarge` | **$2.2704** (Bal=0.0055) `1x c6i.4xlarge, 2x m6a.4xlarge` | **+32.10%** |
+
+=== PASS: Live Real-Karpenter Benchmark Complete ===
+Evidence saved to: /mnt/c/Users/laptop/Desktop/DevOps/kubeopt/docs/validation/live-karpenter-kwok.log
+
+=== Cleaning up local kind cluster 'kubeopt-kwok' ===
+Deleting kind cluster 'kubeopt-kwok'...
+Deleting cluster "kubeopt-kwok" ...
+Deleted nodes: ["kubeopt-kwok-control-plane"]

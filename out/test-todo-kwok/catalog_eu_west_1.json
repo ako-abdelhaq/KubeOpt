@@ -1,0 +1,5088 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "cat-eu-west-1-a1db8c097a",
+  "generated_at_utc": "2026-11-02T18:27:58.129582+00:00",
+  "aws_region": "eu-west-1",
+  "is_cached": true,
+  "cache_source_timestamp_utc": "2026-11-02T18:27:56.034466+00:00",
+  "cluster_assumptions": {
+    "eks_version": "1.36",
+    "ami_family": "AL2023",
+    "cni_mode": "prefix_delegation",
+    "required_azs": [
+      "eu-west-1a",
+      "eu-west-1b"
+    ]
+  },
+  "candidate_filter_criteria": {
+    "allowed_families": [
+      "c5",
+      "c6a",
+      "c6i",
+      "c7a",
+      "c7i",
+      "m5",
+      "m6a",
+      "m6i",
+      "m7a",
+      "m7i",
+      "r5",
+      "r6a",
+      "r6i",
+      "r7a",
+      "r7i"
+    ],
+    "architecture": "x86_64",
+    "operating_system": "Linux",
+    "capacity_type": "On-Demand",
+    "exclude_burstable": true,
+    "exclude_bare_metal": true,
+    "max_vcpus": 16
+  },
+  "summary": {
+    "total_discovered_in_families": 141,
+    "eligible_count": 63,
+    "quarantined_count": 78
+  },
+  "instances": [
+    {
+      "instance_type": "c7a.medium",
+      "instance_family": "c7a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 1,
+        "cpu_millicores": 1000,
+        "memory_mib": 2048,
+        "max_enis": 2,
+        "ipv4_per_eni": 4,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 325.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 1000,
+          "memory_mib": 1972
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 60,
+          "kube_reserved_memory_mib": 343,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 940,
+          "memory_mib": 1529
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 815,
+          "memory_mib": 1309
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 8,
+          "max_pods_prefix_delegation": 98,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 98,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.05506,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "N7MDK3CT7CKSV5P8",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7a.medium",
+      "instance_family": "m7a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 1,
+        "cpu_millicores": 1000,
+        "memory_mib": 4096,
+        "max_enis": 2,
+        "ipv4_per_eni": 4,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 325.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 1000,
+          "memory_mib": 3944
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 60,
+          "kube_reserved_memory_mib": 343,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 940,
+          "memory_mib": 3501
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 815,
+          "memory_mib": 3281
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 8,
+          "max_pods_prefix_delegation": 98,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 98,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.0646,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "ZN3XRBHVAHJNEBN8",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6a.large",
+      "instance_family": "c6a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 4096,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 3944
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 3270
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 3050
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.08208,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "6ZHNMAEAFQPVPBTY",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7a.medium",
+      "instance_family": "r7a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 1,
+        "cpu_millicores": 1000,
+        "memory_mib": 8192,
+        "max_enis": 2,
+        "ipv4_per_eni": 4,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 325.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 1000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 60,
+          "kube_reserved_memory_mib": 343,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 940,
+          "memory_mib": 7446
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 815,
+          "memory_mib": 7226
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 8,
+          "max_pods_prefix_delegation": 98,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 98,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.08513,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "FP7ADFVQG7J653BQ",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6i.large",
+      "instance_family": "c6i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 4096,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 3944
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 3270
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 3050
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.0912,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "MY34M56N9KVPBWDG",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7i.large",
+      "instance_family": "c7i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 4096,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 3944
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 3270
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 3050
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.09576,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "GBJ2VTTPRG4BVGBB",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c5.large",
+      "instance_family": "c5",
+      "category": "compute_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.4,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 4096,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 3944
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 3270
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 3050
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.096,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "2ZP4J8GPBP6QFK3Y",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6a.large",
+      "instance_family": "m6a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 8192,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 7215
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 6995
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.0963,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "7MKVN9GZEY7VQXKR",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m5.large",
+      "instance_family": "m5",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 8192,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 7215
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 6995
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.107,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "FP7Z96TTU3VFSX2H",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6i.large",
+      "instance_family": "m6i",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 8192,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 7215
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 6995
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.107,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "N4GFWDESRDPPYJ8N",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7a.large",
+      "instance_family": "c7a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 4096,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 3944
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 3270
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 3050
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.11012,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "3CHF3U6Y4YAWBZ2K",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7i.large",
+      "instance_family": "m7i",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 8192,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 7215
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 6995
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.11235,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "VM6M2Z5EVA6UVM4F",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6a.large",
+      "instance_family": "r6a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 16384,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 15104
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 14884
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.1269,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "766R92HBEQXGXZYC",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7a.large",
+      "instance_family": "m7a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 8192,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 7215
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 6995
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.1292,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "Y7A898ERN4WFF6F7",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r5.large",
+      "instance_family": "r5",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 16384,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 15104
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 14884
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.141,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "SAHHHV5TXVX4DCTS",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6i.large",
+      "instance_family": "r6i",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 16384,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 15104
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 14884
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.141,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "HHB8UEVY8E99HKB3",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7i.large",
+      "instance_family": "r7i",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 16384,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 15104
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 14884
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.14805,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "Y8GNUQS7QYGRKYGM",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6a.xlarge",
+      "instance_family": "c6a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 8192,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 6896
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 6676
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.16416,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "TFXYYFENEFD8M7H2",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7a.large",
+      "instance_family": "r7a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 2,
+        "cpu_millicores": 2000,
+        "memory_mib": 16384,
+        "max_enis": 3,
+        "ipv4_per_eni": 10,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 650.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 2000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 70,
+          "kube_reserved_memory_mib": 574,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 1930,
+          "memory_mib": 15104
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 1805,
+          "memory_mib": 14884
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 29,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.17026,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "EGGQMFNY6FSM369C",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6i.xlarge",
+      "instance_family": "c6i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 8192,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 6896
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 6676
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.1824,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "JTYJQ6UDVP3SQGAR",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7i.xlarge",
+      "instance_family": "c7i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 8192,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 6896
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 6676
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.19152,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "UGSWTF5QKT6FFUDJ",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c5.xlarge",
+      "instance_family": "c5",
+      "category": "compute_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.4,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 8192,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1150.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 6896
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 6676
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.192,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "39VH8W4ANB3RS4BD",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6a.xlarge",
+      "instance_family": "m6a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.1926,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "EDH4MHKR5RBUU87K",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m5.xlarge",
+      "instance_family": "m5",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1150.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.214,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "HNKY83Z77VRXC2UH",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6i.xlarge",
+      "instance_family": "m6i",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.214,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "AYYS5AHM8RP6N3F4",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7a.xlarge",
+      "instance_family": "c7a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 8192,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 7889
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 6896
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 6676
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.22024,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "NR52AT8CKNX3HQKY",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7i.xlarge",
+      "instance_family": "m7i",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.2247,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "CXHQG4ZHRR7TZB7M",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6a.xlarge",
+      "instance_family": "r6a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.2538,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "YZHR26Y7TJTREMWM",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7a.xlarge",
+      "instance_family": "m7a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.2584,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "6VFGZP7ZEB53MMRF",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r5.xlarge",
+      "instance_family": "r5",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1150.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.282,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "WY3NYRVKMUZBG3W7",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6i.xlarge",
+      "instance_family": "r6i",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.282,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "XHCVCDX9YGCQR594",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7i.xlarge",
+      "instance_family": "r7i",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.2961,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "ZVNM34T94ET7XHT5",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6a.2xlarge",
+      "instance_family": "c6a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.32832,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "AHB3FD3TCBDGYUAS",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7a.xlarge",
+      "instance_family": "r7a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 4,
+        "cpu_millicores": 4000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 1250.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 4000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 80,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 3920,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 3795,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.34052,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "MVGCXZNBFT3T9SB6",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6i.2xlarge",
+      "instance_family": "c6i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.3648,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "QN7VBQCA6JDKZJNT",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7i.2xlarge",
+      "instance_family": "c7i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.38304,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "QC3ZMNBVRWVYJ3M2",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c5.2xlarge",
+      "instance_family": "c5",
+      "category": "compute_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.4,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2300.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.384,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "D53CGUF3JPG3SJC3",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6a.2xlarge",
+      "instance_family": "m6a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.3852,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "AX7Q57AD2UH6SZT6",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m5.2xlarge",
+      "instance_family": "m5",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2300.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.428,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "Z3S5HVHF6HYM2YZJ",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6i.2xlarge",
+      "instance_family": "m6i",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.428,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "ZC26P3694VMTY5EV",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7a.2xlarge",
+      "instance_family": "c7a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 16384,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 15778
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 14785
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 14565
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.44048,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "3H2ZMVGU9NHC29QU",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7i.2xlarge",
+      "instance_family": "m7i",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.4494,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "G2JRWMZ4TH8WDF33",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6a.2xlarge",
+      "instance_family": "r6a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 65536,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 62118
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 61898
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.5076,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "7X8T479BSNE6493T",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7a.2xlarge",
+      "instance_family": "m7a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 32768,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 30563
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 30343
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.5168,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "6WYF3T5ME5UBEC8W",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r5.2xlarge",
+      "instance_family": "r5",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 65536,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2300.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 62118
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 61898
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.564,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "BZ4QR6ZNEKBJMWVA",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6i.2xlarge",
+      "instance_family": "r6i",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 65536,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 62118
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 61898
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.564,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "H2NVRKQAFR9EX5NJ",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7i.2xlarge",
+      "instance_family": "r7i",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 65536,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 62118
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 61898
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.5922,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "DDQEAEABQCRXEAHX",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6a.4xlarge",
+      "instance_family": "c6a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 32768,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 29991
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 29771
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.65664,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "CNQ9EJQGHNKABBXQ",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7a.2xlarge",
+      "instance_family": "r7a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 8,
+        "cpu_millicores": 8000,
+        "memory_mib": 65536,
+        "max_enis": 4,
+        "ipv4_per_eni": 15,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 2500.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 8000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 90,
+          "kube_reserved_memory_mib": 893,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 7910,
+          "memory_mib": 62118
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 7785,
+          "memory_mib": 61898
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 58,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.68104,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "57SF3TP87VE42379",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c6i.4xlarge",
+      "instance_family": "c6i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 32768,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 29991
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 29771
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.7296,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "VRYR72CC28TD8SYZ",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7i.4xlarge",
+      "instance_family": "c7i",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 32768,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 29991
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 29771
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.76608,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "DTNU6KXYRRQHD3AH",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c5.4xlarge",
+      "instance_family": "c5",
+      "category": "compute_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.4,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 32768,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 4750.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 29991
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 29771
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.768,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "Z6EVSNG2XMFWCTHX",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6a.4xlarge",
+      "instance_family": "m6a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 65536,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 61546
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 61326
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.7704,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "NKV79YJPKD73AQP6",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m5.4xlarge",
+      "instance_family": "m5",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 65536,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 4750.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 61546
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 61326
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.856,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "HUR96BZEUM9ZQAKA",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m6i.4xlarge",
+      "instance_family": "m6i",
+      "category": "general_purpose",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 65536,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 61546
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 61326
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.856,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "B8WPGTC3K34PDXE7",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "c7a.4xlarge",
+      "instance_family": "c7a",
+      "category": "compute_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 32768,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 31556
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 29991
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 29771
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.88096,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "QXQWC26W5TW9649N",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7i.4xlarge",
+      "instance_family": "m7i",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 65536,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 61546
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 61326
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 0.8988,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "DMH6HNE6HRSTQBTB",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6a.4xlarge",
+      "instance_family": "r6a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.6,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 131072,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 126222
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 124657
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 124437
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 1.0152,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "PYBZFX9J9RYMDATX",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "m7a.4xlarge",
+      "instance_family": "m7a",
+      "category": "general_purpose",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 65536,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 63111
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 61546
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 61326
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 1.0336,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "WGPNV5SCMWK5WKN2",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r5.4xlarge",
+      "instance_family": "r5",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.1,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 131072,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 10 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 4750.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 126222
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 124657
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 124437
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 1.128,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "DS72FUWG3NT9KG9M",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r6i.4xlarge",
+      "instance_family": "r6i",
+      "category": "memory_optimized",
+      "current_generation": false,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.5,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 131072,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 126222
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 124657
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 124437
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 1.128,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "PDMF5WXH9XE7YYJV",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7i.4xlarge",
+      "instance_family": "r7i",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "Intel",
+      "sustained_clock_speed_ghz": 3.2,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 131072,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 126222
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 124657
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 124437
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 1.1844,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "TF7N5Z3CFCK6NEKG",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    },
+    {
+      "instance_type": "r7a.4xlarge",
+      "instance_family": "r7a",
+      "category": "memory_optimized",
+      "current_generation": true,
+      "architecture": "x86_64",
+      "processor_manufacturer": "AMD",
+      "sustained_clock_speed_ghz": 3.7,
+      "hardware_capacity": {
+        "vcpu_count": 16,
+        "cpu_millicores": 16000,
+        "memory_mib": 131072,
+        "max_enis": 8,
+        "ipv4_per_eni": 30,
+        "network_performance": "Up to 12.5 Gigabit",
+        "ebs_optimized": true,
+        "ebs_baseline_mbps": 5000.0,
+        "has_instance_store": false
+      },
+      "availability": {
+        "region": "eu-west-1",
+        "available_azs": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ],
+        "az_count": 3,
+        "offered_in_all_required_azs": true
+      },
+      "kubernetes_capacity": {
+        "node_capacity": {
+          "cpu_millicores": 16000,
+          "memory_mib": 126222
+        },
+        "reservations": {
+          "kube_reserved_cpu_m": 110,
+          "kube_reserved_memory_mib": 1465,
+          "hard_eviction_memory_mib": 100
+        },
+        "node_allocatable": {
+          "cpu_millicores": 15890,
+          "memory_mib": 124657
+        },
+        "daemonset_overhead": {
+          "cpu_millicores": 125,
+          "memory_mib": 220
+        },
+        "effective_workload_allocatable": {
+          "cpu_millicores": 15765,
+          "memory_mib": 124437
+        },
+        "pod_capacity": {
+          "max_pods_standard_secondary_ip": 110,
+          "max_pods_prefix_delegation": 110,
+          "active_cluster_mode": "prefix_delegation",
+          "effective_max_pods": 110,
+          "calculation_provenance": "eks_v1.36_al2023_nodeadm_formula: maxPods=min(110, ENI*(IPs-1)*16+2), memReserved=(11MiB*stdMaxPods)+255MiB+100MiB_eviction"
+        }
+      },
+      "pricing": {
+        "on_demand_hourly_usd": 1.36208,
+        "currency": "USD",
+        "unit": "Hrs",
+        "tenancy": "Shared",
+        "operating_system": "Linux",
+        "sku": "ZVH3RQPQXMJ9QXN6",
+        "pricing_source": "aws_price_list_api_public_on_demand",
+        "billing_disclaimer": "Public On-Demand list price only; excludes EDP, Savings Plans, Reserved Instances, Free Tier credits, EBS storage, and data transfer."
+      },
+      "provenance": {
+        "ec2_describe_types_utc": "2026-11-02T18:27:43.144758+00:00",
+        "ec2_offerings_utc": "2026-11-02T18:27:47.223394+00:00",
+        "pricing_api_utc": "2026-11-02T18:27:47.586804+00:00"
+      }
+    }
+  ],
+  "quarantined_instances": [
+    {
+      "instance_type": "c5.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c5.18xlarge",
+      "reason": "vCPU count (72) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c5.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c5.9xlarge",
+      "reason": "vCPU count (36) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6a.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6a.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6a.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6a.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6a.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6a.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6i.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6i.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6i.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6i.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c6i.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7a.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7a.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7a.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7a.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7a.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7a.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7i.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7i.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7i.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7i.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "c7i.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m5.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m5.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m5.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m5.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6a.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6a.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6a.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6a.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6a.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6a.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6i.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6i.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6i.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6i.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m6i.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7a.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7a.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7a.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7a.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7a.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7a.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7i.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7i.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7i.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7i.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "m7i.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r5.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r5.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r5.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r5.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6a.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6a.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6a.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6a.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6a.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6a.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6i.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6i.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6i.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6i.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r6i.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7a.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7a.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7a.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7a.32xlarge",
+      "reason": "vCPU count (128) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7a.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7a.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7i.12xlarge",
+      "reason": "vCPU count (48) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7i.16xlarge",
+      "reason": "vCPU count (64) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7i.24xlarge",
+      "reason": "vCPU count (96) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7i.48xlarge",
+      "reason": "vCPU count (192) exceeds configured max_vcpus (16)"
+    },
+    {
+      "instance_type": "r7i.8xlarge",
+      "reason": "vCPU count (32) exceeds configured max_vcpus (16)"
+    }
+  ]
+}
