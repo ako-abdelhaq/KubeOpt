@@ -3,24 +3,11 @@
 #
 # Stages:
 #   1. Unit & regression tests (scheduler_sim + safe_kubeopt tools).
-#   2. Live kind + KWOK + real Karpenter benchmark across CNI modes (W1-W6).
+#   2. Live kind + KWOK + stabilized real Karpenter benchmark across CNI modes (W1-W8).
 #   3. Automated pass/fail gate on generated CSV reports (asserts 0/0 Arm 2 live Pending
 #      and computes portfolio totals vs. Raw KubeOpt & Real Karpenter).
 #   4. End-to-end user tool validation (`kubeopt_safe_kwok.py` offline dry-run, plus optional
 #      live `--apply-and-verify` check).
-#
-# How to run: 
-# chmod +x scripts/run_safe_kubeopt_benchmark.sh
-
-# 1. Full end-to-end run (unit tests + both CNI modes live + quality gate + offline E2E CLI check):
-# ./scripts/run_safe_kubeopt_benchmark.sh
-
-# 2. Fast targeted re-run on already-bootstrapped cluster (single CNI mode or specific suites):
-# ./scripts/run_safe_kubeopt_benchmark.sh --skip-setup --cni-modes "prefix_delegation" --suites "W3_memory_data_tier W5a_flash_sale_static_only W6_bimodal_cpu_ram"
-
-# 3. Full CI-grade run including live --apply-and-verify on Online Boutique + auto-teardown:
-# ./scripts/run_safe_kubeopt_benchmark.sh --live-e2e-verify --teardown-after
-
 
 set -Eeuo pipefail
 
@@ -33,12 +20,13 @@ CNI_MODES=("prefix_delegation" "standard_secondary_ip")
 SUITES=()
 CATALOG="${PROJECT_ROOT}/artifacts/catalog_eu_west_1.json"
 OUT_DIR="${PROJECT_ROOT}/artifacts/scheduler_karpenter_benchmark"
-E2E_MANIFEST="${PROJECT_ROOT}/datasets/real_manifests/online-boutique.yaml"
-E2E_OUT_DIR="${PROJECT_ROOT}/out/test-online-boutique-kwok"
+E2E_MANIFEST="${PROJECT_ROOT}/datasets/real_manifests/opentelemetry-demo.yaml"
+E2E_OUT_DIR="${PROJECT_ROOT}/out/test-opentelemetry-demo-kwok"
 ITERATIONS=15000
 SEED=42
 SIM_TRIALS=100
-STABLE_WINDOW_S=15
+STABLE_WINDOW_S=30 # Karpenter's default
+KARPENTER_TRIALS=3
 
 SKIP_UNIT_TESTS=false
 SKIP_SETUP=false
@@ -62,43 +50,45 @@ usage() {
 Usage: $0 [OPTIONS]
 
 Options:
-  --cni-modes "<m1> [m2]"   Space-separated CNI modes (default: "prefix_delegation standard_secondary_ip")
-  --suites "<s1> [s2]"      Optional subset of suite IDs (e.g. "W3_memory_data_tier W6_bimodal_cpu_ram")
-  --catalog <path>          EC2 catalog JSON path (default: artifacts/catalog_eu_west_1.json)
-  --out-dir <path>          Benchmark output dir (default: artifacts/scheduler_karpenter_benchmark)
-  --iterations <int>        Two-Phase SA iterations (default: 6000)
-  --seed <int>              RNG seed (default: 42)
-  --sim-trials <int>        Monte Carlo trials in scheduler_sim (default: 100)
-  --stable-window-s <int>   Karpenter consolidation settle window in seconds (default: 15)
-  --skip-unit-tests         Skip pytest stage
-  --skip-setup              Reuse already-running kind+KWOK cluster without initial setup
-  --skip-karpenter          Run only Arm 1 & Arm 2 (skip Arm 3 real Karpenter)
-  --skip-e2e-cli            Skip Stage 4 kubeopt_safe_kwok.py check
-  --live-e2e-verify         Also run kubeopt_safe_kwok.py --apply-and-verify live on kind+KWOK
-  --teardown-after          Delete kind cluster on script exit
-  -h, --help                Show this help message
+  --cni-modes "<m1> [m2]"    Space-separated CNI modes (default: "prefix_delegation standard_secondary_ip")
+  --suites "<s1> [s2]"       Optional subset of suite IDs (e.g. "W7_google_borg_2019 W8_cncf_prod_cluster")
+  --catalog <path>           EC2 catalog JSON path (default: artifacts/catalog_eu_west_1.json)
+  --out-dir <path>           Benchmark output dir (default: artifacts/scheduler_karpenter_benchmark)
+  --iterations <int>         Two-Phase SA base iterations (default: 15000)
+  --seed <int>               RNG seed (default: 42)
+  --sim-trials <int>         Monte Carlo trials in scheduler_sim (default: 100)
+  --stable-window-s <int>    Karpenter consolidation quiet window in seconds (default: 25)
+  --karpenter-trials <int>   Independent clean-slate Karpenter trials per suite (default: 3)
+  --skip-unit-tests          Skip pytest stage
+  --skip-setup               Reuse already-running kind+KWOK cluster without initial setup
+  --skip-karpenter           Run only Arm 1 & Arm 2 (skip Arm 3 real Karpenter)
+  --skip-e2e-cli             Skip Stage 4 kubeopt_safe_kwok.py check
+  --live-e2e-verify          Also run kubeopt_safe_kwok.py --apply-and-verify live on kind+KWOK
+  --teardown-after           Delete kind cluster on script exit
+  -h, --help                 Show this help message
 EOF
 }
 
 parse_args() {
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      --cni-modes)       read -r -a CNI_MODES <<< "$2"; shift 2 ;;
-      --suites)          read -r -a SUITES <<< "$2"; shift 2 ;;
-      --catalog)         CATALOG="$2"; shift 2 ;;
-      --out-dir)         OUT_DIR="$2"; shift 2 ;;
-      --iterations)      ITERATIONS="$2"; shift 2 ;;
-      --seed)            SEED="$2"; shift 2 ;;
-      --sim-trials)      SIM_TRIALS="$2"; shift 2 ;;
-      --stable-window-s) STABLE_WINDOW_S="$2"; shift 2 ;;
-      --skip-unit-tests) SKIP_UNIT_TESTS=true; shift ;;
-      --skip-setup)      SKIP_SETUP=true; shift ;;
-      --skip-karpenter)  SKIP_KARPENTER=true; shift ;;
-      --skip-e2e-cli)    SKIP_E2E_CLI=true; shift ;;
-      --live-e2e-verify) LIVE_E2E_VERIFY=true; shift ;;
-      --teardown-after)  TEARDOWN_AFTER=true; shift ;;
-      -h|--help)         usage; exit 0 ;;
-      *)                 log_error "Unknown argument: $1"; usage >&2; exit 2 ;;
+      --cni-modes)        read -r -a CNI_MODES <<< "$2"; shift 2 ;;
+      --suites)           read -r -a SUITES <<< "$2"; shift 2 ;;
+      --catalog)          CATALOG="$2"; shift 2 ;;
+      --out-dir)          OUT_DIR="$2"; shift 2 ;;
+      --iterations)       ITERATIONS="$2"; shift 2 ;;
+      --seed)             SEED="$2"; shift 2 ;;
+      --sim-trials)       SIM_TRIALS="$2"; shift 2 ;;
+      --stable-window-s)  STABLE_WINDOW_S="$2"; shift 2 ;;
+      --karpenter-trials) KARPENTER_TRIALS="$2"; shift 2 ;;
+      --skip-unit-tests)  SKIP_UNIT_TESTS=true; shift ;;
+      --skip-setup)       SKIP_SETUP=true; shift ;;
+      --skip-karpenter)   SKIP_KARPENTER=true; shift ;;
+      --skip-e2e-cli)     SKIP_E2E_CLI=true; shift ;;
+      --live-e2e-verify)  LIVE_E2E_VERIFY=true; shift ;;
+      --teardown-after)   TEARDOWN_AFTER=true; shift ;;
+      -h|--help)          usage; exit 0 ;;
+      *)                  log_error "Unknown argument: $1"; usage >&2; exit 2 ;;
     esac
   done
 }
@@ -191,7 +181,7 @@ run_unit_tests() {
 }
 
 run_live_benchmarks() {
-  log_info "=== Stage 2: Live kind + KWOK + Karpenter Benchmark (${CNI_MODES[*]}) ==="
+  log_info "=== Stage 2: Live kind + KWOK + Stabilized Karpenter Benchmark (${CNI_MODES[*]}) ==="
   local idx=0
   for mode in "${CNI_MODES[@]}"; do
     log_info "--- Running live benchmark for CNI mode: ${mode} ---"
@@ -203,6 +193,7 @@ run_live_benchmarks() {
       --seed "${SEED}"
       --sim-trials "${SIM_TRIALS}"
       --stable-window-s "${STABLE_WINDOW_S}"
+      --karpenter-trials "${KARPENTER_TRIALS}"
       --out-dir "${OUT_DIR}"
     )
 
@@ -255,6 +246,10 @@ for mode in modes:
     tot_raw = sum(float(r["raw_kubeopt_usd"]) for r in rows)
     tot_safe = sum(float(r["safe_kubeopt_usd"]) for r in rows)
     tot_karp = sum(float(r["karpenter_usd"]) for r in rows)
+    tot_karp_init = sum(float(r.get("karpenter_initial_usd") or 0.0) for r in rows)
+    tot_karp_min = sum(float(r.get("karpenter_min_usd") or 0.0) for r in rows)
+    tot_karp_max = sum(float(r.get("karpenter_max_usd") or 0.0) for r in rows)
+    tot_karp_repl = sum(float(r.get("karpenter_replacements") or 0.0) for r in rows)
 
     raw_b_pend = sum(int(r["raw_live_batch_pending"]) for r in rows)
     raw_s_pend = sum(int(r["raw_live_staggered_pending"]) for r in rows)
@@ -268,7 +263,10 @@ for mode in modes:
     print(f"  Arm 1 Raw KubeOpt  : ${tot_raw:.4f}/hr | live pending B/S = {raw_b_pend}/{raw_s_pend}")
     print(f"  Arm 2 Safe KubeOpt : ${tot_safe:.4f}/hr | live pending B/S = {safe_b_pend}/{safe_s_pend} (safety tax: {tax_pct:+.2f}%)")
     if tot_karp > 0:
-        print(f"  Arm 3 Karpenter    : ${tot_karp:.4f}/hr | Safe KubeOpt vs Karpenter = {vs_karp:+.2f}% (${tot_karp - tot_safe:+.4f}/hr)")
+        print(
+            f"  Arm 3 Karpenter    : median=${tot_karp:.4f}/hr [min=${tot_karp_min:.4f}, max=${tot_karp_max:.4f}, "
+            f"init=${tot_karp_init:.4f}, repl={tot_karp_repl:.1f}] | Safe KubeOpt vs Karpenter = {vs_karp:+.2f}% (${tot_karp - tot_safe:+.4f}/hr)"
+        )
     print(f"  Markdown report    : {out_dir / f'static_scheduler_reality_check_{mode}.md'}")
 
     for r in rows:
@@ -316,11 +314,9 @@ run_e2e_cli_check() {
     cli_args+=(--apply-and-verify)
   fi
 
-  # Deliberately clear AWS credential env vars to prove offline --catalog mode never needs AWS creds
   env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE \
     python3 "${PROJECT_ROOT}/src/tools/kubeopt_safe_kwok.py" "${cli_args[@]}"
 
-  # Verify expected output artifacts exist
   for req_artifact in "${E2E_OUT_DIR}/fleet_intent.yaml" "${E2E_OUT_DIR}/nodepools.yaml"; do
     if [[ ! -s "${req_artifact}" ]]; then
       log_error "Expected generated artifact missing or empty: ${req_artifact}"

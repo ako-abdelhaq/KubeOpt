@@ -1,0 +1,391 @@
+# Provenance: Google Borg ClusterData 2019 Cell A (instance_events-000000000000.json.gz)
+# Extracted 84867 SCHEDULE events -> 15 Deployments, 600 pods (ref envelope: 16 vCPU / 64 GiB, quantized to 25m / 32Mi)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-01-718eee78
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382679330736'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-01-718eee78
+  template:
+    metadata:
+      labels:
+        app: borg-col-01-718eee78
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 250m
+            memory: 2496Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-02-374f646c
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382822190073'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-02-374f646c
+  template:
+    metadata:
+      labels:
+        app: borg-col-02-374f646c
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 175m
+            memory: 448Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-03-6535e603
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '375997087002'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-03-6535e603
+  template:
+    metadata:
+      labels:
+        app: borg-col-03-6535e603
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-04-85631823
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '378469779573'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-04-85631823
+  template:
+    metadata:
+      labels:
+        app: borg-col-04-85631823
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-05-d2c88806
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '379292958294'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-05-d2c88806
+  template:
+    metadata:
+      labels:
+        app: borg-col-05-d2c88806
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-06-15e99141
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '380070657379'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-06-15e99141
+  template:
+    metadata:
+      labels:
+        app: borg-col-06-15e99141
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-07-0c3ebd4b
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '380588241595'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-07-0c3ebd4b
+  template:
+    metadata:
+      labels:
+        app: borg-col-07-0c3ebd4b
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-08-9cf60bc8
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '380927136017'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-08-9cf60bc8
+  template:
+    metadata:
+      labels:
+        app: borg-col-08-9cf60bc8
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-09-7162211b
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '381245687990'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-09-7162211b
+  template:
+    metadata:
+      labels:
+        app: borg-col-09-7162211b
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 96Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-10-5f6dfb77
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '381854452460'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-10-5f6dfb77
+  template:
+    metadata:
+      labels:
+        app: borg-col-10-5f6dfb77
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-11-fbba4a21
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382628122695'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-11-fbba4a21
+  template:
+    metadata:
+      labels:
+        app: borg-col-11-fbba4a21
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-12-d3b77ddf
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382628270701'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-12-d3b77ddf
+  template:
+    metadata:
+      labels:
+        app: borg-col-12-d3b77ddf
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-13-48fde31c
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382628344032'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-13-48fde31c
+  template:
+    metadata:
+      labels:
+        app: borg-col-13-48fde31c
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-14-53b3cf66
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382998389502'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-14-53b3cf66
+  template:
+    metadata:
+      labels:
+        app: borg-col-14-53b3cf66
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: borg-col-15-d1229d03
+  annotations:
+    kubeopt.io/source: google-clusterdata-2019-cell-a
+    kubeopt.io/borg-collection-id: '382998633285'
+    kubeopt.io/borg-ref-envelope: 16vcpu-64gib
+spec:
+  replicas: 40
+  selector:
+    matchLabels:
+      app: borg-col-15-d1229d03
+  template:
+    metadata:
+      labels:
+        app: borg-col-15-d1229d03
+    spec:
+      containers:
+      - name: task
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 125m
+            memory: 64Mi
